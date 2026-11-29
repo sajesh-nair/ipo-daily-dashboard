@@ -22,7 +22,7 @@
     "anchorDate": "25 Nov 2026",
     "gmp": 3.5,
     "gmpNote": "InvestorGain Nov 29 3:02 PM (+1.83%)",
-    "totalSub": 1.49,
+    "totalSub": 1.1099868933195647,
     "qibSub": 1,
     "hniSub": 0.74,
     "retSub": 4.09,
@@ -101,7 +101,8 @@
       }
     ],
     "industryTag": "Growth",
-    "businessSummary": "Luxury wedding/corporate catering (53% rev), Jade banquets & casual dining (China Bistro, India Bistro, Art of Dum) across India & UAE."
+    "businessSummary": "Luxury wedding/corporate catering (53% rev), Jade banquets & casual dining (China Bistro, India Bistro, Art of Dum) across India & UAE.",
+    "symbol": "FOODLINK"
   },
   {
     "id": "airpro-tech",
@@ -126,7 +127,7 @@
     "anchorDate": "N/A (Fixed Price)",
     "gmp": 3,
     "gmpNote": "InvestorGain Nov 29 1:02 PM (+3.03%)",
-    "totalSub": 0.8,
+    "totalSub": 0.75,
     "qibSub": 0,
     "hniSub": 0.59,
     "retSub": 1,
@@ -198,7 +199,8 @@
       }
     ],
     "industryTag": "Growth",
-    "businessSummary": "Jaipur-based networking hardware brand (AirPro) designing & assembling Wi-Fi routers, access points, PoE switches & AirproCloud; 79.3% China imports."
+    "businessSummary": "Jaipur-based networking hardware brand (AirPro) designing & assembling Wi-Fi routers, access points, PoE switches & AirproCloud; 79.3% China imports.",
+    "symbol": "AIRPRO"
   },
   {
     "id": "matangi-rubber",
@@ -587,7 +589,7 @@
     "sector": "Mining & Thermal Coal (PSU)",
     "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57% vs ₹136 issue price).",
     "issuePrice": 136,
-    "priceNow": 132.5,
+    "priceNow": 132.77,
     "lotSize": 110,
     "listedDate": "27 Nov",
     "totalSub": 1.52,
@@ -615,7 +617,7 @@
     "sector": "Agrochemicals & Seeds",
     "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16% vs ₹272 issue price) on Nov 27.",
     "issuePrice": 272,
-    "priceNow": 263.4,
+    "priceNow": 261.9,
     "lotSize": 55,
     "listedDate": "26 Nov",
     "defaultAction": "EXIT ON BOUNCE",
@@ -666,7 +668,7 @@
     "sector": "Specialty Polymers",
     "verdictReason": "100% fresh issue subscribed 241.22x (QIB 186.18x); listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
     "issuePrice": 150,
-    "priceNow": 271.07,
+    "priceNow": 264.8,
     "lotSize": 100,
     "listedDate": "3 Nov",
     "totalSub": 241.22,
@@ -713,7 +715,7 @@
     "sector": "Steel Processing",
     "verdictReason": "100% fresh issue subscribed 63.89x (QIB 37.32x); listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
     "issuePrice": 82,
-    "priceNow": 94.81,
+    "priceNow": 81.0,
     "lotSize": 182,
     "listedDate": "5 Nov",
     "totalSub": 63.89,
@@ -761,7 +763,7 @@
     "sector": "Industrial SME",
     "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
     "issuePrice": 66,
-    "priceNow": 45,
+    "priceNow": 31.32,
     "lotSize": 2000,
     "listedDate": "11 Nov",
     "totalSub": 8.17,
