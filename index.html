@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPO Daily — 1-Stop India IPO Intelligence Dashboard</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .table-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .drawer-enter {
+      animation: slideInRight 0.2s ease-out forwards;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0.6; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">IPO daily</h1>
+            <span class="text-slate-400 text-lg">·</span>
+            <span id="headerDate" class="text-base sm:text-lg text-slate-500 font-medium">Sun, 29 Nov 2026</span>
+            <span id="marketStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              Markets Closed
+            </span>
+          </div>
+          <p id="headerCounts" class="text-sm text-slate-500 mt-1 mono">
+            2 open · 4 opening soon · 9 recently listed
+          </p>
+        </div>
+
+        <!-- Clean Schedule Badge -->
+        <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs self-start md:self-auto">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span class="text-slate-600 font-medium">Cron Sync: 9:30 AM · 1:30 PM · 3:30 PM IST</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- KPI & Allotment Summary Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white border border-slate-200 rounded-xl p-4">
+        <div class="text-xs font-medium text-slate-500 uppercase tracking-wider">Must / Can Apply</div>
+        <div id="kpiActionable" class="text-2xl font-bold text-emerald-700 mt-1 mono">3</div>
+        <div id="kpiActionableSub" class="text-xs text-slate-500 mt-1">Open &amp; upcoming opportunities</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4">
+        <div class="text-xs font-medium text-slate-500 uppercase tracking-wider">Allotted Holdings</div>
+        <div id="kpiAllottedCount" class="text-2xl font-bold text-slate-900 mt-1 mono">0</div>
+        <div id="kpiAllottedSub" class="text-xs text-slate-500 mt-1">Mark "Yes" below to track exits</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4">
+        <div class="text-xs font-medium text-slate-500 uppercase tracking-wider">Allotted P&amp;L</div>
+        <div id="kpiAllottedPnl" class="text-2xl font-bold text-slate-900 mt-1 mono">₹0</div>
+        <div id="kpiAllottedInvested" class="text-xs text-slate-500 mt-1">Invested: ₹0</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4">
+        <div class="text-xs font-medium text-slate-500 uppercase tracking-wider">Agent Safety Hurdles</div>
+        <div class="text-sm font-semibold text-slate-800 mt-1.5">QIB &gt; 5x <span class="text-slate-400 font-normal">(Mainboard)</span></div>
+        <div class="text-sm font-semibold text-slate-800">Overall &gt; 20x <span class="text-slate-400 font-normal">(SME)</span></div>
+      </div>
+    </section>
+
+    <!-- My Allotted IPOs & Exit/Trail Stop Action Panel -->
+    <section id="allottedPanel" class="hidden bg-white border-2 border-emerald-200 rounded-xl p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            Your Allotted IPOs — Exit &amp; Trailing Stop-Loss Playbook
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">Verify live LTP on NSE/BSE or Zerodha Kite before placing GTT / SL-M orders.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="globalRiskSelect" class="text-xs font-medium text-slate-600">Trail Risk Mode:</label>
+          <select id="globalRiskSelect" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-medium text-slate-800">
+            <option value="conservative">Conservative (Tight Trail)</option>
+            <option value="balanced" selected>Balanced (Agent Default)</option>
+            <option value="aggressive">Aggressive (Wide Trail)</option>
+          </select>
+        </div>
+      </div>
+      <div id="allottedCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
+    </section>
+
+    <!-- Filter & Search Bar -->
+    <section class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5" id="verdictFilterGroup">
+        <button type="button" data-verdict="ALL" class="verdict-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">All</button>
+        <button type="button" data-verdict="MUST APPLY" class="verdict-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Must Apply</button>
+        <button type="button" data-verdict="CAN APPLY" class="verdict-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100">Can Apply</button>
+        <button type="button" data-verdict="WAIT & WATCH" class="verdict-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100">Wait &amp; Watch</button>
+        <button type="button" data-verdict="AVOID" class="verdict-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100">Avoid</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50" id="boardFilterGroup">
+          <button type="button" data-board="ALL" class="board-filter px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm">All</button>
+          <button type="button" data-board="MAINBOARD" class="board-filter px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900">Mainboard</button>
+          <button type="button" data-board="SME" class="board-filter px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900">SME</button>
+        </div>
+        <div class="relative flex-1 sm:w-60">
+          <input id="searchInput" type="text" maxlength="60" placeholder="Search company or sector..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900" />
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: OPEN FOR BIDDING -->
+    <section class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <h2 class="text-xs font-bold tracking-wider uppercase text-emerald-700">OPEN FOR BIDDING</h2>
+          <span id="openCountBadge" class="mono text-xs font-semibold text-slate-500">2</span>
+        </div>
+        <span class="text-xs text-slate-400">Click any row for Cut-Off Bid Params, sHNI/bHNI Lots &amp; Apply Links</span>
+      </div>
+      <div class="overflow-x-auto table-scroll">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-400 bg-slate-50/70">
+              <th class="py-2.5 px-4">Company</th>
+              <th class="py-2.5 px-3">Verdict</th>
+              <th class="py-2.5 px-3 text-right">Price Band</th>
+              <th class="py-2.5 px-3 text-right">Min Invest</th>
+              <th class="py-2.5 px-3 text-right">Total x</th>
+              <th class="py-2.5 px-3 text-right">QIB</th>
+              <th class="py-2.5 px-3 text-right">HNI</th>
+              <th class="py-2.5 px-3 text-right">RET</th>
+              <th class="py-2.5 px-3 text-right">GMP</th>
+              <th class="py-2.5 px-4 text-right">Open – Close</th>
+            </tr>
+          </thead>
+          <tbody id="openTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OPENING SOON -->
+    <section class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+          <h2 class="text-xs font-bold tracking-wider uppercase text-blue-700">OPENING SOON</h2>
+          <span id="upcomingCountBadge" class="mono text-xs font-semibold text-slate-500">4</span>
+        </div>
+        <span class="text-xs text-slate-400">Click any row for DRHP Financials, Promoters &amp; Bid Calculator</span>
+      </div>
+      <div class="overflow-x-auto table-scroll">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-400 bg-slate-50/70">
+              <th class="py-2.5 px-4">Company</th>
+              <th class="py-2.5 px-3">Agent Verdict</th>
+              <th class="py-2.5 px-3 text-right">Price Band</th>
+              <th class="py-2.5 px-3 text-right">Min Invest</th>
+              <th class="py-2.5 px-3 text-right">Fresh %</th>
+              <th class="py-2.5 px-3 text-right">GMP</th>
+              <th class="py-2.5 px-4 text-right">Opens</th>
+            </tr>
+          </thead>
+          <tbody id="upcomingTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: RECENTLY LISTED & ALLOTMENT TRACKER -->
+    <section class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-slate-800"></span>
+          <h2 class="text-xs font-bold tracking-wider uppercase text-slate-800">RECENTLY LISTED &amp; ALLOTMENT</h2>
+          <span id="listedCountBadge" class="mono text-xs font-semibold text-slate-500">9</span>
+          <button id="restoreHiddenBtn" type="button" class="hidden ml-2 px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Restore 0 hidden</button>
+        </div>
+        <span class="text-xs text-slate-500">Got Allotment? <strong class="text-emerald-700">Yes</strong> = Exit &amp; Trail SL · <strong class="text-slate-700">No</strong> = Remove from view</span>
+      </div>
+      <div class="overflow-x-auto table-scroll">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-400 bg-slate-50/70">
+              <th class="py-2.5 px-4">Company</th>
+              <th class="py-2.5 px-3 text-right">Issue Price</th>
+              <th class="py-2.5 px-3 text-right">Price Now</th>
+              <th class="py-2.5 px-3 text-right">Since Issue</th>
+              <th class="py-2.5 px-3 text-right">Listed</th>
+              <th class="py-2.5 px-3 text-center">Got Allotment?</th>
+              <th class="py-2.5 px-4 text-right">Exit / Trail Stop</th>
+            </tr>
+          </thead>
+          <tbody id="listedTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Quick Apply & Allotment Portals + Pipeline Radar -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-4 sm:p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Allotment &amp; Pipeline Radar (Mon, Nov 30 – Dec 4)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-semibold text-slate-900">Shree Siddhivinayak Greentech (SME)</div>
+            <div class="text-slate-500 mt-0.5">Allotment: Mon, Nov 30 · Lists: Wed, Dec 2 · Sub: 1.69x · GMP +₹1</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-semibold text-slate-900">Vishwas Refoils &amp; Consumer (BSE SME)</div>
+            <div class="text-slate-500 mt-0.5">GMP Watchlist: +₹5.00 (+5.56%) · Dates TBA</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-semibold text-slate-900">MakeMyTrip (India) &amp; Razorpay</div>
+            <div class="text-slate-500 mt-0.5">SEBI Approved Nov 2026 · Dates &amp; Price Band TBA</div>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="font-semibold text-slate-900">Milestone Gears &amp; South Eastern Coalfields</div>
+            <div class="text-slate-500 mt-0.5">DRHP Filed Nov 2026 · Awaiting SEBI Nod</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">1-Click Apply &amp; Allotment Check</h3>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <a href="https://kite.zerodha.com/ipo" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-semibold text-slate-800 flex items-center justify-between">Zerodha Kite <span>↗</span></a>
+          <a href="https://groww.in/ipo" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-semibold text-slate-800 flex items-center justify-between">Groww IPO <span>↗</span></a>
+          <a href="https://kosmic.kfintech.com/ipostatus/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium text-slate-700 flex items-center justify-between">KFinTech Status <span>↗</span></a>
+          <a href="https://in.mpms.mufg.com/Initial_Offer/public-issues.html" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium text-slate-700 flex items-center justify-between">MUFG Intime <span>↗</span></a>
+          <a href="https://ipo.bigshareonline.com/ipo_status.html" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium text-slate-700 flex items-center justify-between">Bigshare Status <span>↗</span></a>
+          <a href="https://www.bseindia.com/investors/appli_check.aspx" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium text-slate-700 flex items-center justify-between">BSE Allotment <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
+      <div id="footerTimestamp">Data snapshot: Nov 29, 2026 (15:30 IST) · 5-min auto-refresh active</div>
+      <div>Data: NSE, BSE, SEBI RHP, Chittorgarh, InvestorGain · Verify live LTP on broker before placing orders</div>
+    </div>
+  </footer>
+
+  <!-- DRHP & Application Details Slide-Over Drawer -->
+  <div id="detailDrawerOverlay" class="fixed inset-0 bg-slate-900/40 z-40 hidden">
+    <div id="detailDrawer" class="fixed inset-y-0 right-0 w-full max-w-2xl bg-white shadow-2xl z-50 flex flex-col drawer-enter">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="drawerTitle" class="text-lg font-bold text-slate-900">Company Name</h2>
+            <span id="drawerBoardBadge" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-800">MAINBOARD</span>
+            <span id="drawerVerdictBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold">VERDICT</span>
+          </div>
+          <p id="drawerSubtitle" class="text-xs text-slate-500 mt-1">Sector · Dates · Issue Size</p>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- Drawer Tabs -->
+      <div class="px-5 border-b border-slate-200 flex gap-4 text-xs font-semibold overflow-x-auto">
+        <button type="button" data-dtab="overview" class="drawer-tab py-3 border-b-2 border-slate-900 text-slate-900 whitespace-nowrap">Apply Guide &amp; Thesis</button>
+        <button type="button" data-dtab="financials" class="drawer-tab py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">DRHP Financials</button>
+        <button type="button" data-dtab="valuation" class="drawer-tab py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">Valuation &amp; Peers</button>
+        <button type="button" data-dtab="promoters" class="drawer-tab py-3 border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap">Promoters &amp; Risks</button>
+      </div>
+
+      <div id="drawerBody" class="flex-1 overflow-y-auto p-5 space-y-5 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg"></div>
+
+  <script>
+    function escapeHtml(val) {
+      if (val === null || val === undefined) return '';
+      return String(val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(url) {
+      if (typeof url !== 'string') return '#';
+      const trimmed = url.trim();
+      return trimmed.startsWith('https://') ? trimmed : '#';
+    }
+
+    const ALLOWED_VERDICTS = new Set(['MUST APPLY', 'CAN APPLY', 'WAIT & WATCH', 'AVOID']);
+    const ALLOWED_STATUSES = new Set(['OPEN', 'UPCOMING', 'LISTED']);
+    const ALLOWED_IMPORT_KEYS = new Set(['id', 'status', 'priceNow', 'totalSub', 'qibSub', 'hniSub', 'retSub', 'gmp', 'verdict']);
+
+    const IPO_DATA = [
+  {
+    "id": "foodlink-fb",
+    "name": "Foodlink F&B Holdings (India)",
+    "board": "MAINBOARD",
+    "status": "OPEN",
+    "sector": "Luxury Catering & Restaurants",
+    "verdict": "AVOID",
+    "verdictReason": "Closes Mon, Nov 30 (4:30 PM UPI). Day 2 sub is only 1.49x (QIB Ex-Anchor 1.00x, NII 0.74x, Retail 4.09x) and GMP slid to +₹3.50 (+1.83%). Hold off unless Day 3 QIB crosses >5x.",
+    "priceBand": "₹181 – ₹191",
+    "upperPrice": 191,
+    "lotSize": 78,
+    "minInvest": 14898,
+    "retailQuota": "10%",
+    "issueSizeCr": 360.76,
+    "freshCr": 192,
+    "ofsCr": 168.76,
+    "opens": "26 Nov",
+    "closes": "30 Nov",
+    "allotmentDate": "01 Dec 2026",
+    "listingDate": "03 Dec 2026",
+    "anchorDate": "25 Nov 2026",
+    "gmp": 3.5,
+    "gmpNote": "InvestorGain Nov 29 3:02 PM (+1.83%)",
+    "totalSub": 1.49,
+    "qibSub": 1,
+    "hniSub": 0.74,
+    "retSub": 4.09,
+    "peUpper": 34.23,
+    "peerAvgPe": null,
+    "mcapCr": 1190.9,
+    "ronw": "12.69%",
+    "registrar": "MUFG Intime India",
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "financials": [
+      {
+        "period": "FY24",
+        "rev": 377.19,
+        "ebitda": 30.63,
+        "ebitdaMargin": "8.12%",
+        "pat": -15.35,
+        "patMargin": "-4.04%",
+        "eps": -3.1
+      },
+      {
+        "period": "FY25",
+        "rev": 450.86,
+        "ebitda": 61.45,
+        "ebitdaMargin": "13.63%",
+        "pat": 14.26,
+        "patMargin": "3.13%",
+        "eps": 2.88
+      },
+      {
+        "period": "FY26",
+        "rev": 567.5,
+        "ebitda": 78.43,
+        "ebitdaMargin": "13.82%",
+        "pat": 29.11,
+        "patMargin": "5.09%",
+        "eps": 5.58
+      },
+      {
+        "period": "H1 FY27",
+        "rev": 219.83,
+        "ebitda": 16.15,
+        "ebitdaMargin": "7.35%",
+        "pat": -16.15,
+        "patMargin": "-7.27%",
+        "eps": -3.09
+      }
+    ],
+    "peers": [
+      {
+        "name": "RHP Note: No directly comparable listed integrated F&B peer in India",
+        "pe": "—",
+        "ronw": "—"
+      }
+    ],
+    "promoters": "Sanjay Manohar Vazirani (49.50% pre-IPO); Promoter Group 63.40% pre-IPO -> ~47.72% post-IPO.",
+    "objects": [
+      "Expansion of centralised kitchens, cloud kitchens & restaurant outlets (~₹192 Cr fresh issue).",
+      "Offer for Sale of 88,35,382 equity shares by existing shareholders."
+    ],
+    "risks": [
+      "Only 10% Retail quota; QIB ex-anchor at 1.00x on Day 2 (below >5x safety hurdle).",
+      "GMP contracted from +₹12 to +₹3.50 (+1.83% — ₹273 est. gain/lot, thin downside cushion)."
+    ],
+    "sources": [
+      {
+        "label": "Chittorgarh Live Sub",
+        "url": "https://www.chittorgarh.com/ipo_subscription/foodlink-fb-ipo/2493/"
+      },
+      {
+        "label": "InvestorGain GMP",
+        "url": "https://www.investorgain.com/gmp/foodlink-fb-ipo/1810/"
+      },
+      {
+        "label": "Zerodha IPO",
+        "url": "https://zerodha.com/ipo/419785/foodlink-fb-holdings-india/"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "Luxury wedding/corporate catering (53% rev), Jade banquets & casual dining (China Bistro, India Bistro, Art of Dum) across India & UAE."
+  },
+  {
+    "id": "airpro-tech",
+    "name": "Airpro Technology India",
+    "board": "SME",
+    "status": "OPEN",
+    "sector": "Industrial Air Blowers & Fans (SME)",
+    "verdict": "AVOID",
+    "verdictReason": "Day 1 sub 0.80x (Retail 1.00x, NII 0.59x, 0% QIB quota). Fixed price ₹99, GMP +₹3.00 (+3.03%). High ₹2,37,600 min ticket with zero institutional cushion.",
+    "priceBand": "₹99 (Fixed)",
+    "upperPrice": 99,
+    "lotSize": 2400,
+    "minInvest": 237600,
+    "retailQuota": "49.96%",
+    "issueSizeCr": 35.64,
+    "freshCr": 27.13,
+    "ofsCr": 6.73,
+    "opens": "27 Nov",
+    "closes": "01 Dec",
+    "allotmentDate": "02 Dec 2026",
+    "listingDate": "04 Dec 2026",
+    "anchorDate": "N/A (Fixed Price)",
+    "gmp": 3,
+    "gmpNote": "InvestorGain Nov 29 1:02 PM (+3.03%)",
+    "totalSub": 0.8,
+    "qibSub": 0,
+    "hniSub": 0.59,
+    "retSub": 1,
+    "peUpper": 15.59,
+    "peerAvgPe": null,
+    "mcapCr": 123.77,
+    "ronw": "47.10%",
+    "registrar": "MUFG Intime India",
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "financials": [
+      {
+        "period": "FY24",
+        "rev": 22,
+        "ebitda": null,
+        "ebitdaMargin": "-",
+        "pat": 1.13,
+        "patMargin": "5.14%",
+        "eps": null
+      },
+      {
+        "period": "FY25",
+        "rev": 28.01,
+        "ebitda": 4.28,
+        "ebitdaMargin": "15.28%",
+        "pat": 2.29,
+        "patMargin": "8.19%",
+        "eps": null
+      },
+      {
+        "period": "FY26",
+        "rev": 39.09,
+        "ebitda": 9.41,
+        "ebitdaMargin": "24.06%",
+        "pat": 6.08,
+        "patMargin": "15.55%",
+        "eps": null
+      },
+      {
+        "period": "H1 FY27",
+        "rev": 19.32,
+        "ebitda": null,
+        "ebitdaMargin": "-",
+        "pat": 3.18,
+        "patMargin": "16.46%",
+        "eps": null
+      }
+    ],
+    "peers": [],
+    "promoters": "Jaipur-based promoter group (Airpro Technology India Pvt Ltd, est. 2014).",
+    "objects": [
+      "Working capital & capacity expansion (₹27.13 Cr fresh issue + ₹6.73 Cr OFS)."
+    ],
+    "risks": [
+      "0% QIB allocation and weak Day 1 demand (0.80x).",
+      "High ₹2,37,600 minimum 2-lot commitment for +3.03% GMP."
+    ],
+    "sources": [
+      {
+        "label": "Chittorgarh SME Sub",
+        "url": "https://www.chittorgarh.com/ipo_subscription/airpro-technology-ipo/3161/"
+      },
+      {
+        "label": "InvestorGain GMP",
+        "url": "https://www.investorgain.com/gmp/airpro-technology-ipo/2316/"
+      },
+      {
+        "label": "Zerodha IPO",
+        "url": "https://zerodha.com/ipo/463693/airpro-technology-india/"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "Jaipur-based networking hardware brand (AirPro) designing & assembling Wi-Fi routers, access points, PoE switches & AirproCloud; 79.3% China imports."
+  },
+  {
+    "id": "matangi-rubber",
+    "name": "Matangi Rubber",
+    "board": "MAINBOARD",
+    "status": "UPCOMING",
+    "sector": "Rubber Recycling & Solid Tyres",
+    "verdict": "CAN APPLY",
+    "verdictReason": "Opens Tue, Dec 1 (Anchor Mon, Nov 30). Strong +₹30.00 GMP (+17.44%, est. ₹202, +₹2,610/lot), FY26 PAT ₹22.33 Cr (+11% YoY), 20.98% RoNW. Confirm Day 3 QIB >5x.",
+    "priceBand": "₹163 – ₹172",
+    "upperPrice": 172,
+    "lotSize": 87,
+    "minInvest": 14964,
+    "retailQuota": "35%",
+    "issueSizeCr": 125.16,
+    "freshCr": 99.1,
+    "ofsCr": 26.06,
+    "opens": "01 Dec",
+    "closes": "03 Dec",
+    "allotmentDate": "04 Dec 2026",
+    "listingDate": "08 Dec 2026",
+    "anchorDate": "30 Nov 2026",
+    "gmp": 30,
+    "gmpNote": "InvestorGain Nov 29 2:02 PM (+17.44%)",
+    "totalSub": null,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "peUpper": 16.6,
+    "peerAvgPe": 20.5,
+    "mcapCr": null,
+    "ronw": "20.98%",
+    "registrar": "Bigshare Services",
+    "registrarUrl": "https://ipo.bigshareonline.com/ipo_status.html",
+    "financials": [
+      {
+        "period": "FY25",
+        "rev": 101.32,
+        "ebitda": 30.89,
+        "ebitdaMargin": "30.49%",
+        "pat": 20.03,
+        "patMargin": "19.77%",
+        "eps": 10.79
+      },
+      {
+        "period": "FY26",
+        "rev": 129.76,
+        "ebitda": 35.06,
+        "ebitdaMargin": "27.02%",
+        "pat": 22.33,
+        "patMargin": "17.21%",
+        "eps": 10.36
+      }
+    ],
+    "peers": [
+      {
+        "name": "CEAT Ltd (RHP Peer)",
+        "pe": "20.50x",
+        "ronw": "14.81%"
+      }
+    ],
+    "promoters": "Matangi Promoter Group (5 manufacturing plants; JK Tyre supplier).",
+    "objects": [
+      "Debt repayment / prepayment: ₹45.00 Cr (cuts D/E from 0.85x).",
+      "Greenfield rubber recycling & solid tyre plants in Bhind (MP): ₹27.50 Cr."
+    ],
+    "risks": [
+      "Customer concentration with major tyre OEMs (JK Tyre).",
+      "Watch anchor book on Mon, Nov 30 and Day 3 QIB >5x."
+    ],
+    "sources": [
+      {
+        "label": "Chittorgarh IPO",
+        "url": "https://www.chittorgarh.com/ipo/matangi-rubber-ipo/3136/"
+      },
+      {
+        "label": "InvestorGain GMP",
+        "url": "https://www.investorgain.com/gmp/matangi-rubber-ipo/2290/"
+      },
+      {
+        "label": "Finology Ticker",
+        "url": "https://ticker.finology.in/ipo/matangi-rubber"
+      }
+    ],
+    "industryTag": "Sunrise",
+    "businessSummary": "Circular-economy rubber recycling & solid tyres across 5 plants; key OEM supplier to JK Tyre; building greenfield recycling capacity in MP."
+  },
+  {
+    "id": "monomark-eng",
+    "name": "Monomark Engineering (India)",
+    "board": "MAINBOARD",
+    "status": "UPCOMING",
+    "sector": "Engineering & Infra Projects",
+    "verdict": "CAN APPLY",
+    "verdictReason": "Opens Wed, Dec 2. 100% fresh issue of ₹175.50 Cr with highest GMP (+₹19.00 / +29.23%, est. ₹84, +₹4,275/lot). Watch Q1 FY27 margin dip (2.12% vs 4.61% FY26) & QIB >5x.",
+    "priceBand": "₹60 – ₹65",
+    "upperPrice": 65,
+    "lotSize": 225,
+    "minInvest": 14625,
+    "retailQuota": "35%",
+    "issueSizeCr": 175.5,
+    "freshCr": 175.5,
+    "ofsCr": 0,
+    "opens": "02 Dec",
+    "closes": "04 Dec",
+    "allotmentDate": "07 Dec 2026",
+    "listingDate": "09 Dec 2026",
+    "anchorDate": "01 Dec 2026",
+    "gmp": 19,
+    "gmpNote": "InvestorGain Nov 29 12:02 PM (+29.23%)",
+    "totalSub": null,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "peUpper": 24.07,
+    "peerAvgPe": null,
+    "mcapCr": 624.27,
+    "ronw": "22.19%",
+    "registrar": "Bigshare Services",
+    "registrarUrl": "https://ipo.bigshareonline.com/ipo_status.html",
+    "financials": [
+      {
+        "period": "FY25",
+        "rev": 476.18,
+        "ebitda": null,
+        "ebitdaMargin": "-",
+        "pat": 18.24,
+        "patMargin": "3.83%",
+        "eps": null
+      },
+      {
+        "period": "FY26",
+        "rev": 561.89,
+        "ebitda": 48.72,
+        "ebitdaMargin": "8.67%",
+        "pat": 25.9,
+        "patMargin": "4.61%",
+        "eps": 3.75
+      },
+      {
+        "period": "Q1 FY27",
+        "rev": 142.82,
+        "ebitda": 7.7,
+        "ebitdaMargin": "5.41%",
+        "pat": 3.02,
+        "patMargin": "2.12%",
+        "eps": null
+      }
+    ],
+    "peers": [],
+    "promoters": "Monomark Engineering Promoter Group.",
+    "objects": [
+      "Working capital requirements: ₹120.00 Cr.",
+      "General corporate purposes: Balance of ₹175.50 Cr 100% fresh issue."
+    ],
+    "risks": [
+      "Q1 FY27 PAT margin dipped to 2.12% (vs 4.61% in FY26).",
+      "Heavy working-capital allocation (₹120 Cr out of ₹175.50 Cr)."
+    ],
+    "sources": [
+      {
+        "label": "InvestorGain GMP",
+        "url": "https://www.investorgain.com/gmp/monomark-engineering-ipo/2232/"
+      },
+      {
+        "label": "RHP PDF",
+        "url": "https://www.monomark.co.in/wp-content/uploads/2026/11/RHP-Monomark.pdf"
+      }
+    ],
+    "industryTag": "Cyclical",
+    "businessSummary": "Heavy civil & mechanical EPC contractor with ₹1,761.92 Cr order book (Sep 2026); 35.35% of FY26 revenue from Hindustan Zinc."
+  },
+  {
+    "id": "aj-packaging",
+    "name": "A J Packaging",
+    "board": "SME",
+    "status": "UPCOMING",
+    "sector": "Packaging Solutions (SME)",
+    "verdict": "CAN APPLY",
+    "verdictReason": "Opens Tue, Dec 1 (Anchor Nov 30). Peak GMP +₹24.00 (+13.33%, est. ₹204). High ₹2,88,000 min 2-lot ticket; apply only if Day 3 overall demand crosses >20x.",
+    "priceBand": "₹175 – ₹180",
+    "upperPrice": 180,
+    "lotSize": 1600,
+    "minInvest": 288000,
+    "retailQuota": "35%",
+    "issueSizeCr": 54,
+    "freshCr": 54,
+    "ofsCr": 0,
+    "opens": "01 Dec",
+    "closes": "03 Dec",
+    "allotmentDate": "04 Dec 2026",
+    "listingDate": "08 Dec 2026",
+    "anchorDate": "30 Nov 2026",
+    "gmp": 24,
+    "gmpNote": "InvestorGain Nov 29 1:02 PM (+13.33%)",
+    "totalSub": null,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "peUpper": 23.9,
+    "peerAvgPe": 34.17,
+    "mcapCr": 189.09,
+    "ronw": "17.79%",
+    "registrar": "TBA / NSE Emerge",
+    "registrarUrl": "https://www.nseindia.com/",
+    "financials": [
+      {
+        "period": "FY25",
+        "rev": 193.45,
+        "ebitda": 21.47,
+        "ebitdaMargin": "11.10%",
+        "pat": 5.12,
+        "patMargin": "2.65%",
+        "eps": null
+      },
+      {
+        "period": "FY26",
+        "rev": 223.04,
+        "ebitda": 26.63,
+        "ebitdaMargin": "11.90%",
+        "pat": 7.91,
+        "patMargin": "3.55%",
+        "eps": 7.53
+      }
+    ],
+    "peers": [
+      {
+        "name": "Rajeshwari Cans Ltd",
+        "pe": "6.59x",
+        "ronw": "7.88%"
+      },
+      {
+        "name": "Shetron Ltd",
+        "pe": "26.13x",
+        "ronw": "6.48%"
+      },
+      {
+        "name": "RHP Peer Average",
+        "pe": "34.17x",
+        "ronw": "—"
+      }
+    ],
+    "promoters": "Ajay Agarwal, Nitin Agarwal, Ranjani Agarwal, A J Cans Pvt Ltd (92.72% -> 66.07% post-IPO).",
+    "objects": [
+      "100% Fresh Issue of ₹54.00 Cr for expansion & working capital."
+    ],
+    "risks": [
+      "Large SME minimum commitment (₹2,88,000 for 2 lots / 1,600 shares).",
+      "Must clear >20x SME subscription hurdle on Day 3."
+    ],
+    "sources": [
+      {
+        "label": "Chittorgarh SME IPO",
+        "url": "https://www.chittorgarh.com/ipo/a-j-packaging-ipo/2978/"
+      },
+      {
+        "label": "InvestorGain GMP",
+        "url": "https://www.investorgain.com/gmp/a-j-packaging-ipo/2247/"
+      }
+    ],
+    "industryTag": "Mature",
+    "businessSummary": "B2B manufacturer of printed/lacquered metal tin cans (50g–5kg) for edible oil, food & paint brands from Hyderabad & Ghaziabad units."
+  },
+  {
+    "id": "swara-baby",
+    "name": "Swara Baby Products",
+    "board": "MAINBOARD",
+    "status": "UPCOMING",
+    "sector": "Hygiene & Baby Care Products",
+    "verdict": "AVOID",
+    "verdictReason": "Opens Wed, Dec 2. Large ₹799.88 Cr issue; GMP halved to +₹1.50 (+1.35%, est. ₹112.50). Avoid unless QIB demand exceeds >5x.",
+    "priceBand": "₹105 – ₹111",
+    "upperPrice": 111,
+    "lotSize": 135,
+    "minInvest": 14985,
+    "retailQuota": "35%",
+    "issueSizeCr": 799.88,
+    "freshCr": 400,
+    "ofsCr": 399.88,
+    "opens": "02 Dec",
+    "closes": "04 Dec",
+    "allotmentDate": "07 Dec 2026",
+    "listingDate": "09 Dec 2026",
+    "anchorDate": "01 Dec 2026",
+    "gmp": 1.5,
+    "gmpNote": "InvestorGain Nov 29 12:37 PM (+1.35%)",
+    "totalSub": null,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "peUpper": 48.26,
+    "peerAvgPe": 22.01,
+    "mcapCr": 3211.56,
+    "ronw": "2.91%",
+    "registrar": "TBA",
+    "registrarUrl": "https://www.bseindia.com/investors/appli_check.aspx",
+    "financials": [
+      {
+        "period": "FY25",
+        "rev": 942.97,
+        "ebitda": null,
+        "ebitdaMargin": "-",
+        "pat": 80.67,
+        "patMargin": "8.55%",
+        "eps": null
+      },
+      {
+        "period": "FY26",
+        "rev": 1163.9,
+        "ebitda": 192.77,
+        "ebitdaMargin": "16.56%",
+        "pat": 95.58,
+        "patMargin": "8.21%",
+        "eps": null
+      },
+      {
+        "period": "Q1 FY27",
+        "rev": 322.88,
+        "ebitda": 42.5,
+        "ebitdaMargin": "13.16%",
+        "pat": 16.61,
+        "patMargin": "5.14%",
+        "eps": null
+      }
+    ],
+    "peers": [
+      {
+        "name": "Personal Care Sector Avg (RHP)",
+        "pe": "22.01x",
+        "ronw": "—"
+      }
+    ],
+    "promoters": "Brainbees Solutions Ltd (FirstCry) & Anadya Bon Merchari LLP (selling up to ₹300 Cr OFS).",
+    "objects": [
+      "Manufacturing capacity expansion, debt reduction & OFS component."
+    ],
+    "risks": [
+      "GMP collapsed to +1.35%, offering negligible listing margin of safety."
+    ],
+    "sources": [
+      {
+        "label": "Chittorgarh IPO",
+        "url": "https://www.chittorgarh.com/ipo/swara-baby-products-ipo/3186/"
+      },
+      {
+        "label": "InvestorGain GMP",
+        "url": "https://www.investorgain.com/gmp/swara-baby-products-ipo/2340/"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "India’s largest contract manufacturer of baby/adult diapers & feminine hygiene (37% baby-diaper share; FirstCry/Brainbees & Piramal client)."
+  },
+  {
+    "id": "watrana-rentals",
+    "name": "Watrana Rentals",
+    "board": "SME",
+    "status": "LISTED",
+    "sector": "MHE & Industrial Equipment Rental",
+    "verdictReason": "Subscribed 150.55x; opened slightly below issue at ₹243 (-0.82%) on Nov 27 and recovered to close at ₹251.00 (+2.45%).",
+    "issuePrice": 245,
+    "priceNow": 251,
+    "lotSize": 1200,
+    "listedDate": "27 Nov",
+    "totalSub": 150.55,
+    "defaultAction": "BOOK 50% & TRAIL SL",
+    "defaultTrailSl": 238,
+    "exitNote": "Recovered from ₹243 open to ₹251 (+2.45%). Trail stop-loss tightly at ₹238 or exit on strength toward ₹265.",
+    "sources": [
+      {
+        "label": "Trendlyne Quote",
+        "url": "https://trendlyne.com/equity/3723926/WATRANA/watrana-rentals-ltd/"
+      },
+      {
+        "label": "Chittorgarh IPO",
+        "url": "https://www.chittorgarh.com/ipo/watrana-rentals-ipo/2503/"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "B2B rental fleet of Material Handling Equipment (MHE) & Aerial Work Platforms for warehousing, infra & logistics."
+  },
+  {
+    "id": "mahanadi-coalfields",
+    "name": "Mahanadi Coalfields",
+    "board": "MAINBOARD",
+    "status": "LISTED",
+    "sector": "Mining & Thermal Coal (PSU)",
+    "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57% vs ₹136 issue price).",
+    "issuePrice": 136,
+    "priceNow": 132.5,
+    "lotSize": 110,
+    "listedDate": "27 Nov",
+    "totalSub": 1.52,
+    "defaultAction": "HOLD VALUE / SL ₹129",
+    "defaultTrailSl": 129,
+    "exitNote": "Trading at ₹132.50 (-2.57%). Fundamental value at ~8.2x P/E; exit if short-term trader, or keep hard SL at ₹129.",
+    "sources": [
+      {
+        "label": "Trendlyne Quote",
+        "url": "https://trendlyne.com/equity/3725853/MAHACOAL/mahanadi-coalfields-ltd/"
+      },
+      {
+        "label": "Finology Analysis",
+        "url": "https://ticker.finology.in/discover/market-update/mahanadi-coalfields-ipo-analysis"
+      }
+    ],
+    "industryTag": "Mature",
+    "businessSummary": "Coal India’s flagship PSU subsidiary producing thermal coal in Odisha; virtually debt-free with ₹20,292 Cr cash, facing long-term energy transition."
+  },
+  {
+    "id": "crystal-crop",
+    "name": "Crystal Crop Protection",
+    "board": "MAINBOARD",
+    "status": "LISTED",
+    "sector": "Agrochemicals & Seeds",
+    "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16% vs ₹272 issue price) on Nov 27.",
+    "issuePrice": 272,
+    "priceNow": 263.4,
+    "lotSize": 55,
+    "listedDate": "26 Nov",
+    "defaultAction": "EXIT ON BOUNCE",
+    "defaultTrailSl": 258,
+    "exitNote": "Down -3.16% at ₹263.40. Exit on bounce toward ₹272–₹275; strict hard stop-loss at ₹258.",
+    "sources": [
+      {
+        "label": "Trendlyne Quote",
+        "url": "https://trendlyne.com/equity/3723925/CRYSTALCP/crystal-crop-protection-ltd/"
+      },
+      {
+        "label": "Finology Analysis",
+        "url": "https://ticker.finology.in/discover/market-update/crystal-crop-protection-ipo-analysis"
+      }
+    ],
+    "industryTag": "Cyclical",
+    "businessSummary": "Integrated agrochemicals, crop protection & seeds player; monsoon-dependent with high working capital & regulatory litigation."
+  },
+  {
+    "id": "hgs-india",
+    "name": "HGS (India)",
+    "board": "SME",
+    "status": "LISTED",
+    "sector": "Industrial / Engineering SME",
+    "verdictReason": "Subscribed 248.58x (QIB 35.29x); listed at ₹160 (+33.3%) and rallied to ₹225.05 (+87.5%).",
+    "issuePrice": 120,
+    "priceNow": 225.05,
+    "lotSize": 1200,
+    "listedDate": "6 Nov",
+    "totalSub": 248.58,
+    "defaultAction": "HOLD & TRAIL SL",
+    "defaultTrailSl": 210,
+    "exitNote": "Up +87.5%. Book 50% if not booked; trail stop-loss at ₹210 on remaining shares.",
+    "sources": [
+      {
+        "label": "Chittorgarh Sub",
+        "url": "https://www.chittorgarh.com/ipo_subscription/hgs-india-ipo/2981/"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "NSE SME industrial engineering & precision component supplier; 248.58x subscribed."
+  },
+  {
+    "id": "bls-polymers",
+    "name": "BLS Polymers",
+    "board": "MAINBOARD",
+    "status": "LISTED",
+    "sector": "Specialty Polymers",
+    "verdictReason": "100% fresh issue subscribed 241.22x (QIB 186.18x); listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
+    "issuePrice": 150,
+    "priceNow": 271.07,
+    "lotSize": 100,
+    "listedDate": "3 Nov",
+    "totalSub": 241.22,
+    "defaultAction": "HOLD & TRAIL SL",
+    "defaultTrailSl": 255,
+    "exitNote": "Up +80.7%. Hold balance with trailing stop-loss at ₹255.",
+    "sources": [
+      {
+        "label": "Chittorgarh Sub",
+        "url": "https://www.chittorgarh.com/ipo_subscription/bls-polymers-ipo/2559/"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "Specialty polymer compounds & masterbatches manufacturer for cables, pipes & packaging; 100% fresh issue."
+  },
+  {
+    "id": "maxwell-eng",
+    "name": "Maxwell Engineering Solutions",
+    "board": "SME",
+    "status": "LISTED",
+    "sector": "Precision Engineering",
+    "verdictReason": "100% fresh issue ₹57.64 Cr; listed at ₹300.20 (+90%) on Nov 6 and held ₹275.00 (+73.9%).",
+    "issuePrice": 158,
+    "priceNow": 275,
+    "lotSize": 1600,
+    "listedDate": "6 Nov",
+    "defaultAction": "BOOK 50% & TRAIL SL",
+    "defaultTrailSl": 265,
+    "exitNote": "Up +73.9%. Book 50% gains and trail stop-loss at ₹265.",
+    "sources": [
+      {
+        "label": "INDmoney Quote",
+        "url": "https://www.indmoney.com/stocks/maxwell-engineering-solutions-ltd-share-price"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "Precision engineering & machined components manufacturer for industrial OEMs; 100% fresh issue."
+  },
+  {
+    "id": "bombay-coated",
+    "name": "Bombay Coated & Special Steels",
+    "board": "MAINBOARD",
+    "status": "LISTED",
+    "sector": "Steel Processing",
+    "verdictReason": "100% fresh issue subscribed 63.89x (QIB 37.32x); listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
+    "issuePrice": 82,
+    "priceNow": 94.81,
+    "lotSize": 182,
+    "listedDate": "5 Nov",
+    "totalSub": 63.89,
+    "defaultAction": "BOOK 50% & TRAIL SL",
+    "defaultTrailSl": 89,
+    "exitNote": "Up +15.6%. Book 50% listing profit and trail stop-loss at ₹89.",
+    "sources": [
+      {
+        "label": "Chittorgarh Sub",
+        "url": "https://www.chittorgarh.com/ipo_subscription/bombay-coated-and-special-steels-ipo/2671/"
+      }
+    ],
+    "industryTag": "Cyclical",
+    "businessSummary": "Coated & special steel processing and distribution player; 100% fresh issue."
+  },
+  {
+    "id": "vedant-poly",
+    "name": "Vedant Poly Fabs",
+    "board": "SME",
+    "status": "LISTED",
+    "sector": "Packaging & Polymers",
+    "verdictReason": "Subscribed 1.90x; listed flat at ₹94 and slid to ₹77.00 (-18.1%).",
+    "issuePrice": 94,
+    "priceNow": 77,
+    "lotSize": 1200,
+    "listedDate": "9 Nov",
+    "totalSub": 1.9,
+    "defaultAction": "CUT LOSSES / EXIT",
+    "defaultTrailSl": 74,
+    "exitNote": "Down -18.1% below issue price. Exit on bounce; hard SL ₹74 — do not average down.",
+    "sources": [
+      {
+        "label": "Chittorgarh IPO",
+        "url": "https://www.chittorgarh.com/ipo/vedant-poly-fabs-ipo/3143/"
+      }
+    ],
+    "industryTag": "Mature",
+    "businessSummary": "Commodity woven polypropylene (PP) & HDPE packaging sacks manufacturer; low entry barriers."
+  },
+  {
+    "id": "antala-ind",
+    "name": "Antala Industries",
+    "board": "SME",
+    "status": "LISTED",
+    "sector": "Industrial SME",
+    "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
+    "issuePrice": 66,
+    "priceNow": 45,
+    "lotSize": 2000,
+    "listedDate": "11 Nov",
+    "totalSub": 8.17,
+    "defaultAction": "EXIT / DO NOT AVG",
+    "defaultTrailSl": 43,
+    "exitNote": "Down -31.8%. Cut exposure on liquidity; do not average down.",
+    "sources": [
+      {
+        "label": "Chittorgarh Sub",
+        "url": "https://www.chittorgarh.com/ipo_subscription/antala-industries-ipo/3221/"
+      }
+    ],
+    "industryTag": "Mature",
+    "businessSummary": "Small-cap industrial trading & manufacturing SME; hit 20% lower circuit post flat GMP."
+  }
+];
+
+    const STORAGE_KEY = 'ipo_dashboard_allotments_v3';
+    const REFRESH_INTERVAL_SEC = 300; // 5 minutes
+
+    const state = {
+      ipos: JSON.parse(JSON.stringify(IPO_DATA)),
+      allotments: {},
+      filters: { verdict: 'ALL', board: 'ALL', query: '' },
+      riskMode: 'balanced',
+      autoRefresh: { enabled: true, secondsLeft: REFRESH_INTERVAL_SEC, timerId: null, lastUpdated: '15:30:00 IST' },
+      activeDrawerId: null,
+      activeDrawerTab: 'overview',
+      chartInstance: null
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          if (parsed.allotments && typeof parsed.allotments === 'object') {
+            Object.keys(parsed.allotments).forEach(k => {
+              const entry = parsed.allotments[k];
+              if (entry && typeof entry === 'object' && ['pending', 'yes', 'no'].includes(entry.status)) {
+                const lots = Number.isFinite(Number(entry.lots)) ? Math.min(50, Math.max(1, Math.floor(Number(entry.lots)))) : 1;
+                state.allotments[k] = { status: entry.status, lots };
+              }
+            });
+          }
+          if (['conservative', 'balanced', 'aggressive'].includes(parsed.riskMode)) {
+            state.riskMode = parsed.riskMode;
+          }
+        }
+      }
+    } catch (e) {}
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          allotments: state.allotments,
+          riskMode: state.riskMode
+        }));
+      } catch (e) {}
+    }
+
+    function updateLiveHeaderClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+      document.getElementById('headerDate').textContent = dateStr;
+
+      const istParts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Kolkata',
+        weekday: 'short',
+        hour: 'numeric',
+        minute: 'numeric',
+        hour12: false
+      }).formatToParts(now);
+      const getPart = (t) => istParts.find(p => p.type === t)?.value || '';
+      const day = getPart('weekday');
+      const hour = parseInt(getPart('hour'), 10) || 0;
+      const minute = parseInt(getPart('minute'), 10) || 0;
+      const mins = hour * 60 + minute;
+
+      const badge = document.getElementById('marketStatusBadge');
+      if (day === 'Sat' || day === 'Sun') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Markets Closed (Weekend)';
+      } else if (mins >= 600 && mins <= 990) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Bidding Open (10:00–16:30 UPI)';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-300';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> After-Hours IST';
+      }
+    }
+
+    function fmtINR(n) {
+      if (n === null || n === undefined || !Number.isFinite(Number(n))) return '—';
+      return '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+
+    function fmtSignINR(n) {
+      if (n === null || n === undefined || !Number.isFinite(Number(n))) return '—';
+      const num = Number(n);
+      const abs = Math.abs(num).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+      return (num >= 0 ? '+₹' : '-₹') + abs;
+    }
+
+    function industryBadge(tag) {
+      if (tag === 'Sunrise') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Sunrise</span>';
+      if (tag === 'Growth') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Growth</span>';
+      if (tag === 'Cyclical') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Cyclical</span>';
+      if (tag === 'Mature') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Mature</span>';
+      return '';
+    }
+
+    function verdictBadgeClass(v) {
+      if (v === 'MUST APPLY') return 'bg-emerald-100 text-emerald-800 border border-emerald-300';
+      if (v === 'CAN APPLY') return 'bg-blue-100 text-blue-800 border border-blue-300';
+      if (v === 'WAIT & WATCH') return 'bg-amber-100 text-amber-800 border border-amber-300';
+      if (v === 'LISTED') return 'bg-slate-100 text-slate-700 border border-slate-300';
+      return 'bg-rose-100 text-rose-800 border border-rose-300';
+    }
+
+    function computeTrailSl(ipo, riskMode) {
+      const priceNow = Number(ipo.priceNow);
+      const issuePrice = Number(ipo.issuePrice);
+      const baseSl = Number(ipo.defaultTrailSl);
+      if (!Number.isFinite(priceNow) || priceNow <= 0) return 0;
+
+      if (Number.isFinite(issuePrice) && priceNow < issuePrice) {
+        const hard = Number.isFinite(baseSl) && baseSl < priceNow ? baseSl : +(priceNow * 0.95).toFixed(2);
+        return Math.max(0.05, hard);
+      }
+
+      let trail = Number.isFinite(baseSl) ? baseSl : +(priceNow * 0.92).toFixed(2);
+      if (riskMode === 'conservative') trail = +(priceNow * 0.96).toFixed(2);
+      else if (riskMode === 'aggressive') trail = +(priceNow * 0.88).toFixed(2);
+
+      if (trail >= priceNow) trail = +(priceNow * 0.95).toFixed(2);
+      return Math.max(0.05, trail);
+    }
+
+    function computeHniTickets(upperPrice, lotSize) {
+      if (!Number.isFinite(upperPrice) || !Number.isFinite(lotSize) || upperPrice <= 0 || lotSize <= 0) {
+        return null;
+      }
+      const oneLotVal = upperPrice * lotSize;
+      const shniLots = Math.max(1, Math.ceil(200001 / oneLotVal));
+      const bhniLots = Math.max(1, Math.ceil(1000001 / oneLotVal));
+      return {
+        retail: { lots: 1, shares: lotSize, amount: oneLotVal },
+        shni: { lots: shniLots, shares: shniLots * lotSize, amount: shniLots * oneLotVal },
+        bhni: { lots: bhniLots, shares: bhniLots * lotSize, amount: bhniLots * oneLotVal }
+      };
+    }
+
+    function matchesFilters(ipo, applyVerdictFilter) {
+      const f = state.filters;
+      if (applyVerdictFilter && f.verdict !== 'ALL' && ipo.verdict !== f.verdict) return false;
+      if (f.board !== 'ALL' && ipo.board !== f.board) return false;
+      if (f.query.trim()) {
+        const q = f.query.trim().toLowerCase();
+        const hay = (ipo.name + ' ' + (ipo.sector || '') + ' ' + (ipo.verdict || '')).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function render() {
+      updateLiveHeaderClock();
+      const openList = state.ipos.filter(i => i.status === 'OPEN' && matchesFilters(i, true));
+      const upcomingList = state.ipos.filter(i => i.status === 'UPCOMING' && matchesFilters(i, true));
+
+      const allListed = state.ipos.filter(i => i.status === 'LISTED');
+      const hiddenCount = allListed.filter(i => state.allotments[i.id]?.status === 'no').length;
+      const visibleListed = allListed.filter(i => state.allotments[i.id]?.status !== 'no' && matchesFilters(i, false));
+
+      const totalOpen = state.ipos.filter(i => i.status === 'OPEN').length;
+      const totalUp = state.ipos.filter(i => i.status === 'UPCOMING').length;
+
+      document.getElementById('headerCounts').textContent = `${totalOpen} open · ${totalUp} opening soon · ${allListed.length - hiddenCount} recently listed`;
+      document.getElementById('openCountBadge').textContent = openList.length;
+      document.getElementById('upcomingCountBadge').textContent = upcomingList.length;
+      document.getElementById('listedCountBadge').textContent = visibleListed.length;
+
+      const restoreBtn = document.getElementById('restoreHiddenBtn');
+      if (hiddenCount > 0) {
+        restoreBtn.textContent = `Restore ${hiddenCount} hidden`;
+        restoreBtn.classList.remove('hidden');
+      } else {
+        restoreBtn.classList.add('hidden');
+      }
+
+      const actionableCount = state.ipos.filter(i => (i.status === 'OPEN' || i.status === 'UPCOMING') && (i.verdict === 'MUST APPLY' || i.verdict === 'CAN APPLY')).length;
+      document.getElementById('kpiActionable').textContent = actionableCount;
+
+      renderOpenTable(openList);
+      renderUpcomingTable(upcomingList);
+      renderListedTable(visibleListed);
+      renderAllottedSummary();
+    }
+
+    function renderOpenTable(list) {
+      const tbody = document.getElementById('openTableBody');
+      if (!list.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="10" class="py-6 px-4 text-center text-xs text-slate-500">
+              No IPOs match current filters in Open for Bidding.
+            </td>
+          </tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(i => {
+        const gmpPct = (i.gmp !== null && Number(i.upperPrice) > 0) ? ((i.gmp / i.upperPrice) * 100).toFixed(1) : null;
+        return `
+          <tr class="hover:bg-slate-50 cursor-pointer transition" data-open-id="${escapeHtml(i.id)}">
+            <td class="py-3 px-4 font-semibold text-slate-900">
+              <div class="flex items-center gap-2">
+                <span>${escapeHtml(i.name)}</span>
+                ${i.board === 'SME' ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">SME</span>' : ''}
+              </div>
+              <div class="text-[11px] font-normal text-slate-500 mt-0.5 flex items-center gap-1.5 flex-wrap">${industryBadge(i.industryTag)}<span>${escapeHtml(i.businessSummary || i.sector || '')}</span></div>
+            </td>
+            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${verdictBadgeClass(i.verdict)}">${escapeHtml(i.verdict)}</span></td>
+            <td class="py-3 px-3 text-right mono text-slate-700">${escapeHtml(i.priceBand)}</td>
+            <td class="py-3 px-3 text-right mono text-slate-700">${fmtINR(i.minInvest)}</td>
+            <td class="py-3 px-3 text-right mono font-semibold text-slate-900">${i.totalSub !== null ? Number(i.totalSub).toFixed(2) + 'x' : '—'}</td>
+            <td class="py-3 px-3 text-right mono text-slate-700">${i.qibSub !== null ? Number(i.qibSub).toFixed(2) + 'x' : '—'}</td>
+            <td class="py-3 px-3 text-right mono text-slate-700">${i.hniSub !== null ? Number(i.hniSub).toFixed(2) + 'x' : '—'}</td>
+            <td class="py-3 px-3 text-right mono text-slate-700">${i.retSub !== null ? Number(i.retSub).toFixed(2) + 'x' : '—'}</td>
+            <td class="py-3 px-3 text-right mono font-semibold ${i.gmp > 0 ? 'text-emerald-700' : 'text-slate-500'}">${i.gmp !== null ? `+₹${i.gmp} (${gmpPct}%)` : '—'}</td>
+            <td class="py-3 px-4 text-right mono text-xs text-slate-600">${escapeHtml(i.opens)} – ${escapeHtml(i.closes)}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderUpcomingTable(list) {
+      const tbody = document.getElementById('upcomingTableBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 px-4 text-center text-xs text-slate-500">No upcoming IPOs match current filters.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(i => {
+        const gmpPct = (i.gmp !== null && Number(i.upperPrice) > 0) ? ((i.gmp / i.upperPrice) * 100).toFixed(1) : null;
+        const freshPct = Number(i.issueSizeCr) > 0 ? Math.round(((i.freshCr || 0) / i.issueSizeCr) * 100) + '%' : '—';
+        return `
+          <tr class="hover:bg-slate-50 cursor-pointer transition" data-open-id="${escapeHtml(i.id)}">
+            <td class="py-3 px-4 font-semibold text-slate-900">
+              <div class="flex items-center gap-2">
+                <span>${escapeHtml(i.name)}</span>
+                ${i.board === 'SME' ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">SME</span>' : ''}
+              </div>
+              <div class="text-[11px] font-normal text-slate-500 mt-0.5 flex items-center gap-1.5 flex-wrap">${industryBadge(i.industryTag)}<span>${escapeHtml(i.businessSummary || i.sector)}</span></div>
+            </td>
+            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${verdictBadgeClass(i.verdict)}">${escapeHtml(i.verdict)}</span></td>
+            <td class="py-3 px-3 text-right mono text-slate-700">${escapeHtml(i.priceBand)}</td>
+            <td class="py-3 px-3 text-right mono text-slate-700">${fmtINR(i.minInvest)}</td>
+            <td class="py-3 px-3 text-right mono text-slate-700">${freshPct}</td>
+            <td class="py-3 px-3 text-right mono font-semibold ${i.gmp > 0 ? 'text-emerald-700' : 'text-slate-400'}">${i.gmp !== null ? `+₹${i.gmp} (${gmpPct}%)` : 'TBA'}</td>
+            <td class="py-3 px-4 text-right mono text-xs text-slate-700 font-medium">${escapeHtml(i.opens)}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderListedTable(list) {
+      const tbody = document.getElementById('listedTableBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 px-4 text-center text-xs text-slate-500">No recently listed IPOs visible. Use "Restore hidden" above if needed.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(i => {
+        const hasPrice = Number.isFinite(Number(i.priceNow)) && Number(i.priceNow) > 0 && Number.isFinite(Number(i.issuePrice)) && Number(i.issuePrice) > 0;
+        const pct = hasPrice ? ((Number(i.priceNow) - Number(i.issuePrice)) / Number(i.issuePrice)) * 100 : 0;
+        const pctStr = (pct >= 0 ? '+' : '') + pct.toFixed(1) + '%';
+        const allot = state.allotments[i.id] || { status: 'pending', lots: 1 };
+        const trailSl = computeTrailSl(i, state.riskMode);
+
+        let actionCell = `<span class="text-xs text-slate-400">Select Yes for Trail SL</span>`;
+        if (allot.status === 'yes') {
+          const isGain = i.priceNow >= i.issuePrice;
+          actionCell = `
+            <div class="inline-flex flex-col items-end">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold ${isGain ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${escapeHtml(i.defaultAction)}</span>
+              <span class="text-[11px] mono text-slate-600 mt-0.5">${isGain ? 'Trail SL' : 'Hard SL'}: <strong>₹${trailSl}</strong></span>
+            </div>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50 transition ${allot.status === 'yes' ? 'bg-emerald-50/30' : ''}">
+            <td class="py-3 px-4 font-semibold text-slate-900 cursor-pointer" data-open-id="${escapeHtml(i.id)}">
+              <div class="flex items-center gap-2">
+                <span class="hover:underline">${escapeHtml(i.name)}</span>
+                ${i.board === 'SME' ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">SME</span>' : ''}
+              </div>
+              <div class="text-[11px] font-normal text-slate-400">${escapeHtml(i.sector)}</div>
+            </td>
+            <td class="py-3 px-3 text-right mono text-slate-600">${Number(i.issuePrice) > 0 ? '₹' + Number(i.issuePrice) : '—'}</td>
+            <td class="py-3 px-3 text-right mono font-semibold text-slate-900">${Number(i.priceNow) > 0 ? '₹' + Number(i.priceNow).toFixed(2) : '—'}</td>
+            <td class="py-3 px-3 text-right mono font-semibold ${pct >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${pctStr}</td>
+            <td class="py-3 px-3 text-right mono text-xs text-slate-500">${escapeHtml(i.listedDate)}</td>
+            <td class="py-3 px-3 text-center">
+              <div class="inline-flex rounded-lg border border-slate-200 overflow-hidden text-xs">
+                <button type="button" data-allot-id="${escapeHtml(i.id)}" data-allot-val="yes" class="px-2.5 py-1 font-semibold ${allot.status === 'yes' ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 hover:bg-slate-100'}">Yes</button>
+                <button type="button" data-allot-id="${escapeHtml(i.id)}" data-allot-val="no" class="px-2.5 py-1 font-semibold border-l border-slate-200 bg-white text-slate-600 hover:bg-rose-50 hover:text-rose-700">No</button>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-right">${actionCell}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderAllottedSummary(preserveFocusId) {
+      const yesEntries = state.ipos.filter(i => i.status === 'LISTED' && state.allotments[i.id]?.status === 'yes');
+      const panel = document.getElementById('allottedPanel');
+      const grid = document.getElementById('allottedCardsGrid');
+
+      let totalInvested = 0;
+      let totalCurrent = 0;
+
+      yesEntries.forEach(i => {
+        const lots = Math.min(50, Math.max(1, state.allotments[i.id]?.lots || 1));
+        const lotSize = Number(i.lotSize) > 0 ? Number(i.lotSize) : 1;
+        const shares = lots * lotSize;
+        const ip = Number(i.issuePrice) > 0 ? Number(i.issuePrice) : 0;
+        const pn = Number(i.priceNow) > 0 ? Number(i.priceNow) : ip;
+        totalInvested += shares * ip;
+        totalCurrent += shares * pn;
+      });
+
+      const pnl = totalCurrent - totalInvested;
+      document.getElementById('kpiAllottedCount').textContent = yesEntries.length;
+      document.getElementById('kpiAllottedSub').textContent = yesEntries.length ? 'Active exit & trail-stop tracking' : 'Mark "Yes" below to track exits';
+      const pnlEl = document.getElementById('kpiAllottedPnl');
+      pnlEl.textContent = fmtSignINR(pnl);
+      pnlEl.className = `text-2xl font-bold mt-1 mono ${pnl >= 0 ? 'text-emerald-700' : 'text-rose-600'}`;
+      document.getElementById('kpiAllottedInvested').textContent = `Invested: ${fmtINR(totalInvested)}`;
+
+      if (!yesEntries.length) {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      panel.classList.remove('hidden');
+      if (preserveFocusId) {
+        const focusedInput = grid.querySelector(`input[data-lots-id="${preserveFocusId}"]`);
+        if (focusedInput) {
+          const card = focusedInput.closest('.border');
+          const ipo = yesEntries.find(x => x.id === preserveFocusId);
+          if (card && ipo) {
+            const lots = Math.min(50, Math.max(1, state.allotments[ipo.id]?.lots || 1));
+            const shares = lots * (Number(ipo.lotSize) > 0 ? Number(ipo.lotSize) : 1);
+            const diff = shares * (Number(ipo.priceNow) - Number(ipo.issuePrice));
+            const meta = card.querySelector('.text-slate-500.mono');
+            const pnlStrong = card.querySelector('strong.mono');
+            if (meta) meta.textContent = `${shares.toLocaleString('en-IN')} sh (${lots} lot${lots > 1 ? 's' : ''}) · CMP ₹${Number(ipo.priceNow).toFixed(2)}`;
+            if (pnlStrong) {
+              pnlStrong.textContent = fmtSignINR(diff);
+              pnlStrong.className = `mono ${diff >= 0 ? 'text-emerald-700' : 'text-rose-600'}`;
+            }
+          }
+          return;
+        }
+      }
+
+      grid.innerHTML = yesEntries.map(i => {
+        const lots = Math.min(50, Math.max(1, state.allotments[i.id]?.lots || 1));
+        const lotSize = Number(i.lotSize) > 0 ? Number(i.lotSize) : 1;
+        const shares = lots * lotSize;
+        const inv = shares * Number(i.issuePrice);
+        const cur = shares * Number(i.priceNow);
+        const diff = cur - inv;
+        const trailSl = computeTrailSl(i, state.riskMode);
+        const isGain = i.priceNow >= i.issuePrice;
+        return `
+          <div class="border border-slate-200 rounded-lg p-3.5 bg-slate-50/70 flex flex-col justify-between gap-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-slate-900 text-sm">${escapeHtml(i.name)}</div>
+                <div class="text-xs text-slate-500 mono">${shares.toLocaleString('en-IN')} sh (${lots} lot${lots > 1 ? 's' : ''}) · CMP ₹${Number(i.priceNow).toFixed(2)}</div>
+              </div>
+              <div class="flex items-center gap-1">
+                <label class="text-[11px] text-slate-500">Lots:</label>
+                <input type="number" min="1" max="50" value="${lots}" data-lots-id="${escapeHtml(i.id)}" class="w-12 text-center text-xs mono border border-slate-300 rounded px-1 py-0.5 bg-white" />
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs border-t border-slate-200 pt-2">
+              <span class="text-slate-600">P&amp;L: <strong class="mono ${diff >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${fmtSignINR(diff)}</strong></span>
+              <span class="mono font-bold text-slate-900">${isGain ? 'Trail SL' : 'Hard SL'}: ₹${trailSl}</span>
+            </div>
+            <div class="text-xs bg-white border border-slate-200 rounded p-2 text-slate-700">
+              <span class="font-bold ${diff >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${escapeHtml(i.defaultAction)}:</span> ${escapeHtml(i.exitNote)}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function openDrawer(id) {
+      const ipo = state.ipos.find(x => x.id === id);
+      if (!ipo) return;
+      state.activeDrawerId = id;
+      document.getElementById('drawerTitle').textContent = ipo.name;
+      const bb = document.getElementById('drawerBoardBadge');
+      bb.textContent = ipo.board;
+      bb.className = `px-2 py-0.5 rounded text-[11px] font-bold ${ipo.board === 'SME' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}`;
+      const vb = document.getElementById('drawerVerdictBadge');
+      const badgeLabel = ipo.status === 'LISTED' ? 'LISTED' : (ipo.verdict || 'WAIT & WATCH');
+      vb.textContent = badgeLabel;
+      vb.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${verdictBadgeClass(badgeLabel)}`;
+      document.getElementById('drawerSubtitle').textContent = `${ipo.sector} · ${ipo.status === 'LISTED' ? 'Listed ' + ipo.listedDate : 'Opens ' + ipo.opens + ' – ' + ipo.closes}`;
+      document.getElementById('detailDrawerOverlay').classList.remove('hidden');
+      renderDrawerContent();
+    }
+
+    function closeDrawer() {
+      document.getElementById('detailDrawerOverlay').classList.add('hidden');
+      state.activeDrawerId = null;
+      if (state.chartInstance) {
+        state.chartInstance.destroy();
+        state.chartInstance = null;
+      }
+    }
+
+    function renderDrawerContent() {
+      const ipo = state.ipos.find(x => x.id === state.activeDrawerId);
+      if (!ipo) return;
+      const body = document.getElementById('drawerBody');
+      if (state.chartInstance) {
+        state.chartInstance.destroy();
+        state.chartInstance = null;
+      }
+
+      document.querySelectorAll('.drawer-tab').forEach(btn => {
+        const active = btn.dataset.dtab === state.activeDrawerTab;
+        btn.className = `drawer-tab py-3 border-b-2 whitespace-nowrap ${active ? 'border-slate-900 text-slate-900' : 'border-transparent text-slate-500 hover:text-slate-800'}`;
+      });
+
+      if (state.activeDrawerTab === 'overview') {
+        const freshPct = Number(ipo.issueSizeCr) > 0 ? Math.round(((ipo.freshCr || 0) / ipo.issueSizeCr) * 100) : 0;
+        const gmpPct = (ipo.gmp !== null && ipo.gmp !== undefined && Number(ipo.upperPrice) > 0) ? ((ipo.gmp / ipo.upperPrice) * 100).toFixed(2) : null;
+        const tickets = ipo.status !== 'LISTED' ? computeHniTickets(ipo.upperPrice, ipo.lotSize) : null;
+        const estProfitLot = (ipo.gmp !== null && ipo.lotSize) ? Math.round(ipo.gmp * ipo.lotSize) : null;
+
+        body.innerHTML = `
+          <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">What the Company Does</span>
+              ${industryBadge(ipo.industryTag)}
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(ipo.businessSummary || ipo.sector)}</p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">${ipo.status === 'LISTED' ? 'Listing & Secondary Summary' : 'Agent Decision Thesis'}</div>
+            <p class="text-sm text-slate-800 leading-relaxed">${escapeHtml(ipo.verdictReason)}</p>
+            ${ipo.exitNote ? `<div class="mt-2 pt-2 border-t border-slate-200 text-xs text-slate-700"><strong>Post-Listing Action:</strong> ${escapeHtml(ipo.exitNote)}</div>` : ''}
+          </div>
+
+          ${tickets ? `
+          <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/40 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-blue-800">How to Apply — Exact Bid Parameters</div>
+              <span class="text-[11px] font-semibold text-blue-700">UPI Cut-Off: 4:30 PM IST on ${escapeHtml(ipo.closes)}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div class="bg-white p-2.5 rounded-lg border border-blue-100">
+                <div class="text-slate-400">Retail (1 Lot · Cut-Off ₹${ipo.upperPrice})</div>
+                <div class="font-bold mono text-slate-900 mt-0.5">${tickets.retail.shares} sh · ${fmtINR(tickets.retail.amount)}</div>
+                <div class="text-[11px] text-slate-500">Quota: ${escapeHtml(ipo.retailQuota || '35%')}</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-lg border border-blue-100">
+                <div class="text-slate-400">sHNI Min (&gt;₹2L)</div>
+                <div class="font-bold mono text-slate-900 mt-0.5">${tickets.shni.lots} lots (${tickets.shni.shares} sh)</div>
+                <div class="text-[11px] text-slate-500 mono">${fmtINR(tickets.shni.amount)}</div>
+              </div>
+              <div class="bg-white p-2.5 rounded-lg border border-blue-100">
+                <div class="text-slate-400">bHNI Min (&gt;₹10L)</div>
+                <div class="font-bold mono text-slate-900 mt-0.5">${tickets.bhni.lots} lots (${tickets.bhni.shares} sh)</div>
+                <div class="text-[11px] text-slate-500 mono">${fmtINR(tickets.bhni.amount)}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <span class="text-slate-700">Est. 1-Lot Gain at GMP: <strong class="mono text-emerald-700">${estProfitLot !== null ? fmtSignINR(estProfitLot) : '—'}</strong></span>
+              <div class="flex gap-2">
+                <a href="https://kite.zerodha.com/ipo" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-slate-900 text-white font-semibold hover:bg-slate-800">Apply on Kite ↗</a>
+                <a href="${escapeHtml(sanitizeUrl(ipo.registrarUrl || 'https://www.bseindia.com/investors/appli_check.aspx'))}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50">Registrar Status ↗</a>
+              </div>
+            </div>
+          </div>` : ''}
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-slate-200">
+              <div class="text-slate-400">Price / Band</div>
+              <div class="font-bold mono text-slate-900 mt-0.5">${escapeHtml(ipo.priceBand || '₹' + ipo.issuePrice)}</div>
+            </div>
+            <div class="p-3 rounded-lg border border-slate-200">
+              <div class="text-slate-400">GMP / Est. Debut</div>
+              <div class="font-bold mono text-emerald-700 mt-0.5">${ipo.status === 'LISTED' ? 'CMP ₹' + ipo.priceNow : (gmpPct !== null ? '+₹' + ipo.gmp + ' (' + gmpPct + '%)' : 'TBA')}</div>
+            </div>
+            <div class="p-3 rounded-lg border border-slate-200">
+              <div class="text-slate-400">Issue Structure</div>
+              <div class="font-bold mono text-slate-900 mt-0.5">${ipo.issueSizeCr ? '₹' + ipo.issueSizeCr + ' Cr (' + freshPct + '% Fresh)' : 'Listed'}</div>
+            </div>
+            <div class="p-3 rounded-lg border border-slate-200">
+              <div class="text-slate-400">Anchor / Allotment</div>
+              <div class="font-semibold text-slate-900 mt-0.5">${escapeHtml(ipo.allotmentDate ? ipo.allotmentDate : 'Listed ' + ipo.listedDate)}</div>
+            </div>
+            <div class="p-3 rounded-lg border border-slate-200">
+              <div class="text-slate-400">Listing Date</div>
+              <div class="font-semibold text-slate-900 mt-0.5">${escapeHtml(ipo.listingDate || ipo.listedDate)}</div>
+            </div>
+            <div class="p-3 rounded-lg border border-slate-200">
+              <div class="text-slate-400">Registrar</div>
+              <div class="font-semibold text-slate-900 mt-0.5">${escapeHtml(ipo.registrar || 'Exchange Listed')}</div>
+            </div>
+          </div>
+
+          ${ipo.status !== 'LISTED' ? `
+          <div class="p-4 rounded-xl border border-slate-200 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Bid &amp; GMP Verdict Simulator</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-medium text-slate-700">Simulated QIB Sub (x)</label>
+                <input id="simQibInput" type="number" step="0.5" min="0" max="500" value="${ipo.qibSub ?? 6}" class="mt-1 w-full text-xs mono border border-slate-300 rounded-lg px-2.5 py-1.5" />
+              </div>
+              <div>
+                <label class="text-xs font-medium text-slate-700">Simulated GMP (%)</label>
+                <input id="simGmpInput" type="number" step="1" min="-50" max="300" value="${gmpPct ?? 10}" class="mt-1 w-full text-xs mono border border-slate-300 rounded-lg px-2.5 py-1.5" />
+              </div>
+            </div>
+            <div id="simVerdictOutput" class="text-xs p-2.5 rounded-lg bg-slate-100 font-semibold text-slate-800"></div>
+          </div>` : ''}
+
+          <div class="pt-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Primary Sources</div>
+            <div class="flex flex-wrap gap-2">
+              ${(ipo.sources || []).map(s => `<a href="${escapeHtml(sanitizeUrl(s.url))}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-blue-600 hover:underline bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">${escapeHtml(s.label)} ↗</a>`).join('')}
+            </div>
+          </div>`;
+
+        if (ipo.status !== 'LISTED') {
+          const updateSim = () => {
+            const qRaw = parseFloat(document.getElementById('simQibInput').value);
+            const gRaw = parseFloat(document.getElementById('simGmpInput').value);
+            const q = Number.isFinite(qRaw) && qRaw >= 0 ? qRaw : 0;
+            const g = Number.isFinite(gRaw) ? Math.max(-50, Math.min(300, gRaw)) : 0;
+            const hurdle = ipo.board === 'SME' ? 20 : 5;
+            let res = 'AVOID — Fails safety hurdle or negative/flat GMP.';
+            let cls = 'bg-rose-50 text-rose-800 border border-rose-200';
+            if (q >= hurdle && g >= 15) {
+              res = `MUST APPLY — Clears ${hurdle}x hurdle (${q}x) with strong ${g}% GMP cushion.`;
+              cls = 'bg-emerald-50 text-emerald-800 border border-emerald-200';
+            } else if (q >= hurdle && g >= 5) {
+              res = `CAN APPLY — Clears ${hurdle}x hurdle (${q}x) with moderate ${g}% GMP.`;
+              cls = 'bg-blue-50 text-blue-800 border border-blue-200';
+            } else if (g >= 8 && q < hurdle) {
+              res = `WAIT & WATCH — GMP is ${g}%, but demand (${q}x) hasn't cleared ${hurdle}x yet.`;
+              cls = 'bg-amber-50 text-amber-800 border border-amber-200';
+            }
+            const out = document.getElementById('simVerdictOutput');
+            out.className = `text-xs p-2.5 rounded-lg font-semibold ${cls}`;
+            out.textContent = res;
+          };
+          document.getElementById('simQibInput').addEventListener('input', updateSim);
+          document.getElementById('simGmpInput').addEventListener('input', updateSim);
+          updateSim();
+        }
+      }
+
+      if (state.activeDrawerTab === 'financials') {
+        const fins = ipo.financials || [];
+        if (!fins.length) {
+          body.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 border border-slate-200 rounded-xl">No multi-year RHP financial table disclosed for this issue yet.</div>`;
+          return;
+        }
+        body.innerHTML = `
+          <div class="relative h-60 border border-slate-200 rounded-xl p-3 bg-white">
+            <canvas id="drhpFinChart"></canvas>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-500 uppercase border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-3">Period</th>
+                  <th class="py-2.5 px-3 text-right">Revenue (₹ Cr)</th>
+                  <th class="py-2.5 px-3 text-right">PAT (₹ Cr)</th>
+                  <th class="py-2.5 px-3 text-right">PAT %</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 mono">
+                ${fins.map(f => `
+                  <tr>
+                    <td class="py-2 px-3 font-sans font-semibold text-slate-800">${escapeHtml(f.period)}</td>
+                    <td class="py-2 px-3 text-right">${Number(f.rev).toLocaleString('en-IN')}</td>
+                    <td class="py-2 px-3 text-right font-semibold text-emerald-700">${Number(f.pat).toLocaleString('en-IN')}</td>
+                    <td class="py-2 px-3 text-right">${escapeHtml(f.patMargin)}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+
+        if (typeof Chart !== 'undefined') {
+          const ctx = document.getElementById('drhpFinChart').getContext('2d');
+          state.chartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: fins.map(f => f.period),
+              datasets: [
+                { label: 'Revenue (₹ Cr)', data: fins.map(f => f.rev), backgroundColor: '#cbd5e1', borderRadius: 4 },
+                { label: 'PAT (₹ Cr)', data: fins.map(f => f.pat), backgroundColor: '#059669', borderRadius: 4 }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+              scales: { y: { beginAtZero: true, ticks: { font: { size: 10 } } }, x: { ticks: { font: { size: 11 } } } }
+            }
+          });
+        }
+      }
+
+      if (state.activeDrawerTab === 'valuation') {
+        const peers = ipo.peers || [];
+        body.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-slate-200"><div class="text-slate-400">P/E (Upper)</div><div class="font-bold mono text-slate-900 mt-0.5">${ipo.peUpper ? ipo.peUpper + 'x' : '—'}</div></div>
+            <div class="p-3 rounded-lg border border-slate-200"><div class="text-slate-400">Peer Avg P/E</div><div class="font-bold mono text-slate-900 mt-0.5">${ipo.peerAvgPe ? ipo.peerAvgPe + 'x' : '—'}</div></div>
+            <div class="p-3 rounded-lg border border-slate-200"><div class="text-slate-400">RoNW</div><div class="font-bold mono text-slate-900 mt-0.5">${escapeHtml(ipo.ronw || '—')}</div></div>
+            <div class="p-3 rounded-lg border border-slate-200"><div class="text-slate-400">M-Cap / Issue</div><div class="font-bold mono text-slate-900 mt-0.5">${ipo.mcapCr ? '₹' + Number(ipo.mcapCr).toLocaleString('en-IN') + ' Cr' : (ipo.issueSizeCr ? '₹' + Number(ipo.issueSizeCr).toLocaleString('en-IN') + ' Cr' : '—')}</div></div>
+          </div>
+          ${peers.length ? `
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">RHP Peer Comparison</div>
+              <table class="w-full text-xs text-left">
+                <thead class="border-b border-slate-200 text-slate-400 uppercase">
+                  <tr><th class="py-2 px-3">Peer Company</th><th class="py-2 px-3 text-right">P/E Ratio</th><th class="py-2 px-3 text-right">RoNW</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 mono">
+                  ${peers.map(p => `<tr><td class="py-2 px-3 font-sans font-medium text-slate-800">${escapeHtml(p.name)}</td><td class="py-2 px-3 text-right">${escapeHtml(p.pe)}</td><td class="py-2 px-3 text-right">${escapeHtml(p.ronw)}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>` : '<p class="text-xs text-slate-500">No listed peer comparison table disclosed in RHP for this issue.</p>'}`;
+      }
+
+      if (state.activeDrawerTab === 'promoters') {
+        body.innerHTML = `
+          <div class="p-4 rounded-xl border border-slate-200 space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Promoters &amp; Shareholding</div>
+            <p class="text-xs text-slate-800 leading-relaxed">${escapeHtml(ipo.promoters || 'Details available in RHP.')}</p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Objects of the Issue</div>
+            <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">
+              ${(ipo.objects || ['General corporate purposes']).map(o => `<li>${escapeHtml(o)}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-rose-700">Key RHP Risk Flags</div>
+            <ul class="list-disc pl-4 space-y-1 text-xs text-slate-800">
+              ${(ipo.risks || ['Standard primary market & listing volatility risks.']).map(r => `<li>${escapeHtml(r)}</li>`).join('')}
+            </ul>
+          </div>`;
+      }
+    }
+
+    // Optional live feed fetch from ./ipo-data.json when deployed on Netlify / GitHub Pages
+    async function tryFetchExternalFeed() {
+      try {
+        if (window.location.protocol !== 'https:' && window.location.protocol !== 'http:') return false;
+        const resp = await fetch('./ipo-data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!resp.ok) return false;
+        const data = await resp.json();
+        if (Array.isArray(data) && data.length > 0) {
+          applyImportRows(data);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function safeStr(val, maxLen = 400) {
+      if (typeof val !== 'string') return '';
+      return val.slice(0, maxLen);
+    }
+
+    function applyImportRows(rows) {
+      let updated = 0;
+      rows.forEach(r => {
+        if (!r || typeof r !== 'object' || Array.isArray(r)) return;
+        if (typeof r.id !== 'string' || !/^[a-z0-9_-]{2,64}$/i.test(r.id)) return;
+        if (r.id === '__proto__' || r.id === 'constructor' || r.id === 'prototype') return;
+
+        let target = state.ipos.find(x => x.id === r.id);
+        if (!target) {
+          if (typeof r.name !== 'string' || !r.name.trim()) return;
+          target = {
+            id: r.id,
+            name: safeStr(r.name.trim(), 120),
+            board: r.board === 'SME' ? 'SME' : 'MAINBOARD',
+            status: ALLOWED_STATUSES.has(r.status) ? r.status : 'UPCOMING',
+            sector: safeStr(r.sector || 'Primary Issue', 80),
+            industryTag: ['Sunrise', 'Growth', 'Cyclical', 'Mature'].includes(r.industryTag) ? r.industryTag : 'Growth',
+            businessSummary: safeStr(r.businessSummary || r.sector || 'Details synced from NSE/BSE feed.', 300),
+            verdict: ALLOWED_VERDICTS.has(r.verdict) ? r.verdict : 'WAIT & WATCH',
+            verdictReason: safeStr(r.verdictReason || 'Synced from live IPO feed. Verify RHP & Day 3 QIB hurdle.', 400),
+            priceBand: safeStr(r.priceBand || 'TBA', 40),
+            upperPrice: Number.isFinite(Number(r.upperPrice)) && Number(r.upperPrice) > 0 ? Number(r.upperPrice) : null,
+            lotSize: Number.isFinite(Number(r.lotSize)) && Number(r.lotSize) > 0 ? Math.floor(Number(r.lotSize)) : null,
+            minInvest: Number.isFinite(Number(r.minInvest)) && Number(r.minInvest) > 0 ? Number(r.minInvest) : null,
+            issueSizeCr: Number.isFinite(Number(r.issueSizeCr)) && Number(r.issueSizeCr) >= 0 ? Number(r.issueSizeCr) : 0,
+            freshCr: Number.isFinite(Number(r.freshCr)) && Number(r.freshCr) >= 0 ? Number(r.freshCr) : 0,
+            ofsCr: Number.isFinite(Number(r.ofsCr)) && Number(r.ofsCr) >= 0 ? Number(r.ofsCr) : 0,
+            opens: safeStr(r.opens || 'TBA', 24),
+            closes: safeStr(r.closes || 'TBA', 24),
+            allotmentDate: safeStr(r.allotmentDate || 'TBA', 24),
+            listingDate: safeStr(r.listingDate || 'TBA', 24),
+            listedDate: safeStr(r.listedDate || 'TBA', 24),
+            issuePrice: Number.isFinite(Number(r.issuePrice)) && Number(r.issuePrice) > 0 ? Number(r.issuePrice) : null,
+            priceNow: Number.isFinite(Number(r.priceNow)) && Number(r.priceNow) > 0 ? Number(r.priceNow) : null,
+            gmp: null,
+            totalSub: null, qibSub: null, hniSub: null, retSub: null,
+            registrar: safeStr(r.registrar || 'TBA', 80),
+            registrarUrl: sanitizeUrl(r.registrarUrl || 'https://www.bseindia.com/investors/appli_check.aspx'),
+            financials: Array.isArray(r.financials) ? r.financials.slice(0, 8) : [],
+            peers: Array.isArray(r.peers) ? r.peers.slice(0, 10) : [],
+            promoters: safeStr(r.promoters || 'Refer RHP for promoter details.', 300),
+            objects: Array.isArray(r.objects) ? r.objects.slice(0, 8).map(o => safeStr(o, 200)) : ['Refer RHP Objects of the Issue.'],
+            risks: Array.isArray(r.risks) ? r.risks.slice(0, 8).map(k => safeStr(k, 200)) : ['Standard market & listing volatility risks.'],
+            sources: Array.isArray(r.sources) ? r.sources.filter(src => src && typeof src.url === 'string' && src.url.startsWith('https://')).slice(0, 6) : []
+          };
+          if (!target.minInvest && target.upperPrice && target.lotSize) {
+            target.minInvest = target.upperPrice * target.lotSize;
+          }
+          state.ipos.unshift(target);
+        }
+
+        if (r.status && ALLOWED_STATUSES.has(r.status)) target.status = r.status;
+        if (r.verdict && ALLOWED_VERDICTS.has(r.verdict)) target.verdict = r.verdict;
+        ['priceNow', 'issuePrice', 'upperPrice', 'totalSub', 'qibSub', 'hniSub', 'retSub'].forEach(numKey => {
+          if (r[numKey] !== undefined && r[numKey] !== null && r[numKey] !== '') {
+            const v = Number(r[numKey]);
+            if (Number.isFinite(v) && v >= 0 && v <= 1000000) {
+              if ((numKey === 'priceNow' || numKey === 'issuePrice' || numKey === 'upperPrice') && v === 0) return;
+              target[numKey] = v;
+            }
+          }
+        });
+        if (r.gmp !== undefined && r.gmp !== null && r.gmp !== '') {
+          const g = Number(r.gmp);
+          if (Number.isFinite(g) && g >= -5000 && g <= 50000) target.gmp = g;
+        }
+        updated++;
+      });
+      return updated;
+    }
+
+    function startAutoRefreshTimer() {
+      if (state.autoRefresh.timerId) clearInterval(state.autoRefresh.timerId);
+      state.autoRefresh.timerId = setInterval(() => {
+        if (!state.autoRefresh.enabled) return;
+        state.autoRefresh.secondsLeft -= 1;
+        if (state.autoRefresh.secondsLeft <= 0) {
+          performRefresh(true);
+        }
+      }, 1000);
+    }
+
+    async function performRefresh(isAuto) {
+      state.autoRefresh.secondsLeft = REFRESH_INTERVAL_SEC;
+      const fetched = await tryFetchExternalFeed();
+      const now = new Date();
+      const istStr = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour12: false });
+      state.autoRefresh.lastUpdated = istStr + ' IST';
+      document.getElementById('footerTimestamp').textContent = `${fetched ? 'Live ipo-data.json synced' : 'Snapshot refreshed'} · 5-min auto-refresh · updated ${state.autoRefresh.lastUpdated}`;
+      render();
+      showToast(isAuto ? `Auto-refreshed at ${state.autoRefresh.lastUpdated}` : `Refreshed at ${state.autoRefresh.lastUpdated}`);
+    }
+
+    document.addEventListener('click', (e) => {
+      const openRow = e.target.closest('[data-open-id]');
+      if (openRow && !e.target.closest('[data-allot-id]')) {
+        openDrawer(openRow.dataset.openId);
+        return;
+      }
+
+      const allotBtn = e.target.closest('[data-allot-id]');
+      if (allotBtn) {
+        const id = allotBtn.dataset.allotId;
+        const val = allotBtn.dataset.allotVal;
+        const prev = state.allotments[id] || { status: 'pending', lots: 1 };
+        const nextStatus = (val === 'yes' && prev.status === 'yes') ? 'pending' : val;
+        state.allotments[id] = { ...prev, status: nextStatus };
+        persistState();
+        render();
+        const ipo = state.ipos.find(x => x.id === id);
+        if (ipo) {
+          if (nextStatus === 'yes') {
+            showToast(`Allotted ${ipo.name}: ${ipo.defaultAction} (SL ₹${computeTrailSl(ipo, state.riskMode)})`);
+          } else if (nextStatus === 'no') {
+            showToast(`Removed ${ipo.name} (Not Allotted)`);
+          }
+        }
+        return;
+      }
+
+      const dtab = e.target.closest('.drawer-tab');
+      if (dtab) {
+        state.activeDrawerTab = dtab.dataset.dtab;
+        renderDrawerContent();
+        return;
+      }
+
+      const vbtn = e.target.closest('.verdict-filter');
+      if (vbtn) {
+        state.filters.verdict = vbtn.dataset.verdict;
+        document.querySelectorAll('.verdict-filter').forEach(b => {
+          b.classList.toggle('ring-2', b === vbtn);
+          b.classList.toggle('ring-slate-900', b === vbtn);
+        });
+        render();
+        return;
+      }
+
+      const bbtn = e.target.closest('.board-filter');
+      if (bbtn) {
+        state.filters.board = bbtn.dataset.board;
+        document.querySelectorAll('.board-filter').forEach(b => {
+          const active = b === bbtn;
+          b.className = `board-filter px-2.5 py-1 rounded-md text-xs font-semibold ${active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`;
+        });
+        render();
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.id === 'searchInput') {
+        state.filters.query = e.target.value;
+        render();
+      }
+      if (e.target.dataset.lotsId) {
+        const id = e.target.dataset.lotsId;
+        const parsed = parseInt(e.target.value, 10);
+        if (!Number.isFinite(parsed)) return;
+        const lots = Math.min(50, Math.max(1, parsed));
+        if (parsed !== lots) e.target.value = lots;
+        state.allotments[id] = { ...(state.allotments[id] || { status: 'yes' }), lots };
+        persistState();
+        renderAllottedSummary(document.activeElement?.dataset?.lotsId);
+      }
+    });
+
+    document.getElementById('restoreHiddenBtn').addEventListener('click', () => {
+      Object.keys(state.allotments).forEach(k => {
+        if (state.allotments[k]?.status === 'no') state.allotments[k].status = 'pending';
+      });
+      persistState();
+      render();
+      showToast('Restored hidden recently listed IPOs');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (state.activeDrawerId) closeDrawer();
+      }
+    });
+
+    document.getElementById('globalRiskSelect').addEventListener('change', (e) => {
+      if (['conservative', 'balanced', 'aggressive'].includes(e.target.value)) {
+        state.riskMode = e.target.value;
+        persistState();
+        render();
+      }
+    });
+
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('detailDrawerOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'detailDrawerOverlay') closeDrawer();
+    });
+
+    document.getElementById('globalRiskSelect').value = state.riskMode;
+    render();
+    startAutoRefreshTimer();
+    tryFetchExternalFeed().then(ok => { if (ok) render(); });
+  </script>
+</body>
+</html>

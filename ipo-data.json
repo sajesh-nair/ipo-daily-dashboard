@@ -1,0 +1,780 @@
+[
+  {
+    "id": "foodlink-fb",
+    "name": "Foodlink F&B Holdings (India)",
+    "board": "MAINBOARD",
+    "status": "OPEN",
+    "sector": "Luxury Catering & Restaurants",
+    "verdict": "AVOID",
+    "verdictReason": "Closes Mon, Nov 30 (4:30 PM UPI). Day 2 sub is only 1.49x (QIB Ex-Anchor 1.00x, NII 0.74x, Retail 4.09x) and GMP slid to +₹3.50 (+1.83%). Hold off unless Day 3 QIB crosses >5x.",
+    "priceBand": "₹181 – ₹191",
+    "upperPrice": 191,
+    "lotSize": 78,
+    "minInvest": 14898,
+    "retailQuota": "10%",
+    "issueSizeCr": 360.76,
+    "freshCr": 192,
+    "ofsCr": 168.76,
+    "opens": "26 Nov",
+    "closes": "30 Nov",
+    "allotmentDate": "01 Dec 2026",
+    "listingDate": "03 Dec 2026",
+    "anchorDate": "25 Nov 2026",
+    "gmp": 3.5,
+    "gmpNote": "InvestorGain Nov 29 3:02 PM (+1.83%)",
+    "totalSub": 1.49,
+    "qibSub": 1,
+    "hniSub": 0.74,
+    "retSub": 4.09,
+    "peUpper": 34.23,
+    "peerAvgPe": null,
+    "mcapCr": 1190.9,
+    "ronw": "12.69%",
+    "registrar": "MUFG Intime India",
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "financials": [
+      {
+        "period": "FY24",
+        "rev": 377.19,
+        "ebitda": 30.63,
+        "ebitdaMargin": "8.12%",
+        "pat": -15.35,
+        "patMargin": "-4.04%",
+        "eps": -3.1
+      },
+      {
+        "period": "FY25",
+        "rev": 450.86,
+        "ebitda": 61.45,
+        "ebitdaMargin": "13.63%",
+        "pat": 14.26,
+        "patMargin": "3.13%",
+        "eps": 2.88
+      },
+      {
+        "period": "FY26",
+        "rev": 567.5,
+        "ebitda": 78.43,
+        "ebitdaMargin": "13.82%",
+        "pat": 29.11,
+        "patMargin": "5.09%",
+        "eps": 5.58
+      },
+      {
+        "period": "H1 FY27",
+        "rev": 219.83,
+        "ebitda": 16.15,
+        "ebitdaMargin": "7.35%",
+        "pat": -16.15,
+        "patMargin": "-7.27%",
+        "eps": -3.09
+      }
+    ],
+    "peers": [
+      {
+        "name": "RHP Note: No directly comparable listed integrated F&B peer in India",
+        "pe": "—",
+        "ronw": "—"
+      }
+    ],
+    "promoters": "Sanjay Manohar Vazirani (49.50% pre-IPO); Promoter Group 63.40% pre-IPO -> ~47.72% post-IPO.",
+    "objects": [
+      "Expansion of centralised kitchens, cloud kitchens & restaurant outlets (~₹192 Cr fresh issue).",
+      "Offer for Sale of 88,35,382 equity shares by existing shareholders."
+    ],
+    "risks": [
+      "Only 10% Retail quota; QIB ex-anchor at 1.00x on Day 2 (below >5x safety hurdle).",
+      "GMP contracted from +₹12 to +₹3.50 (+1.83% — ₹273 est. gain/lot, thin downside cushion)."
+    ],
+    "sources": [
+      {
+        "label": "Chittorgarh Live Sub",
+        "url": "https://www.chittorgarh.com/ipo_subscription/foodlink-fb-ipo/2493/"
+      },
+      {
+        "label": "InvestorGain GMP",
+        "url": "https://www.investorgain.com/gmp/foodlink-fb-ipo/1810/"
+      },
+      {
+        "label": "Zerodha IPO",
+        "url": "https://zerodha.com/ipo/419785/foodlink-fb-holdings-india/"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "Luxury wedding/corporate catering (53% rev), Jade banquets & casual dining (China Bistro, India Bistro, Art of Dum) across India & UAE."
+  },
+  {
+    "id": "airpro-tech",
+    "name": "Airpro Technology India",
+    "board": "SME",
+    "status": "OPEN",
+    "sector": "Industrial Air Blowers & Fans (SME)",
+    "verdict": "AVOID",
+    "verdictReason": "Day 1 sub 0.80x (Retail 1.00x, NII 0.59x, 0% QIB quota). Fixed price ₹99, GMP +₹3.00 (+3.03%). High ₹2,37,600 min ticket with zero institutional cushion.",
+    "priceBand": "₹99 (Fixed)",
+    "upperPrice": 99,
+    "lotSize": 2400,
+    "minInvest": 237600,
+    "retailQuota": "49.96%",
+    "issueSizeCr": 35.64,
+    "freshCr": 27.13,
+    "ofsCr": 6.73,
+    "opens": "27 Nov",
+    "closes": "01 Dec",
+    "allotmentDate": "02 Dec 2026",
+    "listingDate": "04 Dec 2026",
+    "anchorDate": "N/A (Fixed Price)",
+    "gmp": 3,
+    "gmpNote": "InvestorGain Nov 29 1:02 PM (+3.03%)",
+    "totalSub": 0.8,
+    "qibSub": 0,
+    "hniSub": 0.59,
+    "retSub": 1,
+    "peUpper": 15.59,
+    "peerAvgPe": null,
+    "mcapCr": 123.77,
+    "ronw": "47.10%",
+    "registrar": "MUFG Intime India",
+    "registrarUrl": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+    "financials": [
+      {
+        "period": "FY24",
+        "rev": 22,
+        "ebitda": null,
+        "ebitdaMargin": "-",
+        "pat": 1.13,
+        "patMargin": "5.14%",
+        "eps": null
+      },
+      {
+        "period": "FY25",
+        "rev": 28.01,
+        "ebitda": 4.28,
+        "ebitdaMargin": "15.28%",
+        "pat": 2.29,
+        "patMargin": "8.19%",
+        "eps": null
+      },
+      {
+        "period": "FY26",
+        "rev": 39.09,
+        "ebitda": 9.41,
+        "ebitdaMargin": "24.06%",
+        "pat": 6.08,
+        "patMargin": "15.55%",
+        "eps": null
+      },
+      {
+        "period": "H1 FY27",
+        "rev": 19.32,
+        "ebitda": null,
+        "ebitdaMargin": "-",
+        "pat": 3.18,
+        "patMargin": "16.46%",
+        "eps": null
+      }
+    ],
+    "peers": [],
+    "promoters": "Jaipur-based promoter group (Airpro Technology India Pvt Ltd, est. 2014).",
+    "objects": [
+      "Working capital & capacity expansion (₹27.13 Cr fresh issue + ₹6.73 Cr OFS)."
+    ],
+    "risks": [
+      "0% QIB allocation and weak Day 1 demand (0.80x).",
+      "High ₹2,37,600 minimum 2-lot commitment for +3.03% GMP."
+    ],
+    "sources": [
+      {
+        "label": "Chittorgarh SME Sub",
+        "url": "https://www.chittorgarh.com/ipo_subscription/airpro-technology-ipo/3161/"
+      },
+      {
+        "label": "InvestorGain GMP",
+        "url": "https://www.investorgain.com/gmp/airpro-technology-ipo/2316/"
+      },
+      {
+        "label": "Zerodha IPO",
+        "url": "https://zerodha.com/ipo/463693/airpro-technology-india/"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "Jaipur-based networking hardware brand (AirPro) designing & assembling Wi-Fi routers, access points, PoE switches & AirproCloud; 79.3% China imports."
+  },
+  {
+    "id": "matangi-rubber",
+    "name": "Matangi Rubber",
+    "board": "MAINBOARD",
+    "status": "UPCOMING",
+    "sector": "Rubber Recycling & Solid Tyres",
+    "verdict": "CAN APPLY",
+    "verdictReason": "Opens Tue, Dec 1 (Anchor Mon, Nov 30). Strong +₹30.00 GMP (+17.44%, est. ₹202, +₹2,610/lot), FY26 PAT ₹22.33 Cr (+11% YoY), 20.98% RoNW. Confirm Day 3 QIB >5x.",
+    "priceBand": "₹163 – ₹172",
+    "upperPrice": 172,
+    "lotSize": 87,
+    "minInvest": 14964,
+    "retailQuota": "35%",
+    "issueSizeCr": 125.16,
+    "freshCr": 99.1,
+    "ofsCr": 26.06,
+    "opens": "01 Dec",
+    "closes": "03 Dec",
+    "allotmentDate": "04 Dec 2026",
+    "listingDate": "08 Dec 2026",
+    "anchorDate": "30 Nov 2026",
+    "gmp": 30,
+    "gmpNote": "InvestorGain Nov 29 2:02 PM (+17.44%)",
+    "totalSub": null,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "peUpper": 16.6,
+    "peerAvgPe": 20.5,
+    "mcapCr": null,
+    "ronw": "20.98%",
+    "registrar": "Bigshare Services",
+    "registrarUrl": "https://ipo.bigshareonline.com/ipo_status.html",
+    "financials": [
+      {
+        "period": "FY25",
+        "rev": 101.32,
+        "ebitda": 30.89,
+        "ebitdaMargin": "30.49%",
+        "pat": 20.03,
+        "patMargin": "19.77%",
+        "eps": 10.79
+      },
+      {
+        "period": "FY26",
+        "rev": 129.76,
+        "ebitda": 35.06,
+        "ebitdaMargin": "27.02%",
+        "pat": 22.33,
+        "patMargin": "17.21%",
+        "eps": 10.36
+      }
+    ],
+    "peers": [
+      {
+        "name": "CEAT Ltd (RHP Peer)",
+        "pe": "20.50x",
+        "ronw": "14.81%"
+      }
+    ],
+    "promoters": "Matangi Promoter Group (5 manufacturing plants; JK Tyre supplier).",
+    "objects": [
+      "Debt repayment / prepayment: ₹45.00 Cr (cuts D/E from 0.85x).",
+      "Greenfield rubber recycling & solid tyre plants in Bhind (MP): ₹27.50 Cr."
+    ],
+    "risks": [
+      "Customer concentration with major tyre OEMs (JK Tyre).",
+      "Watch anchor book on Mon, Nov 30 and Day 3 QIB >5x."
+    ],
+    "sources": [
+      {
+        "label": "Chittorgarh IPO",
+        "url": "https://www.chittorgarh.com/ipo/matangi-rubber-ipo/3136/"
+      },
+      {
+        "label": "InvestorGain GMP",
+        "url": "https://www.investorgain.com/gmp/matangi-rubber-ipo/2290/"
+      },
+      {
+        "label": "Finology Ticker",
+        "url": "https://ticker.finology.in/ipo/matangi-rubber"
+      }
+    ],
+    "industryTag": "Sunrise",
+    "businessSummary": "Circular-economy rubber recycling & solid tyres across 5 plants; key OEM supplier to JK Tyre; building greenfield recycling capacity in MP."
+  },
+  {
+    "id": "monomark-eng",
+    "name": "Monomark Engineering (India)",
+    "board": "MAINBOARD",
+    "status": "UPCOMING",
+    "sector": "Engineering & Infra Projects",
+    "verdict": "CAN APPLY",
+    "verdictReason": "Opens Wed, Dec 2. 100% fresh issue of ₹175.50 Cr with highest GMP (+₹19.00 / +29.23%, est. ₹84, +₹4,275/lot). Watch Q1 FY27 margin dip (2.12% vs 4.61% FY26) & QIB >5x.",
+    "priceBand": "₹60 – ₹65",
+    "upperPrice": 65,
+    "lotSize": 225,
+    "minInvest": 14625,
+    "retailQuota": "35%",
+    "issueSizeCr": 175.5,
+    "freshCr": 175.5,
+    "ofsCr": 0,
+    "opens": "02 Dec",
+    "closes": "04 Dec",
+    "allotmentDate": "07 Dec 2026",
+    "listingDate": "09 Dec 2026",
+    "anchorDate": "01 Dec 2026",
+    "gmp": 19,
+    "gmpNote": "InvestorGain Nov 29 12:02 PM (+29.23%)",
+    "totalSub": null,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "peUpper": 24.07,
+    "peerAvgPe": null,
+    "mcapCr": 624.27,
+    "ronw": "22.19%",
+    "registrar": "Bigshare Services",
+    "registrarUrl": "https://ipo.bigshareonline.com/ipo_status.html",
+    "financials": [
+      {
+        "period": "FY25",
+        "rev": 476.18,
+        "ebitda": null,
+        "ebitdaMargin": "-",
+        "pat": 18.24,
+        "patMargin": "3.83%",
+        "eps": null
+      },
+      {
+        "period": "FY26",
+        "rev": 561.89,
+        "ebitda": 48.72,
+        "ebitdaMargin": "8.67%",
+        "pat": 25.9,
+        "patMargin": "4.61%",
+        "eps": 3.75
+      },
+      {
+        "period": "Q1 FY27",
+        "rev": 142.82,
+        "ebitda": 7.7,
+        "ebitdaMargin": "5.41%",
+        "pat": 3.02,
+        "patMargin": "2.12%",
+        "eps": null
+      }
+    ],
+    "peers": [],
+    "promoters": "Monomark Engineering Promoter Group.",
+    "objects": [
+      "Working capital requirements: ₹120.00 Cr.",
+      "General corporate purposes: Balance of ₹175.50 Cr 100% fresh issue."
+    ],
+    "risks": [
+      "Q1 FY27 PAT margin dipped to 2.12% (vs 4.61% in FY26).",
+      "Heavy working-capital allocation (₹120 Cr out of ₹175.50 Cr)."
+    ],
+    "sources": [
+      {
+        "label": "InvestorGain GMP",
+        "url": "https://www.investorgain.com/gmp/monomark-engineering-ipo/2232/"
+      },
+      {
+        "label": "RHP PDF",
+        "url": "https://www.monomark.co.in/wp-content/uploads/2026/11/RHP-Monomark.pdf"
+      }
+    ],
+    "industryTag": "Cyclical",
+    "businessSummary": "Heavy civil & mechanical EPC contractor with ₹1,761.92 Cr order book (Sep 2026); 35.35% of FY26 revenue from Hindustan Zinc."
+  },
+  {
+    "id": "aj-packaging",
+    "name": "A J Packaging",
+    "board": "SME",
+    "status": "UPCOMING",
+    "sector": "Packaging Solutions (SME)",
+    "verdict": "CAN APPLY",
+    "verdictReason": "Opens Tue, Dec 1 (Anchor Nov 30). Peak GMP +₹24.00 (+13.33%, est. ₹204). High ₹2,88,000 min 2-lot ticket; apply only if Day 3 overall demand crosses >20x.",
+    "priceBand": "₹175 – ₹180",
+    "upperPrice": 180,
+    "lotSize": 1600,
+    "minInvest": 288000,
+    "retailQuota": "35%",
+    "issueSizeCr": 54,
+    "freshCr": 54,
+    "ofsCr": 0,
+    "opens": "01 Dec",
+    "closes": "03 Dec",
+    "allotmentDate": "04 Dec 2026",
+    "listingDate": "08 Dec 2026",
+    "anchorDate": "30 Nov 2026",
+    "gmp": 24,
+    "gmpNote": "InvestorGain Nov 29 1:02 PM (+13.33%)",
+    "totalSub": null,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "peUpper": 23.9,
+    "peerAvgPe": 34.17,
+    "mcapCr": 189.09,
+    "ronw": "17.79%",
+    "registrar": "TBA / NSE Emerge",
+    "registrarUrl": "https://www.nseindia.com/",
+    "financials": [
+      {
+        "period": "FY25",
+        "rev": 193.45,
+        "ebitda": 21.47,
+        "ebitdaMargin": "11.10%",
+        "pat": 5.12,
+        "patMargin": "2.65%",
+        "eps": null
+      },
+      {
+        "period": "FY26",
+        "rev": 223.04,
+        "ebitda": 26.63,
+        "ebitdaMargin": "11.90%",
+        "pat": 7.91,
+        "patMargin": "3.55%",
+        "eps": 7.53
+      }
+    ],
+    "peers": [
+      {
+        "name": "Rajeshwari Cans Ltd",
+        "pe": "6.59x",
+        "ronw": "7.88%"
+      },
+      {
+        "name": "Shetron Ltd",
+        "pe": "26.13x",
+        "ronw": "6.48%"
+      },
+      {
+        "name": "RHP Peer Average",
+        "pe": "34.17x",
+        "ronw": "—"
+      }
+    ],
+    "promoters": "Ajay Agarwal, Nitin Agarwal, Ranjani Agarwal, A J Cans Pvt Ltd (92.72% -> 66.07% post-IPO).",
+    "objects": [
+      "100% Fresh Issue of ₹54.00 Cr for expansion & working capital."
+    ],
+    "risks": [
+      "Large SME minimum commitment (₹2,88,000 for 2 lots / 1,600 shares).",
+      "Must clear >20x SME subscription hurdle on Day 3."
+    ],
+    "sources": [
+      {
+        "label": "Chittorgarh SME IPO",
+        "url": "https://www.chittorgarh.com/ipo/a-j-packaging-ipo/2978/"
+      },
+      {
+        "label": "InvestorGain GMP",
+        "url": "https://www.investorgain.com/gmp/a-j-packaging-ipo/2247/"
+      }
+    ],
+    "industryTag": "Mature",
+    "businessSummary": "B2B manufacturer of printed/lacquered metal tin cans (50g–5kg) for edible oil, food & paint brands from Hyderabad & Ghaziabad units."
+  },
+  {
+    "id": "swara-baby",
+    "name": "Swara Baby Products",
+    "board": "MAINBOARD",
+    "status": "UPCOMING",
+    "sector": "Hygiene & Baby Care Products",
+    "verdict": "AVOID",
+    "verdictReason": "Opens Wed, Dec 2. Large ₹799.88 Cr issue; GMP halved to +₹1.50 (+1.35%, est. ₹112.50). Avoid unless QIB demand exceeds >5x.",
+    "priceBand": "₹105 – ₹111",
+    "upperPrice": 111,
+    "lotSize": 135,
+    "minInvest": 14985,
+    "retailQuota": "35%",
+    "issueSizeCr": 799.88,
+    "freshCr": 400,
+    "ofsCr": 399.88,
+    "opens": "02 Dec",
+    "closes": "04 Dec",
+    "allotmentDate": "07 Dec 2026",
+    "listingDate": "09 Dec 2026",
+    "anchorDate": "01 Dec 2026",
+    "gmp": 1.5,
+    "gmpNote": "InvestorGain Nov 29 12:37 PM (+1.35%)",
+    "totalSub": null,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "peUpper": 48.26,
+    "peerAvgPe": 22.01,
+    "mcapCr": 3211.56,
+    "ronw": "2.91%",
+    "registrar": "TBA",
+    "registrarUrl": "https://www.bseindia.com/investors/appli_check.aspx",
+    "financials": [
+      {
+        "period": "FY25",
+        "rev": 942.97,
+        "ebitda": null,
+        "ebitdaMargin": "-",
+        "pat": 80.67,
+        "patMargin": "8.55%",
+        "eps": null
+      },
+      {
+        "period": "FY26",
+        "rev": 1163.9,
+        "ebitda": 192.77,
+        "ebitdaMargin": "16.56%",
+        "pat": 95.58,
+        "patMargin": "8.21%",
+        "eps": null
+      },
+      {
+        "period": "Q1 FY27",
+        "rev": 322.88,
+        "ebitda": 42.5,
+        "ebitdaMargin": "13.16%",
+        "pat": 16.61,
+        "patMargin": "5.14%",
+        "eps": null
+      }
+    ],
+    "peers": [
+      {
+        "name": "Personal Care Sector Avg (RHP)",
+        "pe": "22.01x",
+        "ronw": "—"
+      }
+    ],
+    "promoters": "Brainbees Solutions Ltd (FirstCry) & Anadya Bon Merchari LLP (selling up to ₹300 Cr OFS).",
+    "objects": [
+      "Manufacturing capacity expansion, debt reduction & OFS component."
+    ],
+    "risks": [
+      "GMP collapsed to +1.35%, offering negligible listing margin of safety."
+    ],
+    "sources": [
+      {
+        "label": "Chittorgarh IPO",
+        "url": "https://www.chittorgarh.com/ipo/swara-baby-products-ipo/3186/"
+      },
+      {
+        "label": "InvestorGain GMP",
+        "url": "https://www.investorgain.com/gmp/swara-baby-products-ipo/2340/"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "India’s largest contract manufacturer of baby/adult diapers & feminine hygiene (37% baby-diaper share; FirstCry/Brainbees & Piramal client)."
+  },
+  {
+    "id": "watrana-rentals",
+    "name": "Watrana Rentals",
+    "board": "SME",
+    "status": "LISTED",
+    "sector": "MHE & Industrial Equipment Rental",
+    "verdictReason": "Subscribed 150.55x; opened slightly below issue at ₹243 (-0.82%) on Nov 27 and recovered to close at ₹251.00 (+2.45%).",
+    "issuePrice": 245,
+    "priceNow": 251,
+    "lotSize": 1200,
+    "listedDate": "27 Nov",
+    "totalSub": 150.55,
+    "defaultAction": "BOOK 50% & TRAIL SL",
+    "defaultTrailSl": 238,
+    "exitNote": "Recovered from ₹243 open to ₹251 (+2.45%). Trail stop-loss tightly at ₹238 or exit on strength toward ₹265.",
+    "sources": [
+      {
+        "label": "Trendlyne Quote",
+        "url": "https://trendlyne.com/equity/3723926/WATRANA/watrana-rentals-ltd/"
+      },
+      {
+        "label": "Chittorgarh IPO",
+        "url": "https://www.chittorgarh.com/ipo/watrana-rentals-ipo/2503/"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "B2B rental fleet of Material Handling Equipment (MHE) & Aerial Work Platforms for warehousing, infra & logistics."
+  },
+  {
+    "id": "mahanadi-coalfields",
+    "name": "Mahanadi Coalfields",
+    "board": "MAINBOARD",
+    "status": "LISTED",
+    "sector": "Mining & Thermal Coal (PSU)",
+    "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57% vs ₹136 issue price).",
+    "issuePrice": 136,
+    "priceNow": 132.5,
+    "lotSize": 110,
+    "listedDate": "27 Nov",
+    "totalSub": 1.52,
+    "defaultAction": "HOLD VALUE / SL ₹129",
+    "defaultTrailSl": 129,
+    "exitNote": "Trading at ₹132.50 (-2.57%). Fundamental value at ~8.2x P/E; exit if short-term trader, or keep hard SL at ₹129.",
+    "sources": [
+      {
+        "label": "Trendlyne Quote",
+        "url": "https://trendlyne.com/equity/3725853/MAHACOAL/mahanadi-coalfields-ltd/"
+      },
+      {
+        "label": "Finology Analysis",
+        "url": "https://ticker.finology.in/discover/market-update/mahanadi-coalfields-ipo-analysis"
+      }
+    ],
+    "industryTag": "Mature",
+    "businessSummary": "Coal India’s flagship PSU subsidiary producing thermal coal in Odisha; virtually debt-free with ₹20,292 Cr cash, facing long-term energy transition."
+  },
+  {
+    "id": "crystal-crop",
+    "name": "Crystal Crop Protection",
+    "board": "MAINBOARD",
+    "status": "LISTED",
+    "sector": "Agrochemicals & Seeds",
+    "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16% vs ₹272 issue price) on Nov 27.",
+    "issuePrice": 272,
+    "priceNow": 263.4,
+    "lotSize": 55,
+    "listedDate": "26 Nov",
+    "defaultAction": "EXIT ON BOUNCE",
+    "defaultTrailSl": 258,
+    "exitNote": "Down -3.16% at ₹263.40. Exit on bounce toward ₹272–₹275; strict hard stop-loss at ₹258.",
+    "sources": [
+      {
+        "label": "Trendlyne Quote",
+        "url": "https://trendlyne.com/equity/3723925/CRYSTALCP/crystal-crop-protection-ltd/"
+      },
+      {
+        "label": "Finology Analysis",
+        "url": "https://ticker.finology.in/discover/market-update/crystal-crop-protection-ipo-analysis"
+      }
+    ],
+    "industryTag": "Cyclical",
+    "businessSummary": "Integrated agrochemicals, crop protection & seeds player; monsoon-dependent with high working capital & regulatory litigation."
+  },
+  {
+    "id": "hgs-india",
+    "name": "HGS (India)",
+    "board": "SME",
+    "status": "LISTED",
+    "sector": "Industrial / Engineering SME",
+    "verdictReason": "Subscribed 248.58x (QIB 35.29x); listed at ₹160 (+33.3%) and rallied to ₹225.05 (+87.5%).",
+    "issuePrice": 120,
+    "priceNow": 225.05,
+    "lotSize": 1200,
+    "listedDate": "6 Nov",
+    "totalSub": 248.58,
+    "defaultAction": "HOLD & TRAIL SL",
+    "defaultTrailSl": 210,
+    "exitNote": "Up +87.5%. Book 50% if not booked; trail stop-loss at ₹210 on remaining shares.",
+    "sources": [
+      {
+        "label": "Chittorgarh Sub",
+        "url": "https://www.chittorgarh.com/ipo_subscription/hgs-india-ipo/2981/"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "NSE SME industrial engineering & precision component supplier; 248.58x subscribed."
+  },
+  {
+    "id": "bls-polymers",
+    "name": "BLS Polymers",
+    "board": "MAINBOARD",
+    "status": "LISTED",
+    "sector": "Specialty Polymers",
+    "verdictReason": "100% fresh issue subscribed 241.22x (QIB 186.18x); listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
+    "issuePrice": 150,
+    "priceNow": 271.07,
+    "lotSize": 100,
+    "listedDate": "3 Nov",
+    "totalSub": 241.22,
+    "defaultAction": "HOLD & TRAIL SL",
+    "defaultTrailSl": 255,
+    "exitNote": "Up +80.7%. Hold balance with trailing stop-loss at ₹255.",
+    "sources": [
+      {
+        "label": "Chittorgarh Sub",
+        "url": "https://www.chittorgarh.com/ipo_subscription/bls-polymers-ipo/2559/"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "Specialty polymer compounds & masterbatches manufacturer for cables, pipes & packaging; 100% fresh issue."
+  },
+  {
+    "id": "maxwell-eng",
+    "name": "Maxwell Engineering Solutions",
+    "board": "SME",
+    "status": "LISTED",
+    "sector": "Precision Engineering",
+    "verdictReason": "100% fresh issue ₹57.64 Cr; listed at ₹300.20 (+90%) on Nov 6 and held ₹275.00 (+73.9%).",
+    "issuePrice": 158,
+    "priceNow": 275,
+    "lotSize": 1600,
+    "listedDate": "6 Nov",
+    "defaultAction": "BOOK 50% & TRAIL SL",
+    "defaultTrailSl": 265,
+    "exitNote": "Up +73.9%. Book 50% gains and trail stop-loss at ₹265.",
+    "sources": [
+      {
+        "label": "INDmoney Quote",
+        "url": "https://www.indmoney.com/stocks/maxwell-engineering-solutions-ltd-share-price"
+      }
+    ],
+    "industryTag": "Growth",
+    "businessSummary": "Precision engineering & machined components manufacturer for industrial OEMs; 100% fresh issue."
+  },
+  {
+    "id": "bombay-coated",
+    "name": "Bombay Coated & Special Steels",
+    "board": "MAINBOARD",
+    "status": "LISTED",
+    "sector": "Steel Processing",
+    "verdictReason": "100% fresh issue subscribed 63.89x (QIB 37.32x); listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
+    "issuePrice": 82,
+    "priceNow": 94.81,
+    "lotSize": 182,
+    "listedDate": "5 Nov",
+    "totalSub": 63.89,
+    "defaultAction": "BOOK 50% & TRAIL SL",
+    "defaultTrailSl": 89,
+    "exitNote": "Up +15.6%. Book 50% listing profit and trail stop-loss at ₹89.",
+    "sources": [
+      {
+        "label": "Chittorgarh Sub",
+        "url": "https://www.chittorgarh.com/ipo_subscription/bombay-coated-and-special-steels-ipo/2671/"
+      }
+    ],
+    "industryTag": "Cyclical",
+    "businessSummary": "Coated & special steel processing and distribution player; 100% fresh issue."
+  },
+  {
+    "id": "vedant-poly",
+    "name": "Vedant Poly Fabs",
+    "board": "SME",
+    "status": "LISTED",
+    "sector": "Packaging & Polymers",
+    "verdictReason": "Subscribed 1.90x; listed flat at ₹94 and slid to ₹77.00 (-18.1%).",
+    "issuePrice": 94,
+    "priceNow": 77,
+    "lotSize": 1200,
+    "listedDate": "9 Nov",
+    "totalSub": 1.9,
+    "defaultAction": "CUT LOSSES / EXIT",
+    "defaultTrailSl": 74,
+    "exitNote": "Down -18.1% below issue price. Exit on bounce; hard SL ₹74 — do not average down.",
+    "sources": [
+      {
+        "label": "Chittorgarh IPO",
+        "url": "https://www.chittorgarh.com/ipo/vedant-poly-fabs-ipo/3143/"
+      }
+    ],
+    "industryTag": "Mature",
+    "businessSummary": "Commodity woven polypropylene (PP) & HDPE packaging sacks manufacturer; low entry barriers."
+  },
+  {
+    "id": "antala-ind",
+    "name": "Antala Industries",
+    "board": "SME",
+    "status": "LISTED",
+    "sector": "Industrial SME",
+    "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
+    "issuePrice": 66,
+    "priceNow": 45,
+    "lotSize": 2000,
+    "listedDate": "11 Nov",
+    "totalSub": 8.17,
+    "defaultAction": "EXIT / DO NOT AVG",
+    "defaultTrailSl": 43,
+    "exitNote": "Down -31.8%. Cut exposure on liquidity; do not average down.",
+    "sources": [
+      {
+        "label": "Chittorgarh Sub",
+        "url": "https://www.chittorgarh.com/ipo_subscription/antala-industries-ipo/3221/"
+      }
+    ],
+    "industryTag": "Mature",
+    "businessSummary": "Small-cap industrial trading & manufacturing SME; hit 20% lower circuit post flat GMP."
+  }
+]

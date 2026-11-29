@@ -1,0 +1,32 @@
+name: Auto-Refresh IPO Data (3x Daily IST)
+
+on:
+  schedule:
+    # Runs 3x/day Mon-Fri: 09:30 AM, 01:30 PM, and 03:30 PM IST (04:00, 08:00, 10:00 UTC)
+    - cron: '0 4,8,10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-ipo-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch latest IPO subscription, GMP & listing prices
+        run: python3 scripts/fetch_ipo_data.py
+      - name: Commit updated ipo-data.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ipo-data.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-refresh ipo-data.json [skip ci]"
+            git push
+          else
+            echo "No IPO data changes detected."
+          fi
