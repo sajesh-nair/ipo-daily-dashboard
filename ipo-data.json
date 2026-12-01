@@ -22,7 +22,7 @@
     "anchorDate": "25 Nov 2026",
     "gmp": 3.5,
     "gmpNote": "InvestorGain Nov 29 3:02 PM (+1.83%)",
-    "totalSub": 2.0061263801731672,
+    "totalSub": 4.65,
     "qibSub": 1,
     "hniSub": 0.74,
     "retSub": 4.09,
@@ -225,7 +225,7 @@
     "anchorDate": "30 Nov 2026",
     "gmp": 30,
     "gmpNote": "InvestorGain Nov 29 2:02 PM (+17.44%)",
-    "totalSub": null,
+    "totalSub": 4.945886749441635,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -286,7 +286,8 @@
       }
     ],
     "industryTag": "Sunrise",
-    "businessSummary": "Circular-economy rubber recycling & solid tyres across 5 plants; key OEM supplier to JK Tyre; building greenfield recycling capacity in MP."
+    "businessSummary": "Circular-economy rubber recycling & solid tyres across 5 plants; key OEM supplier to JK Tyre; building greenfield recycling capacity in MP.",
+    "symbol": "MATANGI"
   },
   {
     "id": "monomark-eng",
@@ -311,7 +312,7 @@
     "anchorDate": "01 Dec 2026",
     "gmp": 19,
     "gmpNote": "InvestorGain Nov 29 12:02 PM (+29.23%)",
-    "totalSub": null,
+    "totalSub": 0.0,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -371,7 +372,8 @@
       }
     ],
     "industryTag": "Cyclical",
-    "businessSummary": "Heavy civil & mechanical EPC contractor with ₹1,761.92 Cr order book (Sep 2026); 35.35% of FY26 revenue from Hindustan Zinc."
+    "businessSummary": "Heavy civil & mechanical EPC contractor with ₹1,761.92 Cr order book (Sep 2026); 35.35% of FY26 revenue from Hindustan Zinc.",
+    "symbol": "MONOMARK"
   },
   {
     "id": "aj-packaging",
@@ -487,7 +489,7 @@
     "anchorDate": "01 Dec 2026",
     "gmp": 1.5,
     "gmpNote": "InvestorGain Nov 29 12:37 PM (+1.35%)",
-    "totalSub": null,
+    "totalSub": 0.0,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -551,7 +553,8 @@
       }
     ],
     "industryTag": "Growth",
-    "businessSummary": "India’s largest contract manufacturer of baby/adult diapers & feminine hygiene (37% baby-diaper share; FirstCry/Brainbees & Piramal client)."
+    "businessSummary": "India’s largest contract manufacturer of baby/adult diapers & feminine hygiene (37% baby-diaper share; FirstCry/Brainbees & Piramal client).",
+    "symbol": "SWARA"
   },
   {
     "id": "watrana-rentals",
@@ -589,7 +592,7 @@
     "sector": "Mining & Thermal Coal (PSU)",
     "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57% vs ₹136 issue price).",
     "issuePrice": 136,
-    "priceNow": 132.59,
+    "priceNow": 133.81,
     "lotSize": 110,
     "listedDate": "27 Nov",
     "totalSub": 1.52,
@@ -617,7 +620,7 @@
     "sector": "Agrochemicals & Seeds",
     "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16% vs ₹272 issue price) on Nov 27.",
     "issuePrice": 272,
-    "priceNow": 247.5,
+    "priceNow": 251.74,
     "lotSize": 55,
     "listedDate": "26 Nov",
     "defaultAction": "EXIT ON BOUNCE",
@@ -668,7 +671,7 @@
     "sector": "Specialty Polymers",
     "verdictReason": "100% fresh issue subscribed 241.22x (QIB 186.18x); listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
     "issuePrice": 150,
-    "priceNow": 263.74,
+    "priceNow": 274.75,
     "lotSize": 100,
     "listedDate": "3 Nov",
     "totalSub": 241.22,
@@ -715,7 +718,7 @@
     "sector": "Steel Processing",
     "verdictReason": "100% fresh issue subscribed 63.89x (QIB 37.32x); listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
     "issuePrice": 82,
-    "priceNow": 80.94,
+    "priceNow": 81.84,
     "lotSize": 182,
     "listedDate": "5 Nov",
     "totalSub": 63.89,
@@ -763,7 +766,7 @@
     "sector": "Industrial SME",
     "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
     "issuePrice": 66,
-    "priceNow": 34.45,
+    "priceNow": 32.48,
     "lotSize": 2000,
     "listedDate": "11 Nov",
     "totalSub": 8.17,
