@@ -103,7 +103,7 @@
             <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
             Your Allotted IPOs — Exit &amp; Trailing Stop-Loss Playbook
           </h2>
-          <p class="text-base text-stone-500 mt-0.5">Verify live LTP on NSE/BSE or Zerodha Kite before placing GTT / SL-M orders.</p>
+          <p class="text-base text-stone-500 mt-0.5">For informational tracking only · Not investment advice.</p>
         </div>
         <div class="flex items-center gap-2">
           <label for="globalRiskSelect" class="text-xs font-medium text-stone-600">Trail Risk Mode:</label>
@@ -256,33 +256,32 @@
       </div>
     </section>
 
-    <!-- Quick Apply & Allotment Portals + Pipeline Radar -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div class="lg:col-span-2 bg-white border border-stone-200/90 rounded-2xl shadow-sm p-4">
-        <h3 class="text-sm font-bold uppercase tracking-wider text-stone-500 mb-3">Upcoming Allotments &amp; Listing Calendar</h3>
-        <div id="dynamicRadarGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
-      </div>
-      </div>
-
-      <div class="bg-white border border-stone-200/90 rounded-2xl shadow-sm p-4 sm:p-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">1-Click Apply &amp; Allotment Check</h3>
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <a href="https://kite.zerodha.com/bids/ipo" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-stone-200/90 hover:bg-stone-50 font-semibold text-stone-800 flex items-center justify-between">Zerodha Kite <span>↗</span></a>
-          <a href="https://groww.in/ipo" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-stone-200/90 hover:bg-stone-50 font-semibold text-stone-800 flex items-center justify-between">Groww IPO <span>↗</span></a>
-          <a href="https://kosmic.kfintech.com/ipostatus/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-stone-200/90 hover:bg-stone-50 font-medium text-stone-700 flex items-center justify-between">KFinTech Status <span>↗</span></a>
-          <a href="https://in.mpms.mufg.com/Initial_Offer/public-issues.html" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-stone-200/90 hover:bg-stone-50 font-medium text-stone-700 flex items-center justify-between">MUFG Intime <span>↗</span></a>
-          <a href="https://ipo.bigshareonline.com/ipo_status.html" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-stone-200/90 hover:bg-stone-50 font-medium text-stone-700 flex items-center justify-between">Bigshare Status <span>↗</span></a>
-          <a href="https://www.bseindia.com/investors/appli_check.aspx" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-stone-200/90 hover:bg-stone-50 font-medium text-stone-700 flex items-center justify-between">BSE Allotment <span>↗</span></a>
+    <!-- 1-Click Apply & Allotment Check Bar -->
+    <section class="bg-white border border-stone-200/90 rounded-2xl shadow-sm p-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-stone-500 whitespace-nowrap">1-Click Apply &amp; Allotment Check</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 flex-1">
+          <a href="https://kite.zerodha.com/bids/ipo" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-stone-200/90 hover:bg-stone-50 text-sm font-semibold text-stone-800 flex items-center justify-between">Zerodha Kite <span>↗</span></a>
+          <a href="https://groww.in/ipo" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-stone-200/90 hover:bg-stone-50 text-sm font-semibold text-stone-800 flex items-center justify-between">Groww IPO <span>↗</span></a>
+          <a href="https://kosmic.kfintech.com/ipostatus/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-stone-200/90 hover:bg-stone-50 text-sm font-medium text-stone-700 flex items-center justify-between">KFinTech <span>↗</span></a>
+          <a href="https://in.mpms.mufg.com/Initial_Offer/public-issues.html" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-stone-200/90 hover:bg-stone-50 text-sm font-medium text-stone-700 flex items-center justify-between">MUFG Intime <span>↗</span></a>
+          <a href="https://ipo.bigshareonline.com/ipo_status.html" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-stone-200/90 hover:bg-stone-50 text-sm font-medium text-stone-700 flex items-center justify-between">Bigshare <span>↗</span></a>
+          <a href="https://www.bseindia.com/investors/appli_check.aspx" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-stone-200/90 hover:bg-stone-50 text-sm font-medium text-stone-700 flex items-center justify-between">BSE Status <span>↗</span></a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-stone-200/90 mt-auto pb-10 sm:pb-5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-base text-stone-500">
-      <div id="footerTimestamp">IPO_Desk · Synced via GitHub Actions (9:30 AM, 1:30 PM, 3:30 PM IST)</div>
-      <div>Data: NSE, BSE, SEBI RHP, Chittorgarh, InvestorGain · Verify live LTP on broker before placing orders</div>
+  <footer class="bg-white border-t border-stone-200/90 mt-auto pb-12 sm:pb-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 space-y-2 text-xs text-stone-500">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+        <div id="footerTimestamp">IPO_Desk · Synced via GitHub Actions (9:30 AM, 1:30 PM, 3:30 PM IST)</div>
+        <div>Data: NSE, BSE, SEBI RHP, Chittorgarh, InvestorGain</div>
+      </div>
+      <div class="pt-2 border-t border-stone-100 text-[11px] text-stone-400 leading-relaxed">
+        <strong>Disclaimer:</strong> This dashboard is for informational and educational purposes only and is not investment advice or a SEBI-registered recommendation. Investments in the securities market are subject to market risks; please consult a SEBI-registered financial adviser and read the RHP carefully before investing.
+      </div>
     </div>
   </footer>
 
@@ -1508,7 +1507,6 @@
       renderUpcomingTable(upcomingList);
       renderAllotmentTable(allotmentList);
       renderListedTable(visibleListed);
-      renderDynamicRadar();
       renderAllottedSummary();
     }
 
@@ -1610,37 +1608,6 @@
             <td class="py-3.5 px-3 text-right mono text-[13px] text-stone-700 whitespace-nowrap">${escapeHtml(i.allotmentDate || 'TBA')}</td>
             <td class="py-3.5 px-4 text-right mono text-[13px] text-stone-800 font-semibold whitespace-nowrap">${escapeHtml(i.listingDate || 'TBA')}</td>
           </tr>`;
-      }).join('');
-    }
-
-    function renderDynamicRadar() {
-      const grid = document.getElementById('dynamicRadarGrid');
-      if (!grid) return;
-      const items = state.ipos
-        .filter(i => i.status === 'ALLOTMENT' || i.status === 'OPEN' || i.status === 'UPCOMING')
-        .sort((a, b) => {
-          const ta = parseIpoDate(a.listingDate) || parseIpoDate(a.allotmentDate) || parseIpoDate(a.opens) || 9e15;
-          const tb = parseIpoDate(b.listingDate) || parseIpoDate(b.allotmentDate) || parseIpoDate(b.opens) || 9e15;
-          return ta - tb;
-        })
-        .slice(0, 4);
-
-      if (!items.length) {
-        grid.innerHTML = '<div class="col-span-2 text-sm text-stone-500 py-2">No pending allotments or upcoming listings in pipeline.</div>';
-        return;
-      }
-
-      grid.innerHTML = items.map(i => {
-        const subStr = i.totalSub !== null && i.totalSub !== undefined ? `Sub: ${Number(i.totalSub).toFixed(2)}x` : 'Sub: Pending';
-        const gmpStr = i.gmp !== null && i.gmp !== undefined ? `GMP: +₹${i.gmp}` : 'GMP: TBA';
-        return `
-          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200/90 cursor-pointer hover:bg-stone-100/70 transition" data-open-id="${escapeHtml(i.id)}">
-            <div class="font-semibold text-stone-900 flex items-center justify-between gap-2">
-              <span>${escapeHtml(i.name)} ${i.board === 'SME' ? '(SME)' : ''}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${verdictBadgeClass(i.verdict)}">${escapeHtml(i.verdict)}</span>
-            </div>
-            <div class="text-stone-500 mt-1 mono">Allot: ${escapeHtml(i.allotmentDate || 'TBA')} · Lists: ${escapeHtml(i.listingDate || 'TBA')} · ${subStr} · ${gmpStr}</div>
-          </div>`;
       }).join('');
     }
 
