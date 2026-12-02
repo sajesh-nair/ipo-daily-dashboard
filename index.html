@@ -258,26 +258,10 @@
 
     <!-- Quick Apply & Allotment Portals + Pipeline Radar -->
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div class="lg:col-span-2 bg-white border border-stone-200/90 rounded-2xl shadow-sm p-4 sm:p-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Allotment &amp; Pipeline Radar (Mon, Nov 30 – Dec 4)</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200/90">
-            <div class="font-semibold text-stone-900">Shree Siddhivinayak Greentech (SME)</div>
-            <div class="text-stone-500 mt-0.5">Allotment: Mon, Nov 30 · Lists: Wed, Dec 2 · Sub: 1.69x · GMP +₹1</div>
-          </div>
-          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200/90">
-            <div class="font-semibold text-stone-900">Vishwas Refoils &amp; Consumer (BSE SME)</div>
-            <div class="text-stone-500 mt-0.5">GMP Watchlist: +₹5.00 (+5.56%) · Dates TBA</div>
-          </div>
-          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200/90">
-            <div class="font-semibold text-stone-900">MakeMyTrip (India) &amp; Razorpay</div>
-            <div class="text-stone-500 mt-0.5">SEBI Approved Nov 2026 · Dates &amp; Price Band TBA</div>
-          </div>
-          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200/90">
-            <div class="font-semibold text-stone-900">Milestone Gears &amp; South Eastern Coalfields</div>
-            <div class="text-stone-500 mt-0.5">DRHP Filed Nov 2026 · Awaiting SEBI Nod</div>
-          </div>
-        </div>
+      <div class="lg:col-span-2 bg-white border border-stone-200/90 rounded-2xl shadow-sm p-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-stone-500 mb-3">Upcoming Allotments &amp; Listing Calendar</h3>
+        <div id="dynamicRadarGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+      </div>
       </div>
 
       <div class="bg-white border border-stone-200/90 rounded-2xl shadow-sm p-4 sm:p-4">
@@ -1524,6 +1508,7 @@
       renderUpcomingTable(upcomingList);
       renderAllotmentTable(allotmentList);
       renderListedTable(visibleListed);
+      renderDynamicRadar();
       renderAllottedSummary();
     }
 
@@ -1625,6 +1610,37 @@
             <td class="py-3.5 px-3 text-right mono text-[13px] text-stone-700 whitespace-nowrap">${escapeHtml(i.allotmentDate || 'TBA')}</td>
             <td class="py-3.5 px-4 text-right mono text-[13px] text-stone-800 font-semibold whitespace-nowrap">${escapeHtml(i.listingDate || 'TBA')}</td>
           </tr>`;
+      }).join('');
+    }
+
+    function renderDynamicRadar() {
+      const grid = document.getElementById('dynamicRadarGrid');
+      if (!grid) return;
+      const items = state.ipos
+        .filter(i => i.status === 'ALLOTMENT' || i.status === 'OPEN' || i.status === 'UPCOMING')
+        .sort((a, b) => {
+          const ta = parseIpoDate(a.listingDate) || parseIpoDate(a.allotmentDate) || parseIpoDate(a.opens) || 9e15;
+          const tb = parseIpoDate(b.listingDate) || parseIpoDate(b.allotmentDate) || parseIpoDate(b.opens) || 9e15;
+          return ta - tb;
+        })
+        .slice(0, 4);
+
+      if (!items.length) {
+        grid.innerHTML = '<div class="col-span-2 text-sm text-stone-500 py-2">No pending allotments or upcoming listings in pipeline.</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(i => {
+        const subStr = i.totalSub !== null && i.totalSub !== undefined ? `Sub: ${Number(i.totalSub).toFixed(2)}x` : 'Sub: Pending';
+        const gmpStr = i.gmp !== null && i.gmp !== undefined ? `GMP: +₹${i.gmp}` : 'GMP: TBA';
+        return `
+          <div class="p-3 rounded-lg bg-stone-50 border border-stone-200/90 cursor-pointer hover:bg-stone-100/70 transition" data-open-id="${escapeHtml(i.id)}">
+            <div class="font-semibold text-stone-900 flex items-center justify-between gap-2">
+              <span>${escapeHtml(i.name)} ${i.board === 'SME' ? '(SME)' : ''}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${verdictBadgeClass(i.verdict)}">${escapeHtml(i.verdict)}</span>
+            </div>
+            <div class="text-stone-500 mt-1 mono">Allot: ${escapeHtml(i.allotmentDate || 'TBA')} · Lists: ${escapeHtml(i.listingDate || 'TBA')} · ${subStr} · ${gmpStr}</div>
+          </div>`;
       }).join('');
     }
 
