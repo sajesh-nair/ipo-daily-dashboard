@@ -354,7 +354,7 @@
     "name": "Vishwas Refoils & Consumer",
     "symbol": "VISHWAS",
     "board": "SME",
-    "status": "UPCOMING",
+    "status": "OPEN",
     "sector": "Edible Oils & Consumer Foods (SME)",
     "industryTag": "Mature",
     "businessSummary": "Refining and packaging of edible oils and consumer food products for regional retail distribution.",
@@ -400,7 +400,7 @@
     "name": "Encube Ethicals",
     "symbol": "ENCUBE",
     "board": "MAINBOARD",
-    "status": "UPCOMING",
+    "status": "OPEN",
     "sector": "Topical Pharma CDMO",
     "industryTag": "Sunrise",
     "businessSummary": "Leading global contract manufacturer (CDMO) focused exclusively on topical pharmaceutical formulations for US, EU & Indian pharma majors.",
@@ -419,7 +419,7 @@
     "listingDate": "10 Dec 2026",
     "gmp": 166,
     "gmpNote": "IPO Index Dec 2 (+24.4%)",
-    "totalSub": null,
+    "totalSub": 0.0,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -492,7 +492,7 @@
     "name": "Foodlink F&B Holdings (India)",
     "symbol": "FOODLINK",
     "board": "MAINBOARD",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Luxury Catering & Restaurants",
     "industryTag": "Growth",
     "businessSummary": "Luxury wedding/corporate catering (53% rev), Jade banquets & casual dining (China Bistro, India Bistro, Art of Dum) across India & UAE.",
@@ -581,7 +581,9 @@
         "label": "Groww Allotment",
         "url": "https://groww.in/blog/foodlink-f-and-b-holdings-india-ipo-allotment-status-steps-to-verify-status-and-key-issue-details"
       }
-    ]
+    ],
+    "priceNow": 191,
+    "listedDate": "03 Dec"
   },
   {
     "id": "airpro-tech",
