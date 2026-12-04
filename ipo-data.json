@@ -4,7 +4,7 @@
     "name": "Matangi Rubber",
     "symbol": "MATANGI",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Rubber Recycling & Solid Tyres",
     "industryTag": "Sunrise",
     "businessSummary": "Circular-economy rubber recycling & solid tyres across 5 plants; key OEM supplier to JK Tyre; building greenfield recycling capacity in MP.",
@@ -79,14 +79,15 @@
         "label": "InvestorGain GMP",
         "url": "https://www.investorgain.com/gmp/matangi-rubber-ipo/2290/"
       }
-    ]
+    ],
+    "issuePrice": 172
   },
   {
     "id": "aj-packaging",
     "name": "A J Packaging",
     "symbol": "AJPACK",
     "board": "SME",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Packaging Solutions (SME)",
     "industryTag": "Mature",
     "businessSummary": "B2B manufacturer of printed/lacquered metal tin cans (50g–5kg) for edible oil, food & paint brands from Hyderabad & Ghaziabad units.",
@@ -171,7 +172,8 @@
         "label": "InvestorGain GMP",
         "url": "https://www.investorgain.com/gmp/a-j-packaging-ipo/2247/"
       }
-    ]
+    ],
+    "issuePrice": 180
   },
   {
     "id": "monomark-eng",
@@ -446,7 +448,7 @@
     "name": "Milestone Gears",
     "symbol": "MILESTONE",
     "board": "MAINBOARD",
-    "status": "UPCOMING",
+    "status": "OPEN",
     "sector": "Precision Gears & Transmission",
     "industryTag": "Growth",
     "businessSummary": "Precision-engineered gears, shafts, and transmission components for EV, tractor, construction & wind energy OEMs.",
@@ -582,7 +584,7 @@
         "url": "https://groww.in/blog/foodlink-f-and-b-holdings-india-ipo-allotment-status-steps-to-verify-status-and-key-issue-details"
       }
     ],
-    "priceNow": 191,
+    "priceNow": 188.37,
     "listedDate": "03 Dec"
   },
   {
@@ -590,7 +592,7 @@
     "name": "Airpro Technology India",
     "symbol": "AIRPRO",
     "board": "SME",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Industrial Air Blowers & Fans (SME)",
     "industryTag": "Growth",
     "businessSummary": "Jaipur-based networking hardware brand (AirPro) designing & assembling Wi-Fi routers, access points, PoE switches & AirproCloud; 79.3% China imports.",
@@ -673,7 +675,9 @@
         "label": "HDFC Sky Allotment",
         "url": "https://hdfcsky.com/news/airpro-technology-india-ipo-share-allotment-today"
       }
-    ]
+    ],
+    "priceNow": 99,
+    "listedDate": "04 Dec"
   },
   {
     "id": "shree-siddhivinayak",
@@ -736,7 +740,7 @@
     "businessSummary": "Coal India’s flagship PSU subsidiary producing thermal coal in Odisha; virtually debt-free with ₹20,292 Cr cash.",
     "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57%).",
     "issuePrice": 136,
-    "priceNow": 135.9,
+    "priceNow": 138.01,
     "lotSize": 110,
     "listedDate": "27 Nov",
     "totalSub": 1.52,
@@ -761,7 +765,7 @@
     "businessSummary": "Integrated agrochemicals, crop protection & seeds player; monsoon-dependent.",
     "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16%).",
     "issuePrice": 272,
-    "priceNow": 251.28,
+    "priceNow": 250.75,
     "lotSize": 55,
     "listedDate": "26 Nov",
     "defaultAction": "EXIT ON BOUNCE",
@@ -810,7 +814,7 @@
     "businessSummary": "Specialty polymer compounds & masterbatches manufacturer; 100% fresh issue.",
     "verdictReason": "100% fresh issue subscribed 241.22x; listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
     "issuePrice": 150,
-    "priceNow": 278.3,
+    "priceNow": 298.25,
     "lotSize": 100,
     "listedDate": "03 Nov",
     "totalSub": 241.22,
@@ -859,7 +863,7 @@
     "businessSummary": "Coated & special steel processing and distribution player; 100% fresh issue.",
     "verdictReason": "Subscribed 63.89x; listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
     "issuePrice": 82,
-    "priceNow": 82.13,
+    "priceNow": 81.35,
     "lotSize": 182,
     "listedDate": "05 Nov",
     "totalSub": 63.89,
@@ -909,7 +913,7 @@
     "businessSummary": "Small-cap industrial trading & manufacturing SME.",
     "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
     "issuePrice": 66,
-    "priceNow": 32.96,
+    "priceNow": 29.6,
     "lotSize": 2000,
     "listedDate": "11 Nov",
     "totalSub": 8.17,
