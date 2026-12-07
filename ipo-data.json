@@ -1,5 +1,98 @@
 [
   {
+    "id": "yogiraj-powertech-limited",
+    "name": "Yogiraj Powertech Limited",
+    "symbol": "YOGIRAJ",
+    "board": "SME",
+    "status": "OPEN",
+    "sector": "Primary Issue",
+    "industryTag": "Growth",
+    "businessSummary": "New SME IPO synced from NSE (Yogiraj Powertech Limited). Review RHP before bidding.",
+    "verdict": "WAIT & WATCH",
+    "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
+    "priceBand": "Rs.81",
+    "upperPrice": 81.0,
+    "lotSize": null,
+    "minInvest": null,
+    "opens": "07-Dec-2026",
+    "closes": "09-Dec-2026",
+    "gmp": null,
+    "totalSub": 0.04,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "financials": [],
+    "peers": [],
+    "sources": [
+      {
+        "label": "NSE IPO",
+        "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
+      }
+    ]
+  },
+  {
+    "id": "shreyas-fabtech-limited",
+    "name": "Shreyas Fabtech Limited",
+    "symbol": "SFABTECH",
+    "board": "SME",
+    "status": "OPEN",
+    "sector": "Primary Issue",
+    "industryTag": "Growth",
+    "businessSummary": "New SME IPO synced from NSE (Shreyas Fabtech Limited). Review RHP before bidding.",
+    "verdict": "WAIT & WATCH",
+    "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
+    "priceBand": "Rs.66 to Rs.70",
+    "upperPrice": 70.0,
+    "lotSize": null,
+    "minInvest": null,
+    "opens": "07-Dec-2026",
+    "closes": "09-Dec-2026",
+    "gmp": null,
+    "totalSub": 2.01,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "financials": [],
+    "peers": [],
+    "sources": [
+      {
+        "label": "NSE IPO",
+        "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
+      }
+    ]
+  },
+  {
+    "id": "gujarat-victory-forgings-limited",
+    "name": "Gujarat Victory Forgings Limited",
+    "symbol": "GUJVICTORY",
+    "board": "MAINBOARD",
+    "status": "OPEN",
+    "sector": "Primary Issue",
+    "industryTag": "Growth",
+    "businessSummary": "New MAINBOARD IPO synced from NSE (Gujarat Victory Forgings Limited). Review RHP before bidding.",
+    "verdict": "WAIT & WATCH",
+    "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
+    "priceBand": "Rs.142 to Rs.152",
+    "upperPrice": 152.0,
+    "lotSize": null,
+    "minInvest": null,
+    "opens": "07-Dec-2026",
+    "closes": "09-Dec-2026",
+    "gmp": null,
+    "totalSub": 0.44822702702702705,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "financials": [],
+    "peers": [],
+    "sources": [
+      {
+        "label": "NSE IPO",
+        "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
+      }
+    ]
+  },
+  {
     "id": "travelstack-tech-limited",
     "name": "Travelstack Tech Limited",
     "symbol": "TRAVELPLUS",
@@ -17,7 +110,7 @@
     "opens": "04-Dec-2026",
     "closes": "08-Dec-2026",
     "gmp": null,
-    "totalSub": 0.011370776628701337,
+    "totalSub": 0.08637463955247895,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -48,7 +141,7 @@
     "opens": "04-Dec-2026",
     "closes": "08-Dec-2026",
     "gmp": null,
-    "totalSub": 0.08407593246315648,
+    "totalSub": 0.31886370158281174,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -79,7 +172,7 @@
     "opens": "04-Dec-2026",
     "closes": "08-Dec-2026",
     "gmp": null,
-    "totalSub": 0.05467300881930047,
+    "totalSub": 0.16704426944785924,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -273,7 +366,7 @@
     "name": "Monomark Engineering (India)",
     "symbol": "MONOMARK",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Engineering & Infra Projects",
     "industryTag": "Cyclical",
     "businessSummary": "Heavy civil & mechanical EPC contractor with ₹1,761.92 Cr order book (Sep 2026); 35.35% of FY26 revenue from Hindustan Zinc.",
@@ -352,14 +445,15 @@
         "label": "RHP PDF",
         "url": "https://www.monomark.co.in/wp-content/uploads/2026/11/RHP-Monomark.pdf"
       }
-    ]
+    ],
+    "issuePrice": 65
   },
   {
     "id": "swara-baby",
     "name": "Swara Baby Products",
     "symbol": "SWARABABY",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Hygiene & Baby Care Products",
     "industryTag": "Growth",
     "businessSummary": "India’s largest contract manufacturer of baby/adult diapers & feminine hygiene (37% baby-diaper share; FirstCry/Brainbees & Piramal client).",
@@ -442,7 +536,8 @@
         "label": "InvestorGain GMP",
         "url": "https://www.investorgain.com/gmp/swara-baby-products-ipo/2340/"
       }
-    ]
+    ],
+    "issuePrice": 111
   },
   {
     "id": "vishwas-refoils",
@@ -514,7 +609,7 @@
     "listingDate": "10 Dec 2026",
     "gmp": 166,
     "gmpNote": "IPO Index Dec 2 (+24.4%)",
-    "totalSub": 1.6198099379792112,
+    "totalSub": 49.63883195220624,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -677,7 +772,7 @@
         "url": "https://groww.in/blog/foodlink-f-and-b-holdings-india-ipo-allotment-status-steps-to-verify-status-and-key-issue-details"
       }
     ],
-    "priceNow": 191.86,
+    "priceNow": 191.12,
     "listedDate": "03 Dec"
   },
   {
@@ -786,7 +881,7 @@
     "priceNow": 134,
     "lotSize": 1000,
     "listedDate": "02 Dec",
-    "totalSub": 0.24,
+    "totalSub": 0.42,
     "defaultAction": "CUT LOSSES / EXIT",
     "defaultTrailSl": 130,
     "exitNote": "Debuted in discount and fell -5.63% to ₹134. Exit on bounce; hard SL ₹130.",
@@ -833,7 +928,7 @@
     "businessSummary": "Coal India’s flagship PSU subsidiary producing thermal coal in Odisha; virtually debt-free with ₹20,292 Cr cash.",
     "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57%).",
     "issuePrice": 136,
-    "priceNow": 135.1,
+    "priceNow": 136.04,
     "lotSize": 110,
     "listedDate": "27 Nov",
     "totalSub": 1.52,
@@ -858,7 +953,7 @@
     "businessSummary": "Integrated agrochemicals, crop protection & seeds player; monsoon-dependent.",
     "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16%).",
     "issuePrice": 272,
-    "priceNow": 255.23,
+    "priceNow": 255.58,
     "lotSize": 55,
     "listedDate": "26 Nov",
     "defaultAction": "EXIT ON BOUNCE",
@@ -907,7 +1002,7 @@
     "businessSummary": "Specialty polymer compounds & masterbatches manufacturer; 100% fresh issue.",
     "verdictReason": "100% fresh issue subscribed 241.22x; listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
     "issuePrice": 150,
-    "priceNow": 299.8,
+    "priceNow": 303.35,
     "lotSize": 100,
     "listedDate": "03 Nov",
     "totalSub": 241.22,
@@ -956,7 +1051,7 @@
     "businessSummary": "Coated & special steel processing and distribution player; 100% fresh issue.",
     "verdictReason": "Subscribed 63.89x; listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
     "issuePrice": 82,
-    "priceNow": 81.95,
+    "priceNow": 85.24,
     "lotSize": 182,
     "listedDate": "05 Nov",
     "totalSub": 63.89,
@@ -1006,7 +1101,7 @@
     "businessSummary": "Small-cap industrial trading & manufacturing SME.",
     "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
     "issuePrice": 66,
-    "priceNow": 29.01,
+    "priceNow": 29.23,
     "lotSize": 2000,
     "listedDate": "11 Nov",
     "totalSub": 8.17,
