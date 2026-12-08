@@ -1,5 +1,36 @@
 [
   {
+    "id": "mehta-hitech-industries-limited",
+    "name": "Mehta Hitech Industries Limited",
+    "symbol": "MEHTAHITEC",
+    "board": "MAINBOARD",
+    "status": "OPEN",
+    "sector": "Primary Issue",
+    "industryTag": "Growth",
+    "businessSummary": "New MAINBOARD IPO synced from NSE (Mehta Hitech Industries Limited). Review RHP before bidding.",
+    "verdict": "WAIT & WATCH",
+    "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
+    "priceBand": "Rs.225 to Rs.240",
+    "upperPrice": 240.0,
+    "lotSize": null,
+    "minInvest": null,
+    "opens": "08-Dec-2026",
+    "closes": "10-Dec-2026",
+    "gmp": null,
+    "totalSub": 0.8890986439776655,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "financials": [],
+    "peers": [],
+    "sources": [
+      {
+        "label": "NSE IPO",
+        "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
+      }
+    ]
+  },
+  {
     "id": "yogiraj-powertech-limited",
     "name": "Yogiraj Powertech Limited",
     "symbol": "YOGIRAJ",
@@ -17,7 +48,7 @@
     "opens": "07-Dec-2026",
     "closes": "09-Dec-2026",
     "gmp": null,
-    "totalSub": 0.04,
+    "totalSub": 0.38,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -48,7 +79,7 @@
     "opens": "07-Dec-2026",
     "closes": "09-Dec-2026",
     "gmp": null,
-    "totalSub": 2.01,
+    "totalSub": 2.3,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -79,7 +110,7 @@
     "opens": "07-Dec-2026",
     "closes": "09-Dec-2026",
     "gmp": null,
-    "totalSub": 0.44822702702702705,
+    "totalSub": 0.7197891891891892,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -110,7 +141,7 @@
     "opens": "04-Dec-2026",
     "closes": "08-Dec-2026",
     "gmp": null,
-    "totalSub": 0.08637463955247895,
+    "totalSub": 0.6008471831194888,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -141,7 +172,7 @@
     "opens": "04-Dec-2026",
     "closes": "08-Dec-2026",
     "gmp": null,
-    "totalSub": 0.31886370158281174,
+    "totalSub": 1.8492770952926976,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -172,7 +203,7 @@
     "opens": "04-Dec-2026",
     "closes": "08-Dec-2026",
     "gmp": null,
-    "totalSub": 0.16704426944785924,
+    "totalSub": 1.4349514112076656,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -190,7 +221,7 @@
     "name": "Matangi Rubber",
     "symbol": "MATANGI",
     "board": "MAINBOARD",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Rubber Recycling & Solid Tyres",
     "industryTag": "Sunrise",
     "businessSummary": "Circular-economy rubber recycling & solid tyres across 5 plants; key OEM supplier to JK Tyre; building greenfield recycling capacity in MP.",
@@ -266,14 +297,16 @@
         "url": "https://www.investorgain.com/gmp/matangi-rubber-ipo/2290/"
       }
     ],
-    "issuePrice": 172
+    "issuePrice": 172,
+    "priceNow": 180.6,
+    "listedDate": "08 Dec"
   },
   {
     "id": "aj-packaging",
     "name": "A J Packaging",
     "symbol": "AJPACK",
     "board": "SME",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Packaging Solutions (SME)",
     "industryTag": "Mature",
     "businessSummary": "B2B manufacturer of printed/lacquered metal tin cans (50g–5kg) for edible oil, food & paint brands from Hyderabad & Ghaziabad units.",
@@ -359,7 +392,9 @@
         "url": "https://www.investorgain.com/gmp/a-j-packaging-ipo/2247/"
       }
     ],
-    "issuePrice": 180
+    "issuePrice": 180,
+    "priceNow": 180,
+    "listedDate": "08 Dec"
   },
   {
     "id": "monomark-eng",
@@ -544,7 +579,7 @@
     "name": "Vishwas Refoils & Consumer",
     "symbol": "VISHWAS",
     "board": "SME",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Edible Oils & Consumer Foods (SME)",
     "industryTag": "Mature",
     "businessSummary": "Refining and packaging of edible oils and consumer food products for regional retail distribution.",
@@ -583,14 +618,15 @@
         "label": "InvestorGain GMP",
         "url": "https://www.investorgain.com/gmp/vishwas-refoils-consumer-ipo/2384/"
       }
-    ]
+    ],
+    "issuePrice": 90
   },
   {
     "id": "encube-ethicals",
     "name": "Encube Ethicals",
     "symbol": "ENCUBE",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Topical Pharma CDMO",
     "industryTag": "Sunrise",
     "businessSummary": "Leading global contract manufacturer (CDMO) focused exclusively on topical pharmaceutical formulations for US, EU & Indian pharma majors.",
@@ -629,7 +665,8 @@
         "label": "IPO Index",
         "url": "https://ipoindex.in/"
       }
-    ]
+    ],
+    "issuePrice": 655
   },
   {
     "id": "milestone-gears",
@@ -655,7 +692,7 @@
     "listingDate": "11 Dec 2026",
     "gmp": null,
     "gmpNote": "Awaiting price band",
-    "totalSub": null,
+    "totalSub": 0.008531913203775098,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -772,7 +809,7 @@
         "url": "https://groww.in/blog/foodlink-f-and-b-holdings-india-ipo-allotment-status-steps-to-verify-status-and-key-issue-details"
       }
     ],
-    "priceNow": 191.12,
+    "priceNow": 189.27,
     "listedDate": "03 Dec"
   },
   {
@@ -881,7 +918,7 @@
     "priceNow": 134,
     "lotSize": 1000,
     "listedDate": "02 Dec",
-    "totalSub": 0.42,
+    "totalSub": 2.54,
     "defaultAction": "CUT LOSSES / EXIT",
     "defaultTrailSl": 130,
     "exitNote": "Debuted in discount and fell -5.63% to ₹134. Exit on bounce; hard SL ₹130.",
@@ -928,7 +965,7 @@
     "businessSummary": "Coal India’s flagship PSU subsidiary producing thermal coal in Odisha; virtually debt-free with ₹20,292 Cr cash.",
     "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57%).",
     "issuePrice": 136,
-    "priceNow": 136.04,
+    "priceNow": 135.95,
     "lotSize": 110,
     "listedDate": "27 Nov",
     "totalSub": 1.52,
@@ -953,7 +990,7 @@
     "businessSummary": "Integrated agrochemicals, crop protection & seeds player; monsoon-dependent.",
     "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16%).",
     "issuePrice": 272,
-    "priceNow": 255.58,
+    "priceNow": 257.03,
     "lotSize": 55,
     "listedDate": "26 Nov",
     "defaultAction": "EXIT ON BOUNCE",
@@ -1002,7 +1039,7 @@
     "businessSummary": "Specialty polymer compounds & masterbatches manufacturer; 100% fresh issue.",
     "verdictReason": "100% fresh issue subscribed 241.22x; listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
     "issuePrice": 150,
-    "priceNow": 303.35,
+    "priceNow": 312.85,
     "lotSize": 100,
     "listedDate": "03 Nov",
     "totalSub": 241.22,
@@ -1051,7 +1088,7 @@
     "businessSummary": "Coated & special steel processing and distribution player; 100% fresh issue.",
     "verdictReason": "Subscribed 63.89x; listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
     "issuePrice": 82,
-    "priceNow": 85.24,
+    "priceNow": 82.37,
     "lotSize": 182,
     "listedDate": "05 Nov",
     "totalSub": 63.89,
@@ -1101,7 +1138,7 @@
     "businessSummary": "Small-cap industrial trading & manufacturing SME.",
     "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
     "issuePrice": 66,
-    "priceNow": 29.23,
+    "priceNow": 28.55,
     "lotSize": 2000,
     "listedDate": "11 Nov",
     "totalSub": 8.17,
