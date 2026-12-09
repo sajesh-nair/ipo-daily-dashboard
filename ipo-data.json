@@ -1,5 +1,129 @@
 [
   {
+    "id": "adani-enterprises-limited",
+    "name": "Adani Enterprises Limited",
+    "symbol": "AELNCD4",
+    "board": "MAINBOARD",
+    "status": "OPEN",
+    "sector": "Primary Issue",
+    "industryTag": "Growth",
+    "businessSummary": "New MAINBOARD IPO synced from NSE (Adani Enterprises Limited). Review RHP before bidding.",
+    "verdict": "WAIT & WATCH",
+    "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
+    "priceBand": "Rs.1000",
+    "upperPrice": 1000.0,
+    "lotSize": null,
+    "minInvest": null,
+    "opens": "09-Dec-2026",
+    "closes": "22-Dec-2026",
+    "gmp": null,
+    "totalSub": 0.03,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "financials": [],
+    "peers": [],
+    "sources": [
+      {
+        "label": "NSE IPO",
+        "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
+      }
+    ]
+  },
+  {
+    "id": "aditya-creative-ornaments-limited",
+    "name": "Aditya Creative Ornaments Limited",
+    "symbol": "ACOL",
+    "board": "SME",
+    "status": "OPEN",
+    "sector": "Primary Issue",
+    "industryTag": "Growth",
+    "businessSummary": "New SME IPO synced from NSE (Aditya Creative Ornaments Limited). Review RHP before bidding.",
+    "verdict": "WAIT & WATCH",
+    "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
+    "priceBand": "Rs.101 to Rs.106",
+    "upperPrice": 106.0,
+    "lotSize": null,
+    "minInvest": null,
+    "opens": "09-Dec-2026",
+    "closes": "11-Dec-2026",
+    "gmp": null,
+    "totalSub": 0.46,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "financials": [],
+    "peers": [],
+    "sources": [
+      {
+        "label": "NSE IPO",
+        "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
+      }
+    ]
+  },
+  {
+    "id": "veritas-finance-limited",
+    "name": "Veritas Finance Limited",
+    "symbol": "VERITASFIN",
+    "board": "MAINBOARD",
+    "status": "OPEN",
+    "sector": "Primary Issue",
+    "industryTag": "Growth",
+    "businessSummary": "New MAINBOARD IPO synced from NSE (Veritas Finance Limited). Review RHP before bidding.",
+    "verdict": "WAIT & WATCH",
+    "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
+    "priceBand": "Rs.333 to Rs.351",
+    "upperPrice": 351.0,
+    "lotSize": null,
+    "minInvest": null,
+    "opens": "09-Dec-2026",
+    "closes": "11-Dec-2026",
+    "gmp": null,
+    "totalSub": 0.009557019676445603,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "financials": [],
+    "peers": [],
+    "sources": [
+      {
+        "label": "NSE IPO",
+        "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
+      }
+    ]
+  },
+  {
+    "id": "incred-holdings-limited",
+    "name": "InCred Holdings Limited",
+    "symbol": "INCRDFIN",
+    "board": "MAINBOARD",
+    "status": "OPEN",
+    "sector": "Primary Issue",
+    "industryTag": "Growth",
+    "businessSummary": "New MAINBOARD IPO synced from NSE (InCred Holdings Limited). Review RHP before bidding.",
+    "verdict": "WAIT & WATCH",
+    "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
+    "priceBand": "Rs.123 to Rs.130",
+    "upperPrice": 130.0,
+    "lotSize": null,
+    "minInvest": null,
+    "opens": "09-Dec-2026",
+    "closes": "11-Dec-2026",
+    "gmp": null,
+    "totalSub": 0.4855264334227265,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "financials": [],
+    "peers": [],
+    "sources": [
+      {
+        "label": "NSE IPO",
+        "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
+      }
+    ]
+  },
+  {
     "id": "mehta-hitech-industries-limited",
     "name": "Mehta Hitech Industries Limited",
     "symbol": "MEHTAHITEC",
@@ -17,7 +141,7 @@
     "opens": "08-Dec-2026",
     "closes": "10-Dec-2026",
     "gmp": null,
-    "totalSub": 0.8890986439776655,
+    "totalSub": 3.910223344855092,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -48,7 +172,7 @@
     "opens": "07-Dec-2026",
     "closes": "09-Dec-2026",
     "gmp": null,
-    "totalSub": 0.38,
+    "totalSub": 1.71,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -79,7 +203,7 @@
     "opens": "07-Dec-2026",
     "closes": "09-Dec-2026",
     "gmp": null,
-    "totalSub": 2.3,
+    "totalSub": 7.22,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -110,7 +234,7 @@
     "opens": "07-Dec-2026",
     "closes": "09-Dec-2026",
     "gmp": null,
-    "totalSub": 0.7197891891891892,
+    "totalSub": 1.7892075675675676,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -298,7 +422,7 @@
       }
     ],
     "issuePrice": 172,
-    "priceNow": 180.6,
+    "priceNow": 189.63,
     "listedDate": "08 Dec"
   },
   {
@@ -401,7 +525,7 @@
     "name": "Monomark Engineering (India)",
     "symbol": "MONOMARK",
     "board": "MAINBOARD",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Engineering & Infra Projects",
     "industryTag": "Cyclical",
     "businessSummary": "Heavy civil & mechanical EPC contractor with ₹1,761.92 Cr order book (Sep 2026); 35.35% of FY26 revenue from Hindustan Zinc.",
@@ -481,14 +605,16 @@
         "url": "https://www.monomark.co.in/wp-content/uploads/2026/11/RHP-Monomark.pdf"
       }
     ],
-    "issuePrice": 65
+    "issuePrice": 65,
+    "priceNow": 80.85,
+    "listedDate": "09 Dec"
   },
   {
     "id": "swara-baby",
     "name": "Swara Baby Products",
     "symbol": "SWARABABY",
     "board": "MAINBOARD",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Hygiene & Baby Care Products",
     "industryTag": "Growth",
     "businessSummary": "India’s largest contract manufacturer of baby/adult diapers & feminine hygiene (37% baby-diaper share; FirstCry/Brainbees & Piramal client).",
@@ -572,7 +698,9 @@
         "url": "https://www.investorgain.com/gmp/swara-baby-products-ipo/2340/"
       }
     ],
-    "issuePrice": 111
+    "issuePrice": 111,
+    "priceNow": 111,
+    "listedDate": "09 Dec"
   },
   {
     "id": "vishwas-refoils",
@@ -673,7 +801,7 @@
     "name": "Milestone Gears",
     "symbol": "MILESTONE",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Precision Gears & Transmission",
     "industryTag": "Growth",
     "businessSummary": "Precision-engineered gears, shafts, and transmission components for EV, tractor, construction & wind energy OEMs.",
@@ -692,7 +820,7 @@
     "listingDate": "11 Dec 2026",
     "gmp": null,
     "gmpNote": "Awaiting price band",
-    "totalSub": 0.008531913203775098,
+    "totalSub": 0.027569741379520892,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -809,7 +937,7 @@
         "url": "https://groww.in/blog/foodlink-f-and-b-holdings-india-ipo-allotment-status-steps-to-verify-status-and-key-issue-details"
       }
     ],
-    "priceNow": 189.27,
+    "priceNow": 191.54,
     "listedDate": "03 Dec"
   },
   {
@@ -965,7 +1093,7 @@
     "businessSummary": "Coal India’s flagship PSU subsidiary producing thermal coal in Odisha; virtually debt-free with ₹20,292 Cr cash.",
     "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57%).",
     "issuePrice": 136,
-    "priceNow": 135.95,
+    "priceNow": 136.12,
     "lotSize": 110,
     "listedDate": "27 Nov",
     "totalSub": 1.52,
@@ -990,7 +1118,7 @@
     "businessSummary": "Integrated agrochemicals, crop protection & seeds player; monsoon-dependent.",
     "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16%).",
     "issuePrice": 272,
-    "priceNow": 257.03,
+    "priceNow": 251.94,
     "lotSize": 55,
     "listedDate": "26 Nov",
     "defaultAction": "EXIT ON BOUNCE",
@@ -1039,7 +1167,7 @@
     "businessSummary": "Specialty polymer compounds & masterbatches manufacturer; 100% fresh issue.",
     "verdictReason": "100% fresh issue subscribed 241.22x; listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
     "issuePrice": 150,
-    "priceNow": 312.85,
+    "priceNow": 306.75,
     "lotSize": 100,
     "listedDate": "03 Nov",
     "totalSub": 241.22,
@@ -1088,7 +1216,7 @@
     "businessSummary": "Coated & special steel processing and distribution player; 100% fresh issue.",
     "verdictReason": "Subscribed 63.89x; listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
     "issuePrice": 82,
-    "priceNow": 82.37,
+    "priceNow": 81.12,
     "lotSize": 182,
     "listedDate": "05 Nov",
     "totalSub": 63.89,
@@ -1138,7 +1266,7 @@
     "businessSummary": "Small-cap industrial trading & manufacturing SME.",
     "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
     "issuePrice": 66,
-    "priceNow": 28.55,
+    "priceNow": 28.39,
     "lotSize": 2000,
     "listedDate": "11 Nov",
     "totalSub": 8.17,
