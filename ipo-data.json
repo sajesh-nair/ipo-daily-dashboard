@@ -17,7 +17,7 @@
     "opens": "11-Dec-2026",
     "closes": "15-Dec-2026",
     "gmp": null,
-    "totalSub": 0.0,
+    "totalSub": 0.33412935625116735,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -48,7 +48,7 @@
     "opens": "11-Dec-2026",
     "closes": "15-Dec-2026",
     "gmp": null,
-    "totalSub": 0.0,
+    "totalSub": 1.2808296368778984,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -79,7 +79,7 @@
     "opens": "10-Dec-2026",
     "closes": "14-Dec-2026",
     "gmp": null,
-    "totalSub": 0.24114578328901956,
+    "totalSub": 1.0158943990669937,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -110,7 +110,7 @@
     "opens": "10-Dec-2026",
     "closes": "14-Dec-2026",
     "gmp": null,
-    "totalSub": 0.11304583615358,
+    "totalSub": 0.12962548097224927,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -546,7 +546,7 @@
       }
     ],
     "issuePrice": 172,
-    "priceNow": 180.15,
+    "priceNow": 171.15,
     "listedDate": "08 Dec"
   },
   {
@@ -730,7 +730,7 @@
       }
     ],
     "issuePrice": 65,
-    "priceNow": 77.59,
+    "priceNow": 81.46,
     "listedDate": "09 Dec"
   },
   {
@@ -921,7 +921,7 @@
       }
     ],
     "issuePrice": 655,
-    "priceNow": 996.75,
+    "priceNow": 979.7,
     "listedDate": "10 Dec"
   },
   {
@@ -1067,7 +1067,7 @@
         "url": "https://groww.in/blog/foodlink-f-and-b-holdings-india-ipo-allotment-status-steps-to-verify-status-and-key-issue-details"
       }
     ],
-    "priceNow": 188.38,
+    "priceNow": 191.35,
     "listedDate": "03 Dec"
   },
   {
@@ -1223,7 +1223,7 @@
     "businessSummary": "Coal India’s flagship PSU subsidiary producing thermal coal in Odisha; virtually debt-free with ₹20,292 Cr cash.",
     "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57%).",
     "issuePrice": 136,
-    "priceNow": 134.75,
+    "priceNow": 135.33,
     "lotSize": 110,
     "listedDate": "27 Nov",
     "totalSub": 1.52,
@@ -1248,7 +1248,7 @@
     "businessSummary": "Integrated agrochemicals, crop protection & seeds player; monsoon-dependent.",
     "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16%).",
     "issuePrice": 272,
-    "priceNow": 242.69,
+    "priceNow": 241.9,
     "lotSize": 55,
     "listedDate": "26 Nov",
     "defaultAction": "EXIT ON BOUNCE",
@@ -1297,7 +1297,7 @@
     "businessSummary": "Specialty polymer compounds & masterbatches manufacturer; 100% fresh issue.",
     "verdictReason": "100% fresh issue subscribed 241.22x; listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
     "issuePrice": 150,
-    "priceNow": 308.25,
+    "priceNow": 308.2,
     "lotSize": 100,
     "listedDate": "03 Nov",
     "totalSub": 241.22,
@@ -1346,7 +1346,7 @@
     "businessSummary": "Coated & special steel processing and distribution player; 100% fresh issue.",
     "verdictReason": "Subscribed 63.89x; listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
     "issuePrice": 82,
-    "priceNow": 80.66,
+    "priceNow": 78.27,
     "lotSize": 182,
     "listedDate": "05 Nov",
     "totalSub": 63.89,
@@ -1396,7 +1396,7 @@
     "businessSummary": "Small-cap industrial trading & manufacturing SME.",
     "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
     "issuePrice": 66,
-    "priceNow": 27.68,
+    "priceNow": 27.51,
     "lotSize": 2000,
     "listedDate": "11 Nov",
     "totalSub": 8.17,
