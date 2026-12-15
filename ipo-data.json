@@ -102,7 +102,7 @@
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Atomberg Technologies Limited). Review RHP before bidding.",
-    "verdict": "WAIT & WATCH",
+    "verdict": "MUST APPLY",
     "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
     "priceBand": "Rs.120 to Rs.127",
     "upperPrice": 127.0,
@@ -166,7 +166,7 @@
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Social Worth Technologies Limited). Review RHP before bidding.",
-    "verdict": "WAIT & WATCH",
+    "verdict": "AVOID",
     "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
     "priceBand": "Rs.170 to Rs.179",
     "upperPrice": 179.0,
@@ -190,37 +190,6 @@
     "issuePrice": 179.0
   },
   {
-    "id": "adani-enterprises-limited",
-    "name": "Adani Enterprises Limited",
-    "symbol": "AELNCD4",
-    "board": "MAINBOARD",
-    "status": "OPEN",
-    "sector": "Primary Issue",
-    "industryTag": "Growth",
-    "businessSummary": "New MAINBOARD IPO synced from NSE (Adani Enterprises Limited). Review RHP before bidding.",
-    "verdict": "WAIT & WATCH",
-    "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
-    "priceBand": "Rs.1000",
-    "upperPrice": 1000.0,
-    "lotSize": null,
-    "minInvest": null,
-    "opens": "09-Dec-2026",
-    "closes": "22-Dec-2026",
-    "gmp": null,
-    "totalSub": 0.04,
-    "qibSub": null,
-    "hniSub": null,
-    "retSub": null,
-    "financials": [],
-    "peers": [],
-    "sources": [
-      {
-        "label": "NSE IPO",
-        "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
-      }
-    ]
-  },
-  {
     "id": "aditya-creative-ornaments-limited",
     "name": "Aditya Creative Ornaments Limited",
     "symbol": "ACOL",
@@ -229,7 +198,7 @@
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New SME IPO synced from NSE (Aditya Creative Ornaments Limited). Review RHP before bidding.",
-    "verdict": "WAIT & WATCH",
+    "verdict": "AVOID",
     "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
     "priceBand": "Rs.101 to Rs.106",
     "upperPrice": 106.0,
@@ -261,7 +230,7 @@
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Veritas Finance Limited). Review RHP before bidding.",
-    "verdict": "WAIT & WATCH",
+    "verdict": "AVOID",
     "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
     "priceBand": "Rs.333 to Rs.351",
     "upperPrice": 351.0,
@@ -293,7 +262,7 @@
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (InCred Holdings Limited). Review RHP before bidding.",
-    "verdict": "WAIT & WATCH",
+    "verdict": "AVOID",
     "verdictReason": "Newly synced from NSE. Verify RHP financials, GMP & Day 3 QIB hurdle.",
     "priceBand": "Rs.123 to Rs.130",
     "upperPrice": 130.0,
@@ -321,7 +290,7 @@
     "name": "Mehta Hitech Industries Limited",
     "symbol": "MEHTAHITEC",
     "board": "MAINBOARD",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Mehta Hitech Industries Limited). Review RHP before bidding.",
@@ -346,7 +315,8 @@
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
     ],
-    "issuePrice": 240.0
+    "issuePrice": 240.0,
+    "priceNow": 268.9
   },
   {
     "id": "yogiraj-powertech-limited",
@@ -417,7 +387,7 @@
     "name": "Gujarat Victory Forgings Limited",
     "symbol": "GUJVICTORY",
     "board": "MAINBOARD",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Gujarat Victory Forgings Limited). Review RHP before bidding.",
@@ -442,14 +412,15 @@
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
     ],
-    "issuePrice": 152.0
+    "issuePrice": 152.0,
+    "priceNow": 149.96
   },
   {
     "id": "travelstack-tech-limited",
     "name": "Travelstack Tech Limited",
     "symbol": "TRAVELPLUS",
     "board": "MAINBOARD",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Travelstack Tech Limited). Review RHP before bidding.",
@@ -474,14 +445,15 @@
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
     ],
-    "issuePrice": 175.0
+    "issuePrice": 175.0,
+    "priceNow": 147.42
   },
   {
     "id": "tmc-transformers-india-limited",
     "name": "TMC Transformers (India) Limited",
     "symbol": "TMCINDIA",
     "board": "MAINBOARD",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (TMC Transformers (India) Limited). Review RHP before bidding.",
@@ -506,14 +478,15 @@
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
     ],
-    "issuePrice": 642.0
+    "issuePrice": 642.0,
+    "priceNow": 687.1
   },
   {
     "id": "integris-medtech-limited",
     "name": "Integris Medtech Limited",
     "symbol": "INTEGRIS",
     "board": "MAINBOARD",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Integris Medtech Limited). Review RHP before bidding.",
@@ -538,7 +511,8 @@
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
     ],
-    "issuePrice": 473.0
+    "issuePrice": 473.0,
+    "priceNow": 495.05
   },
   {
     "id": "matangi-rubber",
