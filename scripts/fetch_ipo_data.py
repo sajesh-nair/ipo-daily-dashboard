@@ -284,22 +284,31 @@ def recompute_verdict(item):
     is_closed = item.get("status") == "ALLOTMENT"
 
     if item.get("board") == "SME":
-        if total is not None and total >= 20 and (gmp_pct is None or gmp_pct >= 10):
+        if (total is not None and total >= 20 and (gmp_pct is None or gmp_pct >= 10)) or (
+            gmp_pct is not None and gmp_pct >= 25
+        ):
             item["verdict"] = "MUST APPLY"
-        elif is_closed and total is not None and total >= 5:
+        elif (is_closed and total is not None and total >= 5) or (
+            gmp_pct is not None and gmp_pct >= 10
+        ):
             item["verdict"] = "CAN APPLY"
         elif is_closed:
             item["verdict"] = "AVOID"
         elif total is not None and total < 20 and gmp_pct is not None and gmp_pct < 5:
             item["verdict"] = "AVOID"
     else:
-        if (qib is not None and qib >= 5 and gmp_pct is not None and gmp_pct >= 15) or (
-            qib is None and total is not None and total >= 20
+        if (
+            (qib is not None and qib >= 5 and gmp_pct is not None and gmp_pct >= 15)
+            or (qib is None and total is not None and total >= 20)
+            or (gmp_pct is not None and gmp_pct >= 20 and (total is None or total >= 1))
         ):
             item["verdict"] = "MUST APPLY"
-        elif (qib is not None and qib >= 5 and (gmp_pct is None or gmp_pct >= 5)) or (
-            qib is None and total is not None and total >= 3
-        ) or (is_closed and total is not None and total >= 1.5 and (gmp_pct is None or gmp_pct >= 5)):
+        elif (
+            (qib is not None and qib >= 5 and (gmp_pct is None or gmp_pct >= 5))
+            or (qib is None and total is not None and total >= 3)
+            or (gmp_pct is not None and gmp_pct >= 10 and (total is None or total >= 1))
+            or (is_closed and total is not None and total >= 1.5 and (gmp_pct is None or gmp_pct >= 5))
+        ):
             item["verdict"] = "CAN APPLY"
         elif is_closed:
             item["verdict"] = "AVOID"
