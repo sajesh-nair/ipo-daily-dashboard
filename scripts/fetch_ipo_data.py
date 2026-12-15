@@ -3,6 +3,7 @@ import json
 import re
 import urllib.request
 from datetime import datetime, timezone, timedelta
+from html.parser import HTMLParser
 
 IST = timezone(timedelta(hours=5, minutes=30))
 DATA_FILE = "ipo-data.json"
@@ -18,6 +19,35 @@ GENERIC_WORDS = {
 }
 
 
+class SimpleTableParser(HTMLParser):
+    """Lightweight stdlib HTML table extractor for GMP pages."""
+    def __init__(self):
+        super().__init__()
+        self.in_td = False
+        self.rows = []
+        self.current_row = []
+        self.current_cell = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.current_row = []
+        elif tag in ("td", "th"):
+            self.in_td = True
+            self.current_cell = []
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.in_td:
+            self.in_td = False
+            text = re.sub(r"\s+", " ", "".join(self.current_cell)).strip()
+            self.current_row.append(text)
+        elif tag == "tr" and self.current_row:
+            self.rows.append(self.current_row)
+
+    def handle_data(self, data):
+        if self.in_td:
+            self.current_cell.append(data)
+
+
 def slugify(name):
     s = re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")
     return s[:48] or "ipo-item"
@@ -25,7 +55,7 @@ def slugify(name):
 
 def normalize_name(name):
     s = re.sub(r"[^a-z0-9\s]+", " ", (name or "").lower())
-    s = re.sub(r"\b(limited|ltd|india|private|pvt)\b", "", s)
+    s = re.sub(r"\b(limited|ltd|india|private|pvt|ipo|sme)\b", "", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -45,10 +75,19 @@ def find_matching_ipo(ipos, comp_name, sym=""):
     return None
 
 
+def add_business_days(start_date, num_days):
+    cur = start_date
+    added = 0
+    while added < num_days:
+        cur += timedelta(days=1)
+        if cur.weekday() < 5:  # Mon-Fri
+            added += 1
+    return cur
+
+
 def parse_ipo_date(s, today_ist):
     if not s or not isinstance(s, str):
         return None
-    # Matches both "08 Dec 2026" and "08-Dec-2026"
     m = re.match(r"^(\d{1,2})[\s\-]+([A-Za-z]{3})(?:[\s\-]+(\d{4}))?$", s.strip())
     if not m:
         return None
@@ -60,7 +99,6 @@ def parse_ipo_date(s, today_ist):
         yr = int(m.group(3))
     else:
         yr = today_ist.year
-        # Handle Dec -> Jan and Jan -> Dec year rollover
         if today_ist.month == 12 and mon <= 2:
             yr += 1
         elif today_ist.month == 1 and mon == 12:
@@ -87,16 +125,20 @@ def make_nse_opener():
     return opener
 
 
-def fetch_json(url, opener=None, headers=None):
+def fetch_text(url, opener=None, headers=None):
     req = urllib.request.Request(url, headers=headers or {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "application/json, text/plain, */*",
+        "Accept": "text/html,application/json,text/plain,*/*",
     })
     if opener:
         with opener.open(req, timeout=15) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+            return resp.read().decode("utf-8", errors="ignore")
     with urllib.request.urlopen(req, timeout=15) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        return resp.read().decode("utf-8", errors="ignore")
+
+
+def fetch_json(url, opener=None, headers=None):
+    return json.loads(fetch_text(url, opener=opener, headers=headers))
 
 
 def fetch_nse_current_ipos(opener):
@@ -109,7 +151,6 @@ def fetch_nse_current_ipos(opener):
 
 
 def fetch_nse_category_sub(symbol, opener):
-    """Fetch QIB, HNI (NII), and Retail subscription multiples from NSE."""
     if not symbol:
         return {}
     url = f"https://www.nseindia.com/api/ipo-active-category?symbol={symbol}"
@@ -138,27 +179,71 @@ def fetch_nse_category_sub(symbol, opener):
         return {}
 
 
-def fetch_investorgain_gmp(now_ist):
-    """Fetch live GMP & subscription table from InvestorGain public JSON feed."""
-    fy_start = now_ist.year if now_ist.month >= 4 else now_ist.year - 1
-    fy_str = f"{fy_start}-{str(fy_start + 1)[-2:]}"
-    url = f"https://webnodejs.investorgain.com/cloud/report/data-read/331/1/{now_ist.month}/{now_ist.year}/{fy_str}/0/all"
+def parse_gmp_value(text):
+    """Extract numeric GMP from strings like '₹45', '+45 (12%)', '-₹10', '0'."""
+    if not text:
+        return None
+    cleaned = str(text).split("(")[0].replace(",", "").strip()
+    if cleaned in ("-", "--", "N/A", "TBA", ""):
+        return None
+    m = re.search(r"([+-]?\d+(?:\.\d+)?)", cleaned)
+    if not m:
+        return None
     try:
-        data = fetch_json(url, headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "application/json, text/plain, */*",
-            "Origin": "https://www.investorgain.com",
-            "Referer": "https://www.investorgain.com/",
-        })
-        rows = data.get("reportTableData") or []
-        if not rows:
-            print(f"InvestorGain rows fetched: 0 (msg: {data.get('msg')})")
-        else:
-            print(f"InvestorGain rows fetched: {len(rows)}")
-        return rows
+        return float(m.group(1))
+    except ValueError:
+        return None
+
+
+def fetch_ipowatch_gmp():
+    """Scrape live Mainboard + SME GMP table from IPOWatch."""
+    url = "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/"
+    results = []
+    try:
+        html = fetch_text(url)
+        parser = SimpleTableParser()
+        parser.feed(html)
+        for row in parser.rows:
+            if len(row) < 3:
+                continue
+            header_check = row[0].lower()
+            if "ipo" in header_check and ("gmp" in " ".join(row).lower() or "price" in " ".join(row).lower()):
+                continue
+            name = row[0].strip()
+            # IPOWatch table columns are typically: [IPO Name, Price, GMP, ...] or [IPO Name, GMP, ...]
+            gmp = None
+            for cell in row[1:4]:
+                if "₹" in cell or "%" in cell or re.match(r"^[+-]?\d+(\.\d+)?$", cell.strip()):
+                    # Skip price bands like "112-118"
+                    if "-" in cell.strip() and not cell.strip().startswith("-"):
+                        continue
+                    val = parse_gmp_value(cell)
+                    if val is not None:
+                        gmp = val
+                        break
+            if name and gmp is not None:
+                results.append({"name": name, "gmp": gmp})
+        print(f"IPOWatch GMP rows parsed: {len(results)}")
     except Exception as exc:
-        print(f"InvestorGain fetch skipped: {exc}")
-        return []
+        print(f"IPOWatch GMP skipped: {exc}")
+    return results
+
+
+def fetch_gmptoday_json():
+    """Fetch free live JSON GMP feed from gmptoday.in."""
+    url = "https://gmptoday.in/api/gmp.json"
+    results = []
+    try:
+        data = fetch_json(url)
+        for item in data.get("ipos") or []:
+            name = item.get("name") or item.get("company") or ""
+            gmp = item.get("gmp_median")
+            if name and gmp is not None:
+                results.append({"name": name, "gmp": float(gmp)})
+        print(f"gmptoday.in GMP rows fetched: {len(results)}")
+    except Exception as exc:
+        print(f"gmptoday.in GMP skipped: {exc}")
+    return results
 
 
 def fetch_listed_ltp(symbol, opener=None):
@@ -201,7 +286,9 @@ def recompute_verdict(item):
     if item.get("board") == "SME":
         if total is not None and total >= 20 and (gmp_pct is None or gmp_pct >= 10):
             item["verdict"] = "MUST APPLY"
-        elif total is not None and total < 1 and is_closed:
+        elif is_closed and total is not None and total >= 5:
+            item["verdict"] = "CAN APPLY"
+        elif is_closed:
             item["verdict"] = "AVOID"
         elif total is not None and total < 20 and gmp_pct is not None and gmp_pct < 5:
             item["verdict"] = "AVOID"
@@ -211,10 +298,12 @@ def recompute_verdict(item):
         ):
             item["verdict"] = "MUST APPLY"
         elif (qib is not None and qib >= 5 and (gmp_pct is None or gmp_pct >= 5)) or (
-            qib is None and total is not None and total >= 5
-        ):
+            qib is None and total is not None and total >= 3
+        ) or (is_closed and total is not None and total >= 1.5 and (gmp_pct is None or gmp_pct >= 5)):
             item["verdict"] = "CAN APPLY"
-        elif total is not None and total < 1 and (is_closed or (gmp_pct is not None and gmp_pct < 3)):
+        elif is_closed:
+            item["verdict"] = "AVOID"
+        elif total is not None and total < 1 and gmp_pct is not None and gmp_pct < 3:
             item["verdict"] = "AVOID"
 
 
@@ -227,6 +316,14 @@ def reconcile_statuses_by_date(ipos, now_ist):
             continue
         open_d = parse_ipo_date(item.get("opens"), today_ist)
         close_d = parse_ipo_date(item.get("closes"), today_ist)
+
+        # Auto-fill SEBI T+1 Allotment and T+3 Listing dates if missing/TBA
+        if close_d:
+            if not item.get("allotmentDate") or item.get("allotmentDate") == "TBA":
+                item["allotmentDate"] = add_business_days(close_d, 1).strftime("%d %b")
+            if not item.get("listingDate") or item.get("listingDate") == "TBA":
+                item["listingDate"] = add_business_days(close_d, 3).strftime("%d %b %Y")
+
         list_d = parse_ipo_date(item.get("listingDate"), today_ist)
 
         if list_d and today_ist >= list_d:
@@ -252,7 +349,6 @@ def upsert_nse_issue(ipos, nse_row, opener):
     series = (nse_row.get("series") or "").upper()
     issue_type = (nse_row.get("issueType") or "").upper()
 
-    # Skip non-equity issues (NCDs, Debt, Bonds)
     if any(tag in series or tag in issue_type for tag in ("DEBT", "NCD", "BOND")):
         return
 
@@ -313,22 +409,14 @@ def upsert_nse_issue(ipos, nse_row, opener):
         target[k] = v
 
 
-def apply_investorgain_gmp(ipos, ig_rows):
-    for row in ig_rows:
-        if not isinstance(row, dict):
-            continue
-        raw_name = re.sub(r"<[^>]+>", "", str(row.get("Name") or "")).strip()
-        if not raw_name:
-            continue
-        target = find_matching_ipo(ipos, raw_name)
-        if not target:
-            continue
-        gmp_raw = re.sub(r"[^\d.\-]", "", str(row.get("GMP") or "").split("(")[0])
-        if gmp_raw:
-            try:
-                target["gmp"] = float(gmp_raw)
-            except ValueError:
-                pass
+def apply_gmp_list(ipos, gmp_rows):
+    matched = 0
+    for row in gmp_rows:
+        target = find_matching_ipo(ipos, row["name"])
+        if target:
+            target["gmp"] = row["gmp"]
+            matched += 1
+    return matched
 
 
 def main():
@@ -336,7 +424,6 @@ def main():
     with open(DATA_FILE, "r", encoding="utf-8") as f:
         ipos = json.load(f)
 
-    # Purge previously synced NCD/Debt entry
     ipos = [
         x for x in ipos
         if not (x.get("name") == "Adani Enterprises Limited" and x.get("upperPrice") == 1000)
@@ -348,14 +435,15 @@ def main():
         if isinstance(nse_row, dict):
             upsert_nse_issue(ipos, nse_row, opener)
 
-    ig_rows = fetch_investorgain_gmp(now_ist)
-    if ig_rows:
-        apply_investorgain_gmp(ipos, ig_rows)
+    # Fetch GMP from IPOWatch + gmptoday.in
+    gmp_rows = fetch_ipowatch_gmp() + fetch_gmptoday_json()
+    matched_gmp = apply_gmp_list(ipos, gmp_rows)
+    print(f"Total IPOs matched with live GMP: {matched_gmp}")
 
-    # 1. Transition OPEN -> ALLOTMENT -> LISTED by date
+    # Transition statuses and auto-fill T+1 / T+3 dates
     reconcile_statuses_by_date(ipos, now_ist)
 
-    # 2. Promote already-trading ALLOTMENT IPOs to LISTED and refresh LTPs
+    # Promote already-trading ALLOTMENT IPOs to LISTED and refresh LTPs
     for item in ipos:
         if item.get("status") in ("LISTED", "ALLOTMENT") and item.get("symbol"):
             ltp = fetch_listed_ltp(item["symbol"], opener=opener)
@@ -365,7 +453,7 @@ def main():
                 if not item.get("issuePrice") and item.get("upperPrice"):
                     item["issuePrice"] = item["upperPrice"]
 
-    # 3. Recompute verdicts across all non-LISTED IPOs after status + data updates
+    # Recompute verdicts across all non-LISTED IPOs
     for item in ipos:
         recompute_verdict(item)
 
