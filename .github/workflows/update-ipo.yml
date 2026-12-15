@@ -3,7 +3,7 @@ name: Auto-Refresh IPO Data (3x Daily IST)
 on:
   schedule:
     # Runs 3x/day Mon-Fri: 09:30 AM, 01:30 PM, and 03:30 PM IST (04:00, 08:00, 10:00 UTC)
-    - cron: '0 4,8,10 * * 1-5'
+    - cron: '0 4,8,10,12 * * 1-5'
   workflow_dispatch:
 
 permissions:
