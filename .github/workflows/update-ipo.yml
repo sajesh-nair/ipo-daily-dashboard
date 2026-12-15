@@ -25,7 +25,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add ipo-data.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: auto-refresh ipo-data.json [skip ci]"
+            git commit -m "chore: auto-refresh ipo-data.json"
             git push
           else
             echo "No IPO data changes detected."
