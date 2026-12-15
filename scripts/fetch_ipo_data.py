@@ -301,22 +301,35 @@ def sync_zerodha_ipo_list(ipos):
 # --- LAYER 2: ZERODHA DETAIL PAGE ENRICHMENT (SUBS + DRHP + PEERS + RISKS) ---
 
 def enrich_from_zerodha_detail(item, detail_url):
-    """Fetch exact Lot Size, Subscription, Financials, Peers, Promoters, Objects & Risks."""
+    """Fetch exact Lot Size, Subscription, Financials (numeric), Peers, Promoters, Objects & Risks."""
     try:
         html = fetch_text(detail_url)
     except Exception:
         return False
 
     enriched = False
-    # 1. Lot size & Min Invest ("Lot size 118 — ₹14986")
-    m_lot = re.search(r"Lot size\s*([\d,]+)\s*[–—\-]\s*₹\s*([\d,]+)", html, re.I)
+    plain_line = re.sub(r"<[^>]+>", " ", html)
+    plain_line = re.sub(r"\s+", " ", plain_line)
+
+    # 1. Lot size & Min Invest from tag-stripped text
+    m_lot = re.search(r"Lot size\s*([\d,]+)\s*[–—\-]?\s*₹\s*([\d,]+)", plain_line, re.I)
     if m_lot:
         item["lotSize"] = int(m_lot.group(1).replace(",", ""))
         item["minInvest"] = int(m_lot.group(2).replace(",", ""))
         enriched = True
+    else:
+        m_qty = re.search(r"Lot size\s*([\d,]+)", plain_line, re.I)
+        if m_qty:
+            lot = int(m_qty.group(1).replace(",", ""))
+            item["lotSize"] = lot
+            if item.get("upperPrice"):
+                item["minInvest"] = int(lot * item["upperPrice"])
+            enriched = True
 
     parser = RichTableParser(base_url="https://zerodha.com")
     parser.feed(html)
+
+    fin_by_period = {}
 
     for table in parser.tables:
         if len(table) < 2:
@@ -353,10 +366,13 @@ def enrich_from_zerodha_detail(item, detail_url):
                     item["totalSub"] = val
                 enriched = True
 
-        # 4. Balance Sheet & Cash Flow (DRHP Financials)
-        elif "particulars" in hdr_str and not item.get("financials"):
-            periods = table[0]["cells"][1:4]
-            fin_map = {p: {"period": p, "revenue": "-", "pat": "-", "assets": "-"} for p in periods}
+        # 4. Merge Income Statement + Balance Sheet tables into numeric financials
+        elif "particulars" in hdr_str or any(
+            re.search(r"\b(202[2-7]|fy\s*\d{2})\b", h) for h in hdr[1:4]
+        ):
+            periods = [p.strip() for p in table[0]["cells"][1:4] if p.strip()]
+            for p in periods:
+                fin_by_period.setdefault(p, {"period": p, "revenue": None, "pat": None, "assets": None})
             for r in table[1:]:
                 c = r["cells"]
                 if len(c) < 2:
@@ -365,15 +381,18 @@ def enrich_from_zerodha_detail(item, detail_url):
                 for idx, p in enumerate(periods):
                     if idx + 1 >= len(c):
                         continue
-                    if "net worth" in label or "total equity" in label:
-                        fin_map[p]["assets"] = f"₹{c[idx + 1]} Cr"
-                    elif "revenue" in label or "income" in label:
-                        fin_map[p]["revenue"] = f"₹{c[idx + 1]} Cr"
-                    elif "profit" in label or "free cash flow" in label:
-                        if fin_map[p]["pat"] == "-":
-                            fin_map[p]["pat"] = f"₹{c[idx + 1]} Cr"
-            item["financials"] = list(fin_map.values())
-            enriched = True
+                    num = parse_float(c[idx + 1])
+                    if num is None:
+                        continue
+                    if any(k in label for k in ("total revenue", "revenue from operations", "total income", "revenue")):
+                        if fin_by_period[p]["revenue"] is None:
+                            fin_by_period[p]["revenue"] = round(num, 2)
+                    elif any(k in label for k in ("profit after tax", "net profit", "profit for the", "pat")):
+                        if fin_by_period[p]["pat"] is None:
+                            fin_by_period[p]["pat"] = round(num, 2)
+                    elif any(k in label for k in ("total assets", "net worth", "total equity")):
+                        if fin_by_period[p]["assets"] is None:
+                            fin_by_period[p]["assets"] = round(num, 2)
 
         # 5. Peer Comparison (Valuation & Peers)
         elif "company" in hdr_str and ("p/e" in hdr_str or "ronw" in hdr_str):
@@ -416,6 +435,15 @@ def enrich_from_zerodha_detail(item, detail_url):
                 if len(r["cells"]) >= 3 and "promoter" in r["cells"][0].lower():
                     item["promoters"] = f"Pre-IPO: {r['cells'][1]} -> Post-IPO: {r['cells'][2]}"
                     enriched = True
+
+    # Save merged numeric financials (overwrites any previous "-" string placeholders)
+    valid_fins = [
+        f for f in fin_by_period.values()
+        if f["revenue"] is not None or f["pat"] is not None
+    ]
+    if valid_fins:
+        item["financials"] = valid_fins
+        enriched = True
 
     # 8. Extract Risks bullet list if present
     if not item.get("risks"):
