@@ -17,7 +17,7 @@
     "opens": "15-Dec-2026",
     "closes": "17-Dec-2026",
     "gmp": null,
-    "totalSub": null,
+    "totalSub": 0.33,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -48,7 +48,7 @@
     "opens": "15-Dec-2026",
     "closes": "17-Dec-2026",
     "gmp": null,
-    "totalSub": null,
+    "totalSub": 1.33,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -66,7 +66,7 @@
     "name": "Oravel Stays Limited",
     "symbol": "PRISMOYO",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Oravel Stays Limited). Review RHP before bidding.",
@@ -79,7 +79,7 @@
     "opens": "11-Dec-2026",
     "closes": "15-Dec-2026",
     "gmp": null,
-    "totalSub": 0.5535388223111878,
+    "totalSub": 1.225259836262091,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -90,14 +90,15 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 13.0
   },
   {
     "id": "atomberg-technologies-limited",
     "name": "Atomberg Technologies Limited",
     "symbol": "ATOMBERG",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Atomberg Technologies Limited). Review RHP before bidding.",
@@ -110,7 +111,7 @@
     "opens": "11-Dec-2026",
     "closes": "15-Dec-2026",
     "gmp": null,
-    "totalSub": 11.189316540597133,
+    "totalSub": 75.47658031696889,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -121,14 +122,15 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 127.0
   },
   {
     "id": "lalbaba-engineering-limited",
     "name": "Lalbaba Engineering Limited",
     "symbol": "LALBABA",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Lalbaba Engineering Limited). Review RHP before bidding.",
@@ -152,14 +154,15 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 422.0
   },
   {
     "id": "social-worth-technologies-limited",
     "name": "Social Worth Technologies Limited",
     "symbol": "FIBE",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Social Worth Technologies Limited). Review RHP before bidding.",
@@ -183,7 +186,8 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 179.0
   },
   {
     "id": "adani-enterprises-limited",
@@ -221,7 +225,7 @@
     "name": "Aditya Creative Ornaments Limited",
     "symbol": "ACOL",
     "board": "SME",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New SME IPO synced from NSE (Aditya Creative Ornaments Limited). Review RHP before bidding.",
@@ -245,14 +249,15 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 106.0
   },
   {
     "id": "veritas-finance-limited",
     "name": "Veritas Finance Limited",
     "symbol": "VERITASFIN",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Veritas Finance Limited). Review RHP before bidding.",
@@ -276,14 +281,15 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 351.0
   },
   {
     "id": "incred-holdings-limited",
     "name": "InCred Holdings Limited",
     "symbol": "INCRDFIN",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (InCred Holdings Limited). Review RHP before bidding.",
@@ -307,14 +313,15 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 130.0
   },
   {
     "id": "mehta-hitech-industries-limited",
     "name": "Mehta Hitech Industries Limited",
     "symbol": "MEHTAHITEC",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Mehta Hitech Industries Limited). Review RHP before bidding.",
@@ -338,14 +345,15 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 240.0
   },
   {
     "id": "yogiraj-powertech-limited",
     "name": "Yogiraj Powertech Limited",
     "symbol": "YOGIRAJ",
     "board": "SME",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New SME IPO synced from NSE (Yogiraj Powertech Limited). Review RHP before bidding.",
@@ -369,14 +377,15 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 81.0
   },
   {
     "id": "shreyas-fabtech-limited",
     "name": "Shreyas Fabtech Limited",
     "symbol": "SFABTECH",
     "board": "SME",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New SME IPO synced from NSE (Shreyas Fabtech Limited). Review RHP before bidding.",
@@ -400,14 +409,15 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 70.0
   },
   {
     "id": "gujarat-victory-forgings-limited",
     "name": "Gujarat Victory Forgings Limited",
     "symbol": "GUJVICTORY",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Gujarat Victory Forgings Limited). Review RHP before bidding.",
@@ -431,14 +441,15 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 152.0
   },
   {
     "id": "travelstack-tech-limited",
     "name": "Travelstack Tech Limited",
     "symbol": "TRAVELPLUS",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Travelstack Tech Limited). Review RHP before bidding.",
@@ -462,14 +473,15 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 175.0
   },
   {
     "id": "tmc-transformers-india-limited",
     "name": "TMC Transformers (India) Limited",
     "symbol": "TMCINDIA",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (TMC Transformers (India) Limited). Review RHP before bidding.",
@@ -493,14 +505,15 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 642.0
   },
   {
     "id": "integris-medtech-limited",
     "name": "Integris Medtech Limited",
     "symbol": "INTEGRIS",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "New MAINBOARD IPO synced from NSE (Integris Medtech Limited). Review RHP before bidding.",
@@ -524,7 +537,8 @@
         "label": "NSE IPO",
         "url": "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"
       }
-    ]
+    ],
+    "issuePrice": 473.0
   },
   {
     "id": "matangi-rubber",
@@ -608,7 +622,7 @@
       }
     ],
     "issuePrice": 172,
-    "priceNow": 162.6,
+    "priceNow": 154.47,
     "listedDate": "08 Dec"
   },
   {
@@ -792,7 +806,7 @@
       }
     ],
     "issuePrice": 65,
-    "priceNow": 81.41,
+    "priceNow": 80.56,
     "listedDate": "09 Dec"
   },
   {
@@ -983,7 +997,7 @@
       }
     ],
     "issuePrice": 655,
-    "priceNow": 971.5,
+    "priceNow": 958.7,
     "listedDate": "10 Dec"
   },
   {
@@ -1129,7 +1143,7 @@
         "url": "https://groww.in/blog/foodlink-f-and-b-holdings-india-ipo-allotment-status-steps-to-verify-status-and-key-issue-details"
       }
     ],
-    "priceNow": 183.17,
+    "priceNow": 186.95,
     "listedDate": "03 Dec"
   },
   {
@@ -1285,7 +1299,7 @@
     "businessSummary": "Coal India’s flagship PSU subsidiary producing thermal coal in Odisha; virtually debt-free with ₹20,292 Cr cash.",
     "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57%).",
     "issuePrice": 136,
-    "priceNow": 133.24,
+    "priceNow": 130.9,
     "lotSize": 110,
     "listedDate": "27 Nov",
     "totalSub": 1.52,
@@ -1310,7 +1324,7 @@
     "businessSummary": "Integrated agrochemicals, crop protection & seeds player; monsoon-dependent.",
     "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16%).",
     "issuePrice": 272,
-    "priceNow": 236.13,
+    "priceNow": 233.63,
     "lotSize": 55,
     "listedDate": "26 Nov",
     "defaultAction": "EXIT ON BOUNCE",
@@ -1359,7 +1373,7 @@
     "businessSummary": "Specialty polymer compounds & masterbatches manufacturer; 100% fresh issue.",
     "verdictReason": "100% fresh issue subscribed 241.22x; listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
     "issuePrice": 150,
-    "priceNow": 307.0,
+    "priceNow": 316.9,
     "lotSize": 100,
     "listedDate": "03 Nov",
     "totalSub": 241.22,
@@ -1408,7 +1422,7 @@
     "businessSummary": "Coated & special steel processing and distribution player; 100% fresh issue.",
     "verdictReason": "Subscribed 63.89x; listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
     "issuePrice": 82,
-    "priceNow": 80.07,
+    "priceNow": 80.97,
     "lotSize": 182,
     "listedDate": "05 Nov",
     "totalSub": 63.89,
@@ -1458,7 +1472,7 @@
     "businessSummary": "Small-cap industrial trading & manufacturing SME.",
     "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
     "issuePrice": 66,
-    "priceNow": 26.62,
+    "priceNow": 27.35,
     "lotSize": 2000,
     "listedDate": "11 Nov",
     "totalSub": 8.17,
