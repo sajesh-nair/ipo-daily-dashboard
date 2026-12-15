@@ -7,8 +7,10 @@ from datetime import datetime, timezone, timedelta
 IST = timezone(timedelta(hours=5, minutes=30))
 DATA_FILE = "ipo-data.json"
 
-MONTHS = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
-          "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12}
+MONTHS = {
+    "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
+    "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12,
+}
 
 
 def slugify(name):
@@ -19,11 +21,12 @@ def slugify(name):
 def parse_ipo_date(s, default_year):
     if not s or not isinstance(s, str):
         return None
-    m = re.match(r"^(\d{1,2})\s+([A-Za-z]{3})(?:\s+(\d{4}))?$", s.strip())
+    # Matches both "08 Dec 2026" and "08-Dec-2026"
+    m = re.match(r"^(\d{1,2})[\s\-]+([A-Za-z]{3})(?:[\s\-]+(\d{4}))?$", s.strip())
     if not m:
         return None
     day = int(m.group(1))
-    mon = MONTHS.get(m.group(2))
+    mon = MONTHS.get(m.group(2).title())
     if not mon:
         return None
     yr = int(m.group(3)) if m.group(3) else default_year
@@ -40,6 +43,7 @@ def make_nse_opener():
         ("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
         ("Accept", "application/json, text/plain, */*"),
         ("Accept-Language", "en-US,en;q=0.9"),
+        ("Referer", "https://www.nseindia.com/market-data/all-upcoming-issues-ipo"),
     ]
     try:
         opener.open("https://www.nseindia.com/market-data/all-upcoming-issues-ipo", timeout=15).read()
@@ -50,8 +54,8 @@ def make_nse_opener():
 
 def fetch_json(url, opener=None, headers=None):
     req = urllib.request.Request(url, headers=headers or {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        "Accept": "application/json",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
     })
     if opener:
         with opener.open(req, timeout=15) as resp:
@@ -60,21 +64,44 @@ def fetch_json(url, opener=None, headers=None):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def fetch_nse_ipos(opener):
-    current, past = [], []
+def fetch_nse_current_ipos(opener):
     try:
         data = fetch_json("https://www.nseindia.com/api/ipo-current-issue", opener=opener)
-        if isinstance(data, list):
-            current = data
+        return data if isinstance(data, list) else []
     except Exception as exc:
         print(f"NSE current IPOs skipped: {exc}")
+        return []
+
+
+def fetch_nse_category_sub(symbol, opener):
+    """Fetch QIB, HNI (NII), and Retail subscription multiples from NSE."""
+    if not symbol:
+        return {}
+    url = f"https://www.nseindia.com/api/ipo-active-category?symbol={symbol}"
     try:
-        data = fetch_json("https://www.nseindia.com/api/ipo-past-issues", opener=opener)
-        if isinstance(data, list):
-            past = data
+        data = fetch_json(url, opener=opener)
+        rows = data.get("dataList") if isinstance(data, dict) else (data if isinstance(data, list) else [])
+        result = {}
+        for r in rows or []:
+            cat = str(r.get("category") or r.get("srNo") or "").upper()
+            val = r.get("noOfTime")
+            if val is None or val == "-":
+                continue
+            try:
+                num = float(str(val).replace(",", "").strip())
+            except ValueError:
+                continue
+            if "QIB" in cat or "QUALIFIED" in cat:
+                result["qibSub"] = num
+            elif "NII" in cat or "NON INSTITUTIONAL" in cat or "HNI" in cat:
+                # Prefer overall NII row over sub-splits if already captured
+                result.setdefault("hniSub", num)
+            elif "RETAIL" in cat or "RII" in cat:
+                result["retSub"] = num
+        return result
     except Exception as exc:
-        print(f"NSE past IPOs skipped: {exc}")
-    return current, past
+        print(f"NSE category sub skipped for {symbol}: {exc}")
+        return {}
 
 
 def fetch_investorgain_gmp(now_ist):
@@ -84,13 +111,13 @@ def fetch_investorgain_gmp(now_ist):
     url = f"https://webnodejs.investorgain.com/cloud/report/data-read/331/1/{now_ist.month}/{now_ist.year}/{fy_str}/0/all"
     try:
         data = fetch_json(url, headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
             "Origin": "https://www.investorgain.com",
             "Referer": "https://www.investorgain.com/",
         })
         rows = data.get("reportTableData") or []
-        print(f"InvestorGain rows fetched: {len(rows)}")
+        print(f"InvestorGain rows fetched: {len(rows)} (keys: {list(data.keys())[:5]})")
         return rows
     except Exception as exc:
         print(f"InvestorGain fetch skipped: {exc}")
@@ -147,8 +174,11 @@ def recompute_verdict(item):
             item["verdict"] = "AVOID"
 
 
-def reconcile_statuses_by_date(ipos, today_ist):
+def reconcile_statuses_by_date(ipos, now_ist):
+    today_ist = now_ist.date()
     yr = today_ist.year
+    after_bidding_close = now_ist.hour >= 17
+
     for item in ipos:
         if item.get("status") == "LISTED":
             continue
@@ -163,8 +193,8 @@ def reconcile_statuses_by_date(ipos, today_ist):
             if not item.get("priceNow") and item.get("issuePrice"):
                 item["priceNow"] = item["issuePrice"]
             if not item.get("listedDate") and item.get("listingDate"):
-                item["listedDate"] = re.sub(r"\s+\d{4}$", "", item["listingDate"])
-        elif close_d and today_ist > close_d:
+                item["listedDate"] = re.sub(r"[\s\-]+\d{4}$", "", item["listingDate"])
+        elif close_d and (today_ist > close_d or (today_ist == close_d and after_bidding_close)):
             item["status"] = "ALLOTMENT"
             if not item.get("issuePrice") and item.get("upperPrice"):
                 item["issuePrice"] = item["upperPrice"]
@@ -172,7 +202,7 @@ def reconcile_statuses_by_date(ipos, today_ist):
             item["status"] = "OPEN"
 
 
-def upsert_nse_issue(ipos, nse_row):
+def upsert_nse_issue(ipos, nse_row, opener):
     comp = (nse_row.get("companyName") or "").strip()
     if not comp:
         return
@@ -221,6 +251,12 @@ def upsert_nse_issue(ipos, nse_row):
             target["totalSub"] = float(sub)
         except (TypeError, ValueError):
             pass
+
+    # Fetch category-wise QIB / HNI / Retail subscription
+    cat_subs = fetch_nse_category_sub(sym, opener)
+    for k, v in cat_subs.items():
+        target[k] = v
+
     recompute_verdict(target)
 
 
@@ -250,16 +286,16 @@ def main():
         ipos = json.load(f)
 
     opener = make_nse_opener()
-    current_nse, _ = fetch_nse_ipos(opener)
+    current_nse = fetch_nse_current_ipos(opener)
     for nse_row in current_nse:
         if isinstance(nse_row, dict):
-            upsert_nse_issue(ipos, nse_row)
+            upsert_nse_issue(ipos, nse_row, opener)
 
     ig_rows = fetch_investorgain_gmp(now_ist)
     if ig_rows:
         apply_investorgain_gmp(ipos, ig_rows)
 
-    reconcile_statuses_by_date(ipos, now_ist.date())
+    reconcile_statuses_by_date(ipos, now_ist)
 
     for item in ipos:
         if item.get("status") == "LISTED" and item.get("symbol"):
