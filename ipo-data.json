@@ -153,7 +153,7 @@
     ],
     "issuePrice": 42.0,
     "listedDate": "15 Dec",
-    "priceNow": 47.25,
+    "priceNow": 49.61,
     "preIpoPremium": 42.0
   },
   {
@@ -270,7 +270,8 @@
     ],
     "eps": 2.5,
     "peerMedianPe": 8.98,
-    "listedDate": "16 Dec"
+    "listedDate": "16 Dec",
+    "priceNow": 79.0
   },
   {
     "id": "paptech-corp",
@@ -402,7 +403,7 @@
     "industryTag": "Growth",
     "businessSummary": "Meta Tech Ventures Limited operates a dual-vertical digital business comprising Study At Home, an online learning platform, and LeminAi, an enterprise communication software platform. Study At Home generates revenue by selling recorded video lectures, e-books, and test series for professional exams like CA, CS, CMA, and CFA, alongside skill development courses. Launched in 2024, LeminAi earns subscription and usage-based fees by helping businesses automate customer chats and marketing campaigns via WhatsApp Business API and RCS messaging. By Fiscal 2026, the company reached 2,21,019 cumulative paid learners, 4.98 lakh YouTube subscribers, and 1,071 paying business clients. Competing against listed peers Veranda Learning Solutions and Route Mobile, its competitive moat relies on an asset-light cloud delivery model, proprietary video encryption, and cross-segment diversification. Incorporated in 2018, the company is led by promoters Raj Kumar Agrawal, a Chartered Accountant, and Megha Agrawal, with no institutional or venture capital backers.",
     "verdict": "AVERAGE (LONG TERM)",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (11.6x vs peers 19.3x) | Demand (Weak): Pre-IPO premium +0.0%, Total sub 1.12x",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (11.6x vs peers 19.3x) | Demand (Weak): Pre-IPO premium +10.4%, Total sub 1.12x",
     "priceBand": "₹77",
     "upperPrice": 77.0,
     "lotSize": 1600,
@@ -410,7 +411,7 @@
     "opens": "15-Dec-2026",
     "closes": "17-Dec-2026",
     "listingDate": "22 Dec 2026",
-    "gmp": 0.0,
+    "gmp": 8.0,
     "totalSub": 1.12,
     "qibSub": null,
     "hniSub": 1.45,
@@ -507,8 +508,8 @@
     "pe": "11.60x",
     "eps": 6.64,
     "peerMedianPe": 19.31,
-    "preIpoPremium": 0.0,
-    "preIpoPremiumPct": 0.0,
+    "preIpoPremium": 8.0,
+    "preIpoPremiumPct": 10.4,
     "fundamentalStatus": "Strong",
     "fundamentalScore": 4,
     "demandStatus": "Weak"
@@ -523,7 +524,7 @@
     "industryTag": "Growth",
     "businessSummary": "Govindah Nutrition Limited collects, processes, and sells fresh cow and buffalo milk alongside everyday dairy products like curd, buttermilk, paneer, and ghee under the Govin brand. It makes money by selling packaged dairy through 90 distributors across Madhya Pradesh, supplying bulk milk to commercial buyers, and delivering morning milk to over 3,000 homes via its subscription app. Operating an 8-acre automated, zero-human-touch plant in Shajapur with a 1,00,000 litres per day capacity, it sources milk from over 4,000 farmers across 150 village collection centres. Competing against Dodla Dairy, Hatsun Agro Product, Heritage Foods, and Parag Milk Foods, it relies on its moat of chilling milk within 3 hours and keeping cow and buffalo milk separate without adding powder or preservatives. Promoter Vishal Jaiswal, an IIT Roorkee alumnus and CFA with 15 years of experience, leads the company, backed by Generational Capital Breakout Fund 1, which holds a 5.30% pre-IPO stake.",
     "verdict": "AVERAGE (LONG TERM)",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (16.4x vs peers 25.6x) | Demand (Weak): Pre-IPO premium +16.9%, Total sub 2.13x",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (16.4x vs peers 25.6x) | Demand (Weak): Pre-IPO premium +0.6%, Total sub 2.13x",
     "priceBand": "₹169 – ₹178",
     "upperPrice": 178.0,
     "lotSize": 800,
@@ -531,7 +532,7 @@
     "opens": "11-Dec-2026",
     "closes": "15-Dec-2026",
     "listingDate": "18 Dec 2026",
-    "gmp": 30.0,
+    "gmp": 1.0,
     "totalSub": 2.13,
     "qibSub": 3.88,
     "hniSub": 1.92,
@@ -647,8 +648,8 @@
     "nav": 34.2,
     "pb": "5.20x",
     "peerMedianPe": 25.61,
-    "preIpoPremium": 30.0,
-    "preIpoPremiumPct": 16.9,
+    "preIpoPremium": 1.0,
+    "preIpoPremiumPct": 0.6,
     "fundamentalStatus": "Strong",
     "fundamentalScore": 4,
     "demandStatus": "Weak"
@@ -1210,15 +1211,15 @@
     "industryTag": "Growth",
     "businessSummary": "Svatantra Microfin provides loans through 2 main businesses: unsecured microfinance loans and secured affordable housing finance. It earns money by borrowing funds from banks at low interest rates and lending them to rural women entrepreneurs for farming and small businesses, alongside offering home and property loans through its subsidiary. Operating 2,410 branches across 23 states, it is the 2nd largest and fastest-growing microfinance institution in India by microfinance assets under management as of September 30, 2026, holding a 6.96% market share and serving 4.42 million active borrowers. Competing against CreditAccess Grameen, Muthoot Microfin, and Satin Creditcare Network, its competitive advantage comes from a joint liability group model where borrower groups guarantee each other’s repayments, and AA credit ratings that unlock the lowest borrowing costs among peers. Incorporated in 2012, it is promoted by Ananya Birla and Antimatter Media, and backed by Advent International and Multiples Private Equity.",
     "verdict": "AVERAGE (LONG TERM)",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (12.0x vs peers 15.4x) | Demand (Weak): Pre-IPO premium +4.5%, Total sub 0.00x",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (12.0x vs peers 15.4x) | Demand (Weak): Pre-IPO premium +1.8%, Total sub 0.02x",
     "priceBand": "₹104 – ₹110",
     "upperPrice": 110.0,
     "lotSize": 136,
     "minInvest": 14960,
     "opens": "16-Dec-2026",
     "closes": "18-Dec-2026",
-    "gmp": 5.0,
-    "totalSub": 0.0,
+    "gmp": 2.0,
+    "totalSub": 0.01930946900556554,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -1323,8 +1324,8 @@
     "pe": "12.00x",
     "eps": 9.17,
     "peerMedianPe": 15.45,
-    "preIpoPremium": 5.0,
-    "preIpoPremiumPct": 4.5,
+    "preIpoPremium": 2.0,
+    "preIpoPremiumPct": 1.8,
     "fundamentalStatus": "Strong",
     "fundamentalScore": 4,
     "demandStatus": "Weak"
@@ -1339,7 +1340,7 @@
     "industryTag": "Growth",
     "businessSummary": "Sillverton Industries manufactures speciality paper and packaging products using waste paper and pulp in Muzaffarnagar, Uttar Pradesh. The company makes money selling writing and printing paper, kraft paper, cupstock paper, and flexible packaging for notebooks, bags, food containers, cups, and labels, plus packaged drinking water and bottle closures. With an installed paper capacity of 360,000 metric tonnes per annum and 267 active varieties sold across 22 states, it competes with JK Paper, West Coast Paper Mills, Seshasayee Paper and Boards, N R Agarwal Industries, and Kuantum Papers. Its competitive moat comes from a 58.92-acre integrated plant with a 16 MW coal boiler, 4.5 MW waste-to-energy boiler, anaerobic digester, and 221 dealers. Promoters Akshay Jain, Rajeev Jain, Rajesh Jain, Monica Jain, and Sanjeev Jain have 19 to 29 years of experience, holding 100% pre-IPO equity with the promoter group and no institutional backers.",
     "verdict": "AVERAGE (LONG TERM)",
-    "verdictReason": "Fundamentals (Strong): growing revenue, declining PAT, reasonable P/E (17.4x vs peers 23.4x) | Demand (Weak): Pre-IPO premium +13.2%, Total sub 0.00x",
+    "verdictReason": "Fundamentals (Strong): growing revenue, declining PAT, reasonable P/E (17.4x vs peers 23.4x) | Demand (Weak): Pre-IPO premium +13.2%, Total sub 0.16x",
     "priceBand": "₹68 – ₹72",
     "upperPrice": 72.0,
     "lotSize": 208,
@@ -1347,7 +1348,7 @@
     "opens": "16-Dec-2026",
     "closes": "18-Dec-2026",
     "gmp": 9.5,
-    "totalSub": 0.0,
+    "totalSub": 0.16076342023989626,
     "qibSub": null,
     "hniSub": null,
     "retSub": null,
@@ -1488,7 +1489,7 @@
     "industryTag": "Growth",
     "businessSummary": "Dasra Healthcare Limited operates multi-speciality hospitals in Rajasthan that earn money by providing inpatient and outpatient treatments, surgeries, diagnostics, and 24-hour emergency care. Incorporated on March 27, 2024, the company acquired the running business of Krishna Hospital in Bhilwara, started in 1997, and launched a second hospital in Shahpura in October 2025. Today, it operates 200 total beds across both units, comprising 150 operational beds in Bhilwara (licensed for 200 beds) and 50 operational beds in Shahpura, supported by 39 doctors and 275 staff members. Competing with regional hospitals and listed peers like Asarfi Hospital, Sangani Hospitals, and Aashka Hospitals, its competitive moat relies on 1,456 community medical camps conducted in FY26, government scheme empanelments like RGHS and ESIC, and advanced surgical equipment. The company is promoted by Dr. Kailash Chandra Kabra, Dr. Sangeeta Kabra, Prateek Kabra, and Rutu Bhattad, with 0 institutional backers.",
     "verdict": "AVERAGE (LONG TERM)",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (9.8x vs peers 33.3x) | Demand (Weak): Pre-IPO premium +12.9%, Total sub 0.35x",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (9.8x vs peers 33.3x) | Demand (Weak): Pre-IPO premium +12.9%, Total sub 0.37x",
     "priceBand": "₹184 – ₹194",
     "upperPrice": 194.0,
     "lotSize": 600,
@@ -1496,7 +1497,7 @@
     "opens": "15-Dec-2026",
     "closes": "17-Dec-2026",
     "gmp": 25.0,
-    "totalSub": 0.35,
+    "totalSub": 0.37,
     "qibSub": 3.76,
     "hniSub": 0.95,
     "retSub": 0.08,
@@ -1877,14 +1878,14 @@
     "industryTag": "Growth",
     "businessSummary": "Atomberg Technologies makes and sells energy-saving home and kitchen appliances, including ceiling fans, mixer grinders, cold-pressed juicers, water purifiers, and smart locks, while also supplying custom electric motors and electronic controllers to other appliance makers. It earns money by selling these products through 621 distributors, 51,378 offline retail stores, and online marketplaces across India. Atomberg holds a 46.08% market share in India’s premium fans segment and 40% to 45% in next-generation brushless direct current fans, competing against Havells India, Crompton Greaves, Orient Electric, Polycab India, Bajaj Electricals, and Eureka Forbes. Its competitive moat comes from in-house research, proprietary motor and electronics design, and 2 manufacturing plants in Pune with a combined annual capacity of 24.76 million units. Founded in 2012 by Indian Institute of Technology Bombay alumni Manoj Kumar Meena and Sibabrata Das, the company is backed by A91 Emerging Fund I, Temasek, Jungle Ventures, and Steadview Capital.",
     "verdict": "AVERAGE (LISTING GAIN)",
-    "verdictReason": "Fundamentals (Weak): growing revenue, loss-making | Demand (Strong): Pre-IPO premium +41.7%, Total sub 132.55x",
+    "verdictReason": "Fundamentals (Weak): growing revenue, loss-making | Demand (Strong): Pre-IPO premium +44.9%, Total sub 132.55x",
     "priceBand": "₹120 – ₹127",
     "upperPrice": 127.0,
     "lotSize": 118,
     "minInvest": 14986,
     "opens": "11-Dec-2026",
     "closes": "15-Dec-2026",
-    "gmp": 53.0,
+    "gmp": 57.0,
     "totalSub": 132.55,
     "qibSub": 143.61,
     "hniSub": 146.41,
@@ -1965,8 +1966,8 @@
       "Reaches pan-India consumers via 621 distributors and 51,378 retail touchpoints.",
       "Generates 35.76% of consumer appliance revenue from digital-first online channels."
     ],
-    "preIpoPremium": 53.0,
-    "preIpoPremiumPct": 41.7,
+    "preIpoPremium": 57.0,
+    "preIpoPremiumPct": 44.9,
     "fundamentalStatus": "Weak",
     "fundamentalScore": 1,
     "demandStatus": "Strong"
@@ -1981,14 +1982,14 @@
     "industryTag": "Growth",
     "businessSummary": "Lalbaba Engineering manufactures seamless steel tubes, precision forged metal parts, and railway braking and coupling systems. It earns money by selling these components to train builders, automobile makers, energy plants, and industrial equipment manufacturers, while executing wagon and coach upgrades across more than 40 railway workshops. As of June 30, 2026, it is the largest cold-finished seamless tube manufacturer in India with an installed capacity of 85,000 metric tonnes per annum, competing against Tube Investments of India, Venus Pipes, Goodluck India, Titagarh Rail Systems, Texmaco Rail, and Jupiter Wagons. Its competitive moat comes from strict railway vendor approvals, 18-year customer relationships, and its proprietary Uniflow continuous cold-drawing process that cuts production time by 80%. Promoters Kishan Dhanuka, Amit Dhanuka, Nikunj Dhanuka, and Nishit Dhanuka bring decades of engineering experience, and with LBIC Engineering Private Limited and the promoter group hold 100% pre-IPO stake with 0 institutional backing.",
     "verdict": "STRONG",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, rich P/E (72.8x) | Demand (Strong): Pre-IPO premium +21.8%, Total sub 62.71x",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, rich P/E (72.8x) | Demand (Strong): Pre-IPO premium +24.2%, Total sub 62.71x",
     "priceBand": "₹400 – ₹422",
     "upperPrice": 422.0,
     "lotSize": 35,
     "minInvest": 14770,
     "opens": "10-Dec-2026",
     "closes": "14-Dec-2026",
-    "gmp": 92.0,
+    "gmp": 102.0,
     "totalSub": 62.71,
     "qibSub": 141.11,
     "hniSub": 67.08,
@@ -2113,8 +2114,8 @@
     "pe": "72.76x",
     "eps": 5.8,
     "peerMedianPe": 34.96,
-    "preIpoPremium": 92.0,
-    "preIpoPremiumPct": 21.8,
+    "preIpoPremium": 102.0,
+    "preIpoPremiumPct": 24.2,
     "fundamentalStatus": "Strong",
     "fundamentalScore": 3,
     "demandStatus": "Strong"
@@ -2129,14 +2130,14 @@
     "industryTag": "Growth",
     "businessSummary": "Social Worth Technologies operates the Fibe digital consumer lending platform, providing fast, affordable personal loans and point-of-sale checkout financing to middle-income Indian borrowers across healthcare, education, insurance, travel, solar, and e-commerce. It makes money by charging interest on loans issued through its NBFC subsidiary, EarlySalary Services, alongside processing, servicing, and commission fees from 10 co-lending partners. As of FY25, Fibe ranked among India’s top 5 digital consumer lenders by assets under management, reaching ₹10,853.91 crores across 12,749 merchant touchpoints by September 2026. Competing against Bajaj Finance, SBI Cards, Poonawalla Fincorp, Kissht, and Moneyview, its competitive moat relies on zero-acquisition-cost merchant distribution and proprietary artificial intelligence underwriting models evaluating over 27,500 variables. Founded in 2015 by Akshay Mehrotra and Ashish Sohan Goyal, who bring over 20 years of financial experience each, the professionally managed company has no identifiable promoter and is backed by TPG, Norwest, and Eight Roads.",
     "verdict": "AVERAGE (LONG TERM)",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (20.8x vs peers 34.3x) | Demand (Weak): Pre-IPO premium +1.1%, Total sub 2.79x",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (20.8x vs peers 34.3x) | Demand (Weak): Pre-IPO premium +0.8%, Total sub 2.79x",
     "priceBand": "₹170 – ₹179",
     "upperPrice": 179.0,
     "lotSize": 83,
     "minInvest": 14857,
     "opens": "10-Dec-2026",
     "closes": "14-Dec-2026",
-    "gmp": 2.0,
+    "gmp": 1.5,
     "totalSub": 2.79,
     "qibSub": 7.37,
     "hniSub": 2.09,
@@ -2260,8 +2261,8 @@
     "pe": "20.81x",
     "eps": 8.6,
     "peerMedianPe": 34.29,
-    "preIpoPremium": 2.0,
-    "preIpoPremiumPct": 1.1,
+    "preIpoPremium": 1.5,
+    "preIpoPremiumPct": 0.8,
     "fundamentalStatus": "Strong",
     "fundamentalScore": 3,
     "demandStatus": "Weak"
@@ -2553,7 +2554,8 @@
     "pe": "13.95x",
     "eps": 25.17,
     "peerMedianPe": 13.44,
-    "listedDate": "16 Dec"
+    "listedDate": "16 Dec",
+    "priceNow": 334.45
   },
   {
     "id": "incred-holdings-limited",
@@ -2694,7 +2696,8 @@
     "pe": "20.41x",
     "eps": 6.37,
     "peerMedianPe": 29.63,
-    "listedDate": "16 Dec"
+    "listedDate": "16 Dec",
+    "priceNow": 130.24
   },
   {
     "id": "mehta-hitech-industries-limited",
@@ -2727,7 +2730,7 @@
       }
     ],
     "issuePrice": 240.0,
-    "priceNow": 268.9,
+    "priceNow": 257.0,
     "listingDate": "15 Dec 2026",
     "preIpoPremium": 240.0
   },
@@ -2836,7 +2839,7 @@
       }
     ],
     "issuePrice": 152.0,
-    "priceNow": 149.96,
+    "priceNow": 148.3,
     "listingDate": "14 Dec 2026",
     "preIpoPremium": 152.0
   },
@@ -2871,7 +2874,7 @@
       }
     ],
     "issuePrice": 175.0,
-    "priceNow": 147.42,
+    "priceNow": 144.7,
     "preIpoPremium": 175.0
   },
   {
@@ -2905,7 +2908,7 @@
       }
     ],
     "issuePrice": 642.0,
-    "priceNow": 687.1,
+    "priceNow": 729.75,
     "listingDate": "11 Dec 2026",
     "preIpoPremium": 642.0
   },
@@ -2940,7 +2943,7 @@
       }
     ],
     "issuePrice": 473.0,
-    "priceNow": 495.05,
+    "priceNow": 492.8,
     "listingDate": "11 Dec 2026",
     "preIpoPremium": 473.0
   },
@@ -3026,7 +3029,7 @@
       }
     ],
     "issuePrice": 172,
-    "priceNow": 154.47,
+    "priceNow": 146.75,
     "listedDate": "08 Dec"
   },
   {
@@ -3210,7 +3213,7 @@
       }
     ],
     "issuePrice": 65,
-    "priceNow": 80.56,
+    "priceNow": 80.6,
     "listedDate": "09 Dec"
   },
   {
@@ -3401,7 +3404,7 @@
       }
     ],
     "issuePrice": 655,
-    "priceNow": 958.7,
+    "priceNow": 946.85,
     "listedDate": "10 Dec"
   },
   {
@@ -3549,7 +3552,7 @@
         "url": "https://groww.in/blog/foodlink-f-and-b-holdings-india-ipo-allotment-status-steps-to-verify-status-and-key-issue-details"
       }
     ],
-    "priceNow": 186.95,
+    "priceNow": 184.01,
     "listedDate": "03 Dec"
   },
   {
@@ -3705,7 +3708,7 @@
     "businessSummary": "Coal India’s flagship PSU subsidiary producing thermal coal in Odisha; virtually debt-free with ₹20,292 Cr cash.",
     "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57%).",
     "issuePrice": 136,
-    "priceNow": 130.9,
+    "priceNow": 131.0,
     "lotSize": 110,
     "listedDate": "27 Nov",
     "totalSub": 1.52,
@@ -3730,7 +3733,7 @@
     "businessSummary": "Integrated agrochemicals, crop protection & seeds player; monsoon-dependent.",
     "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16%).",
     "issuePrice": 272,
-    "priceNow": 233.63,
+    "priceNow": 228.1,
     "lotSize": 55,
     "listedDate": "26 Nov",
     "defaultAction": "EXIT ON BOUNCE",
@@ -3779,7 +3782,7 @@
     "businessSummary": "Specialty polymer compounds & masterbatches manufacturer; 100% fresh issue.",
     "verdictReason": "100% fresh issue subscribed 241.22x; listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
     "issuePrice": 150,
-    "priceNow": 316.9,
+    "priceNow": 318.95,
     "lotSize": 100,
     "listedDate": "03 Nov",
     "totalSub": 241.22,
@@ -3828,7 +3831,7 @@
     "businessSummary": "Coated & special steel processing and distribution player; 100% fresh issue.",
     "verdictReason": "Subscribed 63.89x; listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
     "issuePrice": 82,
-    "priceNow": 80.97,
+    "priceNow": 80.6,
     "lotSize": 182,
     "listedDate": "05 Nov",
     "totalSub": 63.89,
@@ -3878,7 +3881,7 @@
     "businessSummary": "Small-cap industrial trading & manufacturing SME.",
     "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
     "issuePrice": 66,
-    "priceNow": 27.35,
+    "priceNow": 27.75,
     "lotSize": 2000,
     "listedDate": "11 Nov",
     "totalSub": 8.17,
