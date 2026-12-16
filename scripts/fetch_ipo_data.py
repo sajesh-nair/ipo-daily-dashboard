@@ -1,6 +1,8 @@
+import html as html_lib
 import http.cookiejar
 import json
 import re
+import statistics
 import urllib.request
 from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
@@ -17,6 +19,7 @@ GENERIC_WORDS = {
     "india", "indian", "bharat", "national", "global",
     "shree", "shri", "digital", "capital", "finance",
     "tech", "technologies", "industries", "infra", "power",
+    "foods", "agro", "pharma", "energy", "solutions", "systems",
 }
 
 HEADERS = {
@@ -60,7 +63,7 @@ class RichTableParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("td", "th") and self.in_td:
             self.in_td = False
-            text = re.sub(r"\s+", " ", "".join(self.current_cell)).strip()
+            text = re.sub(r"\s+", " ", html_lib.unescape("".join(self.current_cell))).strip()
             self.current_row.append(text)
         elif tag == "tr" and self.in_table and self.current_row:
             self.current_table.append({"cells": self.current_row, "link": self.row_link})
@@ -81,7 +84,7 @@ def slugify(name):
 
 def normalize_name(name):
     s = re.sub(r"[^a-z0-9\s]+", " ", (name or "").lower())
-    s = re.sub(r"\b(limited|ltd|india|private|pvt|ipo|sme|mainboard)\b", "", s)
+    s = re.sub(r"\b(limited|ltd|india|private|pvt|ipo|sme|mainboard|enterprises|corporation|corp)\b", "", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -91,13 +94,26 @@ def find_matching_ipo(ipos, comp_name, sym=""):
         if match:
             return match
     norm = normalize_name(comp_name)
-    if norm:
-        match = next((x for x in ipos if normalize_name(x.get("name")) == norm), None)
+    if not norm:
+        return None
+    match = next((x for x in ipos if normalize_name(x.get("name")) == norm), None)
+    if match:
+        return match
+    if len(norm) >= 6:
+        match = next(
+            (x for x in ipos if norm in normalize_name(x.get("name")) or normalize_name(x.get("name")) in norm),
+            None,
+        )
         if match:
             return match
-        words = [w for w in norm.split() if len(w) >= 5 and w not in GENERIC_WORDS]
-        if words:
-            return next((x for x in ipos if words[0] in normalize_name(x.get("name"))), None)
+    words = [w for w in norm.split() if len(w) >= 4 and w not in GENERIC_WORDS]
+    if len(words) >= 2:
+        for x in ipos:
+            x_words = set(normalize_name(x.get("name")).split())
+            if sum(1 for w in words if w in x_words) >= 2:
+                return x
+    elif len(words) == 1 and len(words[0]) >= 7:
+        return next((x for x in ipos if words[0] in normalize_name(x.get("name")).split()), None)
     return None
 
 
@@ -137,16 +153,13 @@ def parse_ipo_date(s, today_ist):
 
 
 def parse_zerodha_date_range(text):
-    """Parse '15th – 17th Dec 2026' or '30th Nov – 2nd Dec 2026' into (opens, closes)."""
     if not text or "announced" in text.lower():
         return None, None
     cleaned = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", text, flags=re.I)
-    # Pattern 1: "15 – 17 Dec 2026"
     m = re.search(r"(\d{1,2})\s*[–\-]\s*(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})", cleaned)
     if m:
         d1, d2, mon, yr = m.groups()
         return f"{int(d1):02d}-{mon.title()}-{yr}", f"{int(d2):02d}-{mon.title()}-{yr}"
-    # Pattern 2: "30 Nov – 2 Dec 2026"
     m = re.search(r"(\d{1,2})\s+([A-Za-z]{3})\s*[–\-]\s*(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})", cleaned)
     if m:
         d1, mon1, d2, mon2, yr = m.groups()
@@ -158,7 +171,7 @@ def parse_zerodha_date_range(text):
 def parse_float(text):
     if text is None:
         return None
-    cleaned = str(text).split("(")[0].replace(",", "").replace("x", "").replace("X", "").strip()
+    cleaned = str(text).split("(")[0].replace(",", "").replace("x", "").replace("X", "").replace("%", "").strip()
     if cleaned in ("", "-", "--", "–", "N/A", "NA", "TBA"):
         return None
     m = re.search(r"([+-]?\d+(?:\.\d+)?)", cleaned)
@@ -173,6 +186,10 @@ def parse_float(text):
 def parse_upper_price(price_band_str):
     nums = re.findall(r"\d+(?:\.\d+)?", str(price_band_str or ""))
     return float(nums[-1]) if nums else None
+
+
+def strip_tags(html_fragment):
+    return re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", html_fragment or ""))).strip()
 
 
 def make_nse_opener():
@@ -204,10 +221,9 @@ def fetch_json(url, opener=None, headers=None):
     return json.loads(fetch_text(url, opener=opener, headers=headers))
 
 
-# --- LAYER 1: ZERODHA PRIMARY SYNC (ALL EXCHANGES + UPCOMING + BSE SME) ---
+# --- LAYER 1: ZERODHA PRIMARY SYNC ---
 
 def sync_zerodha_ipo_list(ipos):
-    """Fetch Live, Upcoming (scheduled), and recent Closed IPOs from zerodha.com/ipo/."""
     url = "https://zerodha.com/ipo/"
     detail_links = {}
     synced = 0
@@ -220,7 +236,6 @@ def sync_zerodha_ipo_list(ipos):
         for idx, table in enumerate(parser.tables[:3]):
             default_status = status_map[idx]
             rows = table[1:]
-            # Limit closed table to the 15 most recent issues to keep runtime fast
             if default_status == "ALLOTMENT":
                 rows = rows[:15]
 
@@ -231,10 +246,8 @@ def sync_zerodha_ipo_list(ipos):
                 stock_cell = cells[0]
                 date_cell = next((c for c in cells[1:] if "202" in c and ("–" in c or "-" in c)), "")
                 if not date_cell:
-                    # Skip "To be announced" pipeline rumors without dates
                     continue
 
-                # Parse "ATOMBERG Mainboard Atomberg Technologies" or "ADD SME Alps Digital Devices"
                 m = re.match(r"^([A-Z0-9&\-]+)\s+(Mainboard|SME)\s+(.+)$", stock_cell, re.I)
                 if not m:
                     continue
@@ -258,16 +271,23 @@ def sync_zerodha_ipo_list(ipos):
                         "status": default_status,
                         "sector": "Primary Issue",
                         "industryTag": "Growth",
-                        "businessSummary": f"{board} IPO ({name}). Synced from Zerodha & NSE.",
-                        "verdict": "WAIT & WATCH",
-                        "verdictReason": "Synced from Zerodha. Awaiting subscription & GMP signals.",
+                        "businessSummary": "",
+                        "verdict": "AWAITING DATA",
+                        "verdictReason": "Awaiting DRHP financials and pre-IPO demand signals.",
+                        "fundamentalStatus": "Pending",
+                        "demandStatus": "Pending",
                         "priceBand": price_clean,
                         "upperPrice": parse_upper_price(price_clean),
+                        "issueSize": None,
+                        "issueType": None,
                         "lotSize": None,
+                        "minLots": 2 if board == "SME" else 1,
                         "minInvest": None,
                         "opens": opens,
                         "closes": closes,
                         "listingDate": list_cell,
+                        "preIpoPremium": None,
+                        "preIpoPremiumPct": None,
                         "gmp": None,
                         "totalSub": None,
                         "qibSub": None,
@@ -275,6 +295,11 @@ def sync_zerodha_ipo_list(ipos):
                         "retSub": None,
                         "financials": [],
                         "peers": [],
+                        "strengths": [],
+                        "risks": [],
+                        "objects": [],
+                        "promoters": None,
+                        "promoterDetails": None,
                         "sources": [],
                     }
                     ipos.insert(0, target)
@@ -298,24 +323,59 @@ def sync_zerodha_ipo_list(ipos):
     return detail_links
 
 
-# --- LAYER 2: ZERODHA DETAIL PAGE ENRICHMENT (SUBS + DRHP + PEERS + RISKS) ---
+# --- LAYER 2: ZERODHA DETAIL PAGE ENRICHMENT ---
+
+def extract_section_list(html, heading_pattern):
+    m = re.search(rf"{heading_pattern}\s*</h[234]>.*?<ul[^>]*>(.*?)</ul>", html, re.S | re.I)
+    if not m:
+        return []
+    items = [strip_tags(li) for li in re.findall(r"<li[^>]*>(.*?)</li>", m.group(1), re.S)]
+    return [i for i in items if len(i) > 10][:6]
+
+
+def is_placeholder_summary(text):
+    if not text:
+        return True
+    low = text.lower()
+    return any(p in low for p in ("synced from zerodha", "synced from nse", "verify drhp", "review rhp"))
+
+
+def init_fin_record(fin_by_period, period):
+    return fin_by_period.setdefault(period, {
+        "period": period,
+        "revenue": None,
+        "ebitda": None,
+        "pat": None,
+        "assets": None,
+        "netWorth": None,
+        "borrowings": None,
+        "ocf": None,
+        "fcf": None,
+        "closingCash": None,
+    })
+
 
 def enrich_from_zerodha_detail(item, detail_url):
-    """Fetch exact Lot Size, Subscription, Financials (numeric), Peers, Promoters, Objects & Risks."""
     try:
         html = fetch_text(detail_url)
     except Exception:
         return False
 
     enriched = False
-    plain_line = re.sub(r"<[^>]+>", " ", html)
-    plain_line = re.sub(r"\s+", " ", plain_line)
+    plain_line = strip_tags(html)
 
-    # 1. Lot size & Min Invest from tag-stripped text
+    # 1. Lot size & Min Invest (apply SEBI 2-lot rule for SME)
     m_lot = re.search(r"Lot size\s*([\d,]+)\s*[–—\-]?\s*₹\s*([\d,]+)", plain_line, re.I)
     if m_lot:
-        item["lotSize"] = int(m_lot.group(1).replace(",", ""))
-        item["minInvest"] = int(m_lot.group(2).replace(",", ""))
+        lot = int(m_lot.group(1).replace(",", ""))
+        base_invest = int(m_lot.group(2).replace(",", ""))
+        item["lotSize"] = lot
+        if item.get("board") == "SME" and base_invest < 200000:
+            item["minLots"] = 2
+            item["minInvest"] = base_invest * 2
+        else:
+            item["minLots"] = 1
+            item["minInvest"] = base_invest
         enriched = True
     else:
         m_qty = re.search(r"Lot size\s*([\d,]+)", plain_line, re.I)
@@ -323,9 +383,63 @@ def enrich_from_zerodha_detail(item, detail_url):
             lot = int(m_qty.group(1).replace(",", ""))
             item["lotSize"] = lot
             if item.get("upperPrice"):
-                item["minInvest"] = int(lot * item["upperPrice"])
+                mult = 2 if (item.get("board") == "SME" and lot * item["upperPrice"] < 200000) else 1
+                item["minLots"] = mult
+                item["minInvest"] = int(lot * mult * item["upperPrice"])
             enriched = True
 
+    # 2. Issue Size & Fresh Issue / OFS breakdown
+    m_issue = re.search(r"Issue size\s*</h[234]>\s*<p[^>]*>(.*?)</p>", html, re.S | re.I)
+    if m_issue:
+        issue_text = strip_tags(m_issue.group(1))
+        item["issueType"] = issue_text
+        m_cr = re.search(r"₹\s*([\d,\.]+)\s*cr", issue_text, re.I)
+        if m_cr:
+            item["issueSize"] = f"₹{m_cr.group(1)} Cr"
+        enriched = True
+    else:
+        m_cr = re.search(r"\b(\d+(?:\.\d+)?)\s*cr\b", plain_line, re.I)
+        if m_cr and not item.get("issueSize"):
+            item["issueSize"] = f"₹{m_cr.group(1)} Cr"
+
+    # 3. Company Brief & Promoter Bio (decoded cleanly, no duplication)
+    paragraphs = [strip_tags(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", html, re.S)]
+    good_paras = [
+        p for p in paragraphs
+        if len(p) > 70
+        and not any(skip in p.lower() for skip in (
+            "schedule is tentative", "anchor lock-in", "zerodha broking",
+            "investors should refer", "subscription numbers as of", "allotment status can be checked",
+        ))
+    ]
+    if good_paras:
+        if is_placeholder_summary(item.get("businessSummary")):
+            item["businessSummary"] = good_paras[0]
+            enriched = True
+
+        # Prefer a separate promoter paragraph; otherwise extract promoter sentences from overview
+        sep_promo = next((p for p in good_paras[1:] if re.search(r"\bpromoter[s]?\b", p, re.I)), None)
+        if sep_promo:
+            item["promoterDetails"] = sep_promo
+            enriched = True
+        else:
+            sents = re.split(r"(?<=[.!?])\s+", good_paras[0])
+            promo_sents = [s for s in sents if re.search(r"\b(promoter|founded|backed by|institutional)\b", s, re.I)]
+            if promo_sents:
+                item["promoterDetails"] = " ".join(promo_sents)
+                enriched = True
+
+    # 4. Strengths & Risks
+    strengths = extract_section_list(html, r"Strengths")
+    if strengths:
+        item["strengths"] = strengths
+        enriched = True
+    risks = extract_section_list(html, r"Risks")
+    if risks:
+        item["risks"] = risks
+        enriched = True
+
+    # 5. Tables: Schedule, Subscription, Financials (both row & column orientations), Peers, Objects, Shareholding
     parser = RichTableParser(base_url="https://zerodha.com")
     parser.feed(html)
 
@@ -337,7 +451,7 @@ def enrich_from_zerodha_detail(item, detail_url):
         hdr = [h.lower() for h in table[0]["cells"]]
         hdr_str = " ".join(hdr)
 
-        # 2. Schedule table (Allotment & Listing dates)
+        # Schedule
         if "issue open date" in hdr_str or any("allotment finalization" in " ".join(r["cells"]).lower() for r in table):
             for r in table:
                 if len(r["cells"]) >= 2:
@@ -347,7 +461,7 @@ def enrich_from_zerodha_detail(item, detail_url):
                     elif "listing date" in k and v:
                         item["listingDate"] = v
 
-        # 3. Subscription Figures (QIB / NII / Retail / Total)
+        # Subscription
         elif "category" in hdr_str and "subscription" in hdr_str:
             for r in table[1:]:
                 if len(r["cells"]) < 2:
@@ -366,13 +480,99 @@ def enrich_from_zerodha_detail(item, detail_url):
                     item["totalSub"] = val
                 enriched = True
 
-        # 4. Merge Income Statement + Balance Sheet tables into numeric financials
+        # Peer Comparison & Valuation Metrics (check BEFORE row-oriented financials)
+        elif "company" in hdr_str and any(k in hdr_str for k in ("p/e", "ronw", "eps", "nav")):
+            peers = []
+            pe_i = next((i for i, h in enumerate(hdr) if "p/e" in h), None)
+            ronw_i = next((i for i, h in enumerate(hdr) if "ronw" in h), None)
+            rev_i = next((i for i, h in enumerate(hdr) if "revenue" in h), None)
+            eps_i = next((i for i, h in enumerate(hdr) if "eps" in h), None)
+            nav_i = next((i for i, h in enumerate(hdr) if "nav" in h), None)
+
+            peer_pes = []
+            for idx, r in enumerate(table[1:7]):
+                c = r["cells"]
+                if len(c) < 2:
+                    continue
+                pe_val = c[pe_i] if pe_i is not None and pe_i < len(c) else "-"
+                ronw_val = c[ronw_i] if ronw_i is not None and ronw_i < len(c) else "-"
+                eps_val = c[eps_i] if eps_i is not None and eps_i < len(c) else "-"
+                nav_val = c[nav_i] if nav_i is not None and nav_i < len(c) else "-"
+                rev_val = c[rev_i] if rev_i is not None and rev_i < len(c) else "-"
+
+                if idx == 0:
+                    pe_num = parse_float(pe_val)
+                    eps_num = parse_float(eps_val)
+                    nav_num = parse_float(nav_val)
+                    ronw_num = parse_float(ronw_val)
+                    upper = item.get("upperPrice")
+
+                    if pe_num is not None:
+                        item["pe"] = f"{pe_num:.2f}x"
+                    elif upper and eps_num and eps_num > 0:
+                        item["pe"] = f"{upper / eps_num:.2f}x"
+                    if ronw_num is not None:
+                        item["ronw"] = f"{ronw_num:.2f}%"
+                    if eps_num is not None:
+                        item["eps"] = round(eps_num, 2)
+                    if nav_num is not None:
+                        item["nav"] = round(nav_num, 2)
+                        if upper and nav_num > 0:
+                            item["pb"] = f"{upper / nav_num:.2f}x"
+                    enriched = True
+                else:
+                    p_pe = parse_float(pe_val)
+                    if p_pe is not None and p_pe > 0:
+                        peer_pes.append(p_pe)
+                    peers.append({
+                        "name": c[0],
+                        "revenue": rev_val,
+                        "eps": eps_val,
+                        "nav": nav_val,
+                        "pe": pe_val,
+                        "ronw": ronw_val,
+                    })
+            if peers:
+                item["peers"] = peers
+                if peer_pes:
+                    item["peerMedianPe"] = round(statistics.median(peer_pes), 2)
+                enriched = True
+
+        # Financials (Case A: Periods in rows, e.g. Period | Revenue | EBITDA | Profit)
+        elif any(k in hdr_str for k in ("revenue", "income")) and any(k in hdr_str for k in ("profit", "pat", "ebitda")):
+            rev_i = next((i for i, h in enumerate(hdr) if "revenue" in h or "income" in h), None)
+            ebitda_i = next((i for i, h in enumerate(hdr) if "ebitda" in h), None)
+            pat_i = next((i for i, h in enumerate(hdr) if "profit" in h or "pat" in h), None)
+            assets_i = next((i for i, h in enumerate(hdr) if "asset" in h), None)
+            for r in table[1:]:
+                c = r["cells"]
+                if len(c) < 2 or not c[0].strip():
+                    continue
+                rec = init_fin_record(fin_by_period, c[0].strip())
+                if rev_i is not None and rev_i < len(c):
+                    v = parse_float(c[rev_i])
+                    if v is not None:
+                        rec["revenue"] = round(v, 2)
+                if ebitda_i is not None and ebitda_i < len(c):
+                    v = parse_float(c[ebitda_i])
+                    if v is not None:
+                        rec["ebitda"] = round(v, 2)
+                if pat_i is not None and pat_i < len(c):
+                    v = parse_float(c[pat_i])
+                    if v is not None:
+                        rec["pat"] = round(v, 2)
+                if assets_i is not None and assets_i < len(c):
+                    v = parse_float(c[assets_i])
+                    if v is not None:
+                        rec["assets"] = round(v, 2)
+
+        # Financials (Case B: Periods in columns, e.g. Particulars | June 2026 | March 2026 | March 2025)
         elif "particulars" in hdr_str or any(
-            re.search(r"\b(202[2-7]|fy\s*\d{2})\b", h) for h in hdr[1:4]
+            re.search(r"\b(202[2-7]|fy\s*\d{2}|mar|jun|sep|dec)\b", h) for h in hdr[1:]
         ):
-            periods = [p.strip() for p in table[0]["cells"][1:4] if p.strip()]
+            periods = [p.strip() for p in table[0]["cells"][1:] if p.strip()]
             for p in periods:
-                fin_by_period.setdefault(p, {"period": p, "revenue": None, "pat": None, "assets": None})
+                init_fin_record(fin_by_period, p)
             for r in table[1:]:
                 c = r["cells"]
                 if len(c) < 2:
@@ -384,76 +584,101 @@ def enrich_from_zerodha_detail(item, detail_url):
                     num = parse_float(c[idx + 1])
                     if num is None:
                         continue
-                    if any(k in label for k in ("total revenue", "revenue from operations", "total income", "revenue")):
-                        if fin_by_period[p]["revenue"] is None:
-                            fin_by_period[p]["revenue"] = round(num, 2)
-                    elif any(k in label for k in ("profit after tax", "net profit", "profit for the", "pat")):
-                        if fin_by_period[p]["pat"] is None:
-                            fin_by_period[p]["pat"] = round(num, 2)
-                    elif any(k in label for k in ("total assets", "net worth", "total equity")):
-                        if fin_by_period[p]["assets"] is None:
-                            fin_by_period[p]["assets"] = round(num, 2)
+                    rec = fin_by_period[p]
+                    if any(k in label for k in ("total revenue", "revenue from operations", "total income", "revenue", "sales")):
+                        if rec["revenue"] is None:
+                            rec["revenue"] = round(num, 2)
+                    elif "ebitda" in label or "operating profit" in label:
+                        if rec["ebitda"] is None:
+                            rec["ebitda"] = round(num, 2)
+                    elif any(k in label for k in ("profit after tax", "net profit", "profit for the", "pat", "profit")):
+                        if rec["pat"] is None and "before" not in label:
+                            rec["pat"] = round(num, 2)
+                    elif "total assets" in label or label == "assets":
+                        if rec["assets"] is None:
+                            rec["assets"] = round(num, 2)
+                    elif any(k in label for k in ("net worth", "total equity")):
+                        if rec["netWorth"] is None:
+                            rec["netWorth"] = round(num, 2)
+                    elif "borrowing" in label or "total debt" in label:
+                        if rec["borrowings"] is None:
+                            rec["borrowings"] = round(num, 2)
+                    elif "operating activities" in label or "operating cash" in label:
+                        if rec["ocf"] is None:
+                            rec["ocf"] = round(num, 2)
+                    elif "free cash flow" in label:
+                        if rec["fcf"] is None:
+                            rec["fcf"] = round(num, 2)
+                    elif "closing cash" in label:
+                        if rec["closingCash"] is None:
+                            rec["closingCash"] = round(num, 2)
 
-        # 5. Peer Comparison (Valuation & Peers)
-        elif "company" in hdr_str and ("p/e" in hdr_str or "ronw" in hdr_str):
-            peers = []
-            pe_i = next((i for i, h in enumerate(hdr) if "p/e" in h), None)
-            ronw_i = next((i for i, h in enumerate(hdr) if "ronw" in h), None)
-            rev_i = next((i for i, h in enumerate(hdr) if "revenue" in h), None)
-            for idx, r in enumerate(table[1:6]):
-                c = r["cells"]
-                if len(c) < 3:
-                    continue
-                pe_val = c[pe_i] if pe_i is not None and pe_i < len(c) else "-"
-                ronw_val = c[ronw_i] if ronw_i is not None and ronw_i < len(c) else "-"
-                if idx == 0:
-                    if pe_val not in ("-", "NA", "N/A"):
-                        item["pe"] = pe_val
-                    if ronw_val not in ("-", "NA", "N/A"):
-                        item["ronw"] = f"{ronw_val}%"
-                else:
-                    peers.append({
-                        "name": c[0],
-                        "pe": pe_val,
-                        "ronw": ronw_val,
-                        "revenue": c[rev_i] if rev_i is not None and rev_i < len(c) else "-",
-                    })
-            if peers:
-                item["peers"] = peers
-                enriched = True
-
-        # 6. Utilisation of proceeds (Objects of the Issue)
-        elif "purpose" in hdr_str and not item.get("objects"):
-            objs = [f"{r['cells'][0]} ({r['cells'][1]})" for r in table[1:5] if len(r["cells"]) >= 2 and r["cells"][0]]
+        # Utilisation of proceeds
+        elif "purpose" in hdr_str:
+            objs = [f"{r['cells'][0]} ({r['cells'][1]})" for r in table[1:6] if len(r["cells"]) >= 2 and r["cells"][0]]
             if objs:
                 item["objects"] = objs
                 enriched = True
 
-        # 7. Who Owns It (Promoter Shareholding)
+        # Who Owns It (Promoter Shareholding)
         elif "shareholder category" in hdr_str:
             for r in table[1:]:
                 if len(r["cells"]) >= 3 and "promoter" in r["cells"][0].lower():
                     item["promoters"] = f"Pre-IPO: {r['cells'][1]} -> Post-IPO: {r['cells'][2]}"
                     enriched = True
 
-    # Save merged numeric financials (overwrites any previous "-" string placeholders)
+    # 6. Extract Revenue (Total Income) & PAT from Zerodha's inline Chart.js JSON
+    m_chart = re.search(
+        r'["\']?labels["\']?\s*:\s*(\[[^\]]+\])\s*,\s*["\']?datasets["\']?\s*:\s*(\[.*?\])\s*\}',
+        html,
+        re.S,
+    )
+    if m_chart:
+        try:
+            chart_labels = json.loads(m_chart.group(1))
+            chart_datasets = json.loads(m_chart.group(2))
+
+            def match_period_key(lbl):
+                low = lbl.strip().lower()
+                for existing in fin_by_period:
+                    ex_low = existing.lower()
+                    if ex_low == low or ex_low[:3] == low[:3] and existing[-4:] == lbl[-4:]:
+                        return existing
+                return lbl.strip()
+
+            for ds in chart_datasets:
+                ds_lbl = (ds.get("label") or "").lower()
+                ds_data = ds.get("data") or []
+                field = None
+                if any(k in ds_lbl for k in ("total income", "revenue", "sales")):
+                    field = "revenue"
+                elif any(k in ds_lbl for k in ("profit after tax", "pat", "net profit")):
+                    field = "pat"
+                elif "ebitda" in ds_lbl:
+                    field = "ebitda"
+                if not field:
+                    continue
+                for lbl, val in zip(chart_labels, ds_data):
+                    if val is None:
+                        continue
+                    try:
+                        num = round(float(val), 2)
+                    except (TypeError, ValueError):
+                        continue
+                    pkey = match_period_key(str(lbl))
+                    rec = init_fin_record(fin_by_period, pkey)
+                    if rec[field] is None:
+                        rec[field] = num
+        except Exception:
+            pass
+
     valid_fins = [
         f for f in fin_by_period.values()
-        if f["revenue"] is not None or f["pat"] is not None
+        if any(f[k] is not None for k in ("revenue", "pat", "netWorth", "ocf", "assets"))
     ]
     if valid_fins:
         item["financials"] = valid_fins
         enriched = True
-
-    # 8. Extract Risks bullet list if present
-    if not item.get("risks"):
-        m_risk = re.search(r"Risks</h[234]>.*?<ul[^>]*>(.*?)</ul>", html, re.S | re.I)
-        if m_risk:
-            risks = [re.sub(r"<[^>]+>", "", li).strip() for li in re.findall(r"<li[^>]*>(.*?)</li>", m_risk.group(1), re.S)]
-            risks = [r for r in risks if len(r) > 10][:4]
-            if risks:
-                item["risks"] = risks
-                enriched = True
 
     sources = item.setdefault("sources", [])
     if not any(s.get("url") == detail_url for s in sources):
@@ -462,7 +687,7 @@ def enrich_from_zerodha_detail(item, detail_url):
     return enriched
 
 
-# --- LAYER 3: LIVE INTRADAY NSE + GMP + LTP ---
+# --- LAYER 3: LIVE INTRADAY NSE + PRE-IPO PREMIUM + LTP ---
 
 def fetch_nse_current_ipos(opener):
     try:
@@ -472,29 +697,31 @@ def fetch_nse_current_ipos(opener):
         return []
 
 
-def fetch_ipowatch_gmp():
+def fetch_ipowatch_premium():
+    """Parse only the explicit GMP column from IPOWatch tables (never Issue Price)."""
     url = "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/"
     results = []
     try:
         parser = RichTableParser()
         parser.feed(fetch_text(url))
         for table in parser.tables:
-            for row in table:
+            if len(table) < 2:
+                continue
+            hdr = [h.lower() for h in table[0]["cells"]]
+            gmp_col = next((i for i, h in enumerate(hdr) if "gmp" in h), None)
+            if gmp_col is None:
+                continue
+            for row in table[1:]:
                 cells = row["cells"]
-                if len(cells) < 3 or ("ipo" in cells[0].lower() and "gmp" in " ".join(cells).lower()):
+                if len(cells) <= gmp_col:
                     continue
                 name = cells[0].strip()
-                for cell in cells[1:4]:
-                    if "-" in cell.strip() and not cell.strip().startswith("-"):
-                        continue
-                    if "₹" in cell or "%" in cell or re.match(r"^[+-]?\d+(\.\d+)?$", cell.strip()):
-                        val = parse_float(cell)
-                        if val is not None:
-                            results.append({"name": name, "gmp": val})
-                            break
-        print(f"IPOWatch GMP rows parsed: {len(results)}")
+                val = parse_float(cells[gmp_col])
+                if name and val is not None:
+                    results.append({"name": name, "premium": val})
+        print(f"IPOWatch Pre-IPO Premium rows parsed: {len(results)}")
     except Exception as exc:
-        print(f"IPOWatch GMP skipped: {exc}")
+        print(f"IPOWatch Pre-IPO Premium skipped: {exc}")
     return results
 
 
@@ -502,7 +729,7 @@ def fetch_gmptoday_json():
     try:
         data = fetch_json("https://gmptoday.in/api/gmp.json")
         return [
-            {"name": i.get("name") or i.get("company") or "", "gmp": float(i["gmp_median"])}
+            {"name": i.get("name") or i.get("company") or "", "premium": float(i["gmp_median"])}
             for i in (data.get("ipos") or [])
             if (i.get("name") or i.get("company")) and i.get("gmp_median") is not None
         ]
@@ -510,7 +737,7 @@ def fetch_gmptoday_json():
         return []
 
 
-def fetch_listed_ltp(symbol, opener=None):
+def fetch_listed_ltp(symbol, issue_price=None, opener=None):
     for suffix in ("NS", "BO"):
         try:
             data = fetch_json(
@@ -518,7 +745,11 @@ def fetch_listed_ltp(symbol, opener=None):
             )
             price = data["chart"]["result"][0]["meta"].get("regularMarketPrice")
             if price and float(price) > 0:
-                return round(float(price), 2)
+                val = round(float(price), 2)
+                # Guard against wrong BSE ticker collisions (e.g. MILESTONE.BO)
+                if issue_price and issue_price > 0 and (val < issue_price * 0.25 or val > issue_price * 4.0):
+                    continue
+                return val
         except Exception:
             pass
     if opener:
@@ -532,50 +763,147 @@ def fetch_listed_ltp(symbol, opener=None):
     return None
 
 
+# --- LAYER 4: 2x2 FUNDAMENTALS x PRE-IPO DEMAND RATING ENGINE ---
+
+def evaluate_fundamentals(item):
+    fins = item.get("financials") or []
+    notes = []
+    score = 0
+    checks = 0
+
+    fy_fins = [f for f in fins if re.search(r"(mar|fy)", f.get("period", ""), re.I)]
+    series = fy_fins if len(fy_fins) >= 2 else fins
+
+    revs = [f["revenue"] for f in series if f.get("revenue") is not None]
+    if len(revs) >= 2:
+        checks += 1
+        if revs[0] > revs[1]:
+            score += 1
+            notes.append("growing revenue")
+        else:
+            notes.append("flat/declining revenue")
+
+    pats = [f["pat"] for f in series if f.get("pat") is not None]
+    if len(pats) >= 2:
+        checks += 1
+        if pats[0] > 0 and pats[0] >= pats[1]:
+            score += 1
+            notes.append("growing PAT")
+        elif pats[0] <= 0:
+            notes.append("loss-making")
+        else:
+            notes.append("declining PAT")
+    elif len(pats) == 1:
+        checks += 1
+        if pats[0] > 0:
+            score += 1
+
+    ocfs = [f["ocf"] for f in series if f.get("ocf") is not None]
+    if ocfs:
+        checks += 1
+        if ocfs[0] > 0:
+            score += 1
+            notes.append("positive OCF")
+        else:
+            notes.append("negative OCF")
+
+    pe_num = parse_float(item.get("pe"))
+    peer_med = item.get("peerMedianPe")
+    if pe_num is not None and pe_num > 0:
+        checks += 1
+        if peer_med and pe_num <= peer_med * 1.15:
+            score += 1
+            notes.append(f"reasonable P/E ({pe_num:.1f}x vs peers {peer_med:.1f}x)")
+        elif not peer_med and pe_num <= 25:
+            score += 1
+            notes.append(f"reasonable P/E ({pe_num:.1f}x)")
+        else:
+            notes.append(f"rich P/E ({pe_num:.1f}x)")
+
+    ronw_num = parse_float(item.get("ronw"))
+    issue_type = (item.get("issueType") or "").lower()
+    if ronw_num is not None:
+        checks += 1
+        if ronw_num >= 15:
+            score += 1
+            notes.append(f"strong RoNW ({ronw_num:.1f}%)")
+    elif "fresh issue" in issue_type and "ofs" not in issue_type:
+        checks += 1
+        score += 1
+        notes.append("100% fresh issue")
+
+    if checks < 2:
+        return "Pending", score, notes
+    status = "Strong" if (score >= 3 or (checks == 2 and score == 2)) else "Weak"
+    return status, score, notes
+
+
+def evaluate_pre_ipo_demand(item):
+    prem = item.get("preIpoPremium")
+    upper = item.get("upperPrice") or 0
+    prem_pct = (prem / upper * 100) if (prem is not None and upper > 0) else None
+    if prem_pct is not None:
+        item["preIpoPremiumPct"] = round(prem_pct, 1)
+
+    qib = item.get("qibSub")
+    total = item.get("totalSub")
+    is_sme = item.get("board") == "SME"
+    notes = []
+
+    if prem_pct is not None:
+        notes.append(f"Pre-IPO premium {prem_pct:+.1f}%")
+    if total is not None:
+        notes.append(f"Total sub {total:.2f}x")
+    if qib is not None:
+        notes.append(f"QIB {qib:.2f}x")
+
+    if prem_pct is None and total is None:
+        return "Pending", notes
+
+    if is_sme:
+        is_strong = (prem_pct is not None and prem_pct >= 20) or (total is not None and total >= 20)
+    else:
+        is_strong = (
+            (prem_pct is not None and prem_pct >= 15)
+            or (total is not None and total >= 10)
+            or (qib is not None and qib >= 5 and (prem_pct is None or prem_pct >= 8))
+        )
+    return ("Strong" if is_strong else "Weak"), notes
+
+
 def recompute_verdict(item):
     if item.get("status") == "LISTED":
         return
-    gmp = item.get("gmp")
-    upper = item.get("upperPrice") or 0
-    gmp_pct = (gmp / upper * 100) if (gmp is not None and upper > 0) else None
-    qib = item.get("qibSub")
-    total = item.get("totalSub")
-    is_closed = item.get("status") == "ALLOTMENT"
 
-    if not is_closed and total is None and gmp_pct is None:
-        item["verdict"] = "WAIT & WATCH"
-        item["verdictReason"] = "Awaiting live subscription & GMP data."
+    fund_status, fund_score, fund_notes = evaluate_fundamentals(item)
+    demand_status, demand_notes = evaluate_pre_ipo_demand(item)
+
+    item["fundamentalStatus"] = fund_status
+    item["fundamentalScore"] = fund_score
+    item["demandStatus"] = demand_status
+
+    if fund_status == "Pending" and demand_status == "Pending":
+        item["verdict"] = "AWAITING DATA"
+        item["verdictReason"] = "Awaiting DRHP financials, subscription, and pre-IPO premium data."
         return
 
-    if item.get("board") == "SME":
-        if (total is not None and total >= 20 and (gmp_pct is None or gmp_pct >= 10)) or (
-            gmp_pct is not None and gmp_pct >= 25
-        ):
-            item["verdict"] = "MUST APPLY"
-        elif (is_closed and total is not None and total >= 5) or (gmp_pct is not None and gmp_pct >= 10):
-            item["verdict"] = "CAN APPLY"
-        elif is_closed or (total is not None and total < 20 and gmp_pct is not None and gmp_pct < 5):
-            item["verdict"] = "AVOID"
-        else:
-            item["verdict"] = "WAIT & WATCH"
+    if fund_status == "Strong" and demand_status == "Strong":
+        item["verdict"] = "STRONG"
+    elif demand_status == "Strong":
+        item["verdict"] = "AVERAGE (LISTING GAIN)"
+    elif fund_status == "Strong":
+        item["verdict"] = "AVERAGE (LONG TERM)"
+    elif item.get("status") == "UPCOMING" and demand_status == "Pending":
+        item["verdict"] = "AWAITING DATA"
     else:
-        if (
-            (qib is not None and qib >= 5 and gmp_pct is not None and gmp_pct >= 15)
-            or (total is not None and total >= 20)
-            or (gmp_pct is not None and gmp_pct >= 20 and (total is None or total >= 1))
-        ):
-            item["verdict"] = "MUST APPLY"
-        elif (
-            (qib is not None and qib >= 5 and (gmp_pct is None or gmp_pct >= 5))
-            or (total is not None and total >= 3)
-            or (gmp_pct is not None and gmp_pct >= 10 and (total is None or total >= 1))
-            or (is_closed and total is not None and total >= 1.5 and (gmp_pct is None or gmp_pct >= 5))
-        ):
-            item["verdict"] = "CAN APPLY"
-        elif is_closed or (total is not None and total < 1 and gmp_pct is not None and gmp_pct < 3):
-            item["verdict"] = "AVOID"
-        else:
-            item["verdict"] = "WAIT & WATCH"
+        item["verdict"] = "WEAK"
+
+    reason_parts = []
+    if fund_notes:
+        reason_parts.append(f"Fundamentals ({fund_status}): {', '.join(fund_notes[:3])}")
+    if demand_notes:
+        reason_parts.append(f"Demand ({demand_status}): {', '.join(demand_notes[:2])}")
+    item["verdictReason"] = " | ".join(reason_parts) or "Rated using available DRHP & demand data."
 
 
 def reconcile_statuses_by_date(ipos, now_ist):
@@ -617,10 +945,9 @@ def main():
     with open(DATA_FILE, "r", encoding="utf-8") as f:
         ipos = json.load(f)
 
-    # Remove previously synced Adani NCD
     ipos = [x for x in ipos if not (x.get("name") == "Adani Enterprises Limited" and x.get("upperPrice") == 1000)]
 
-    # 1. Sync Live, Upcoming & Closed IPOs from Zerodha (NSE + BSE SME)
+    # 1. Sync Live, Upcoming & Closed IPOs from Zerodha
     detail_links = sync_zerodha_ipo_list(ipos)
 
     # 2. Enrich active, upcoming & allotment IPOs from Zerodha detail pages
@@ -641,29 +968,30 @@ def main():
         if target and sub is not None and (target.get("totalSub") is None or sub > target["totalSub"]):
             target["totalSub"] = sub
 
-    # 4. Apply live GMP (IPOWatch + gmptoday.in)
-    matched_gmp = 0
-    for row in fetch_ipowatch_gmp() + fetch_gmptoday_json():
+    # 4. Apply live Pre-IPO Premium (IPOWatch + gmptoday.in)
+    matched_prem = 0
+    for row in fetch_ipowatch_premium() + fetch_gmptoday_json():
         target = find_matching_ipo(ipos, row["name"])
-        if target:
-            target["gmp"] = row["gmp"]
-            matched_gmp += 1
-    print(f"Total IPOs matched with live GMP: {matched_gmp}")
+        if target and target.get("status") != "LISTED":
+            target["preIpoPremium"] = row["premium"]
+            target["gmp"] = row["premium"]
+            matched_prem += 1
+    print(f"Total IPOs matched with live Pre-IPO Premium: {matched_prem}")
 
     # 5. Reconcile statuses & T+1/T+3 dates
     reconcile_statuses_by_date(ipos, now_ist)
 
-    # 6. Refresh real LTPs (never fabricate priceNow = issuePrice)
+    # 6. Refresh real LTPs
     for item in ipos:
         if item.get("status") in ("LISTED", "ALLOTMENT") and item.get("symbol"):
-            ltp = fetch_listed_ltp(item["symbol"], opener=opener)
+            ltp = fetch_listed_ltp(item["symbol"], issue_price=item.get("issuePrice") or item.get("upperPrice"), opener=opener)
             if ltp is not None:
                 item["status"] = "LISTED"
                 item["priceNow"] = ltp
                 if not item.get("issuePrice") and item.get("upperPrice"):
                     item["issuePrice"] = item["upperPrice"]
 
-    # 7. Recompute verdicts
+    # 7. Recompute 2x2 ratings
     for item in ipos:
         recompute_verdict(item)
 
