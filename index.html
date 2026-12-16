@@ -61,7 +61,6 @@
           </p>
         </div>
 
-        <!-- Clean Schedule Badge -->
         <div class="flex items-center gap-2 bg-stone-50 border border-stone-200/90 rounded-lg px-3 py-1.5 text-xs self-start md:self-auto">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           <span class="text-stone-600 font-medium">Cron Sync: 9:30 AM · 1:30 PM · 3:30 PM IST</span>
@@ -96,7 +95,7 @@
     </section>
 
     <!-- My Allotted IPOs & Exit/Trail Stop Action Panel -->
-    <section id="allottedPanel" class="hidden bg-white border-2 border-emerald-200 rounded-2xl shadow-sm p-4 sm:p-4">
+    <section id="allottedPanel" class="hidden bg-white border-2 border-emerald-200 rounded-2xl shadow-sm p-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slate-100">
         <div>
           <h2 class="text-base font-bold text-stone-900 flex items-center gap-2">
@@ -153,17 +152,17 @@
       <div class="overflow-x-auto table-scroll">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-stone-200/90 text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-500 bg-stone-50/80 whitespace-nowrap">
-              <th class="py-2.5 px-4">Company</th>
-              <th class="py-2.5 px-3">Rating</th>
-              <th class="py-2.5 px-3 text-right">Price Band</th>
-              <th class="py-2.5 px-3 text-right">Min Invest</th>
-              <th class="py-2.5 px-3 text-right">Total x</th>
-              <th class="py-2.5 px-3 text-right">QIB</th>
-              <th class="py-2.5 px-3 text-right">HNI</th>
-              <th class="py-2.5 px-3 text-right">RET</th>
-              <th class="py-2.5 px-3 text-right">Pre-IPO Prem</th>
-              <th class="py-2.5 px-4 text-right">Open – Close</th>
+            <tr class="border-b border-stone-200/90 text-xs font-semibold uppercase tracking-wider text-stone-500 bg-stone-50/80 whitespace-nowrap">
+              <th class="py-2.5 px-3.5">Company</th>
+              <th class="py-2.5 px-2.5 text-center">Rating</th>
+              <th class="py-2.5 px-2.5 text-right">Price Band</th>
+              <th class="py-2.5 px-2.5 text-right">Min Invest</th>
+              <th class="py-2.5 px-2 text-right">Total</th>
+              <th class="py-2.5 px-2 text-right">QIB</th>
+              <th class="py-2.5 px-2 text-right">HNI</th>
+              <th class="py-2.5 px-2 text-right">RET</th>
+              <th class="py-2.5 px-2.5 text-right">Pre-IPO Prem</th>
+              <th class="py-2.5 px-3.5 text-right">Open / Close</th>
             </tr>
           </thead>
           <tbody id="openTableBody" class="divide-y divide-stone-200/70 text-sm"></tbody>
@@ -184,14 +183,14 @@
       <div class="overflow-x-auto table-scroll">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-stone-200/90 text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-500 bg-stone-50/80 whitespace-nowrap">
+            <tr class="border-b border-stone-200/90 text-xs font-semibold uppercase tracking-wider text-stone-500 bg-stone-50/80 whitespace-nowrap">
               <th class="py-2.5 px-4">Company</th>
-              <th class="py-2.5 px-3">Rating</th>
+              <th class="py-2.5 px-3 text-center">Rating</th>
               <th class="py-2.5 px-3 text-right">Price Band</th>
               <th class="py-2.5 px-3 text-right">Min Invest</th>
               <th class="py-2.5 px-3 text-right">Issue Size</th>
               <th class="py-2.5 px-3 text-right">Pre-IPO Prem</th>
-              <th class="py-2.5 px-4 text-right">Opens</th>
+              <th class="py-2.5 px-4 text-right">Open / Close</th>
             </tr>
           </thead>
           <tbody id="upcomingTableBody" class="divide-y divide-stone-200/70 text-sm"></tbody>
@@ -212,9 +211,9 @@
       <div class="overflow-x-auto table-scroll">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-stone-200/90 text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-500 bg-stone-50/80 whitespace-nowrap">
+            <tr class="border-b border-stone-200/90 text-xs font-semibold uppercase tracking-wider text-stone-500 bg-stone-50/80 whitespace-nowrap">
               <th class="py-2.5 px-4">Company</th>
-              <th class="py-2.5 px-3">Final Rating</th>
+              <th class="py-2.5 px-3 text-center">Final Rating</th>
               <th class="py-2.5 px-3 text-right">Issue Price</th>
               <th class="py-2.5 px-3 text-right">Final Sub</th>
               <th class="py-2.5 px-3 text-right">Pre-IPO Prem</th>
@@ -241,7 +240,7 @@
       <div class="overflow-x-auto table-scroll">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="border-b border-stone-200/90 text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-500 bg-stone-50/80 whitespace-nowrap">
+            <tr class="border-b border-stone-200/90 text-xs font-semibold uppercase tracking-wider text-stone-500 bg-stone-50/80 whitespace-nowrap">
               <th class="py-2.5 px-4">Company</th>
               <th class="py-2.5 px-3 text-right">Issue Price</th>
               <th class="py-2.5 px-3 text-right">Price Now</th>
@@ -334,15 +333,18 @@
       return trimmed.startsWith('https://') ? trimmed : '#';
     }
 
+    function fmtShortDate(str) {
+      if (!str || typeof str !== 'string') return 'TBA';
+      return str.replace(/[\s\-]+\d{4}$/, '').replace(/-/g, ' ').trim();
+    }
+
     const ALLOWED_VERDICTS = new Set([
       'STRONG', 'AVERAGE (LISTING GAIN)', 'AVERAGE (LONG TERM)', 'WEAK', 'AWAITING DATA',
       'MUST APPLY', 'CAN APPLY', 'WAIT & WATCH', 'AVOID'
     ]);
     const ALLOWED_STATUSES = new Set(['OPEN', 'UPCOMING', 'ALLOTMENT', 'LISTED']);
 
-    // Minimal fallback array (live data loads from ./ipo-data.json)
     const IPO_DATA = [];
-
     const STORAGE_KEY = 'ipo_dashboard_allotments_v3';
     const REFRESH_INTERVAL_SEC = 300;
 
@@ -503,6 +505,21 @@
       return 'bg-rose-100 text-rose-800 border border-rose-300';
     }
 
+    // Compact 2-line rating pill for tables
+    function renderRatingBadge(v) {
+      const cls = verdictBadgeClass(v);
+      if (v === 'AVERAGE (LONG TERM)') {
+        return `<span class="inline-flex flex-col items-center justify-center px-2.5 py-1 rounded-xl text-[10px] leading-tight font-bold tracking-wide text-center ${cls}"><span>AVERAGE</span><span class="opacity-80 font-semibold">LONG TERM</span></span>`;
+      }
+      if (v === 'AVERAGE (LISTING GAIN)') {
+        return `<span class="inline-flex flex-col items-center justify-center px-2.5 py-1 rounded-xl text-[10px] leading-tight font-bold tracking-wide text-center ${cls}"><span>AVERAGE</span><span class="opacity-80 font-semibold">LISTING GAIN</span></span>`;
+      }
+      if (v === 'AWAITING DATA') {
+        return `<span class="inline-flex flex-col items-center justify-center px-2.5 py-1 rounded-xl text-[10px] leading-tight font-bold tracking-wide text-center ${cls}"><span>AWAITING</span><span class="opacity-80 font-semibold">DATA</span></span>`;
+      }
+      return `<span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide whitespace-nowrap ${cls}">${escapeHtml(v || 'AWAITING DATA')}</span>`;
+    }
+
     function statusPillClass(s) {
       if (s === 'Strong') return 'bg-emerald-100 text-emerald-800 border-emerald-200';
       if (s === 'Weak') return 'bg-rose-100 text-rose-800 border-rose-200';
@@ -609,7 +626,11 @@
       if (prem === null) return '<span class="text-stone-400">—</span>';
       const sign = prem >= 0 ? '+₹' : '-₹';
       const color = prem > 0 ? 'text-emerald-800' : (prem < 0 ? 'text-rose-600' : 'text-stone-500');
-      return `<div class="font-bold text-[14px] ${color}">${sign}${Math.abs(prem)}</div>${premPct !== null ? `<div class="text-xs opacity-85 ${color}">(${prem >= 0 ? '+' : ''}${premPct}%)</div>` : ''}`;
+      return `<div class="font-bold text-[13px] ${color}">${sign}${Math.abs(prem)}</div>${premPct !== null ? `<div class="text-xs opacity-85 ${color}">(${prem >= 0 ? '+' : ''}${premPct}%)</div>` : ''}`;
+    }
+
+    function renderDateStack(opens, closes) {
+      return `<div class="font-semibold text-stone-800">${escapeHtml(fmtShortDate(opens))}</div><div class="text-stone-500 text-[11px]">to ${escapeHtml(fmtShortDate(closes))}</div>`;
     }
 
     function renderOpenTable(list) {
@@ -620,23 +641,23 @@
       }
       tbody.innerHTML = list.map(i => `
         <tr class="hover:bg-stone-50/90 cursor-pointer transition" data-open-id="${escapeHtml(i.id)}">
-          <td class="py-3.5 px-4 min-w-[280px] max-w-[420px]">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-bold text-[16px] sm:text-[17px] text-stone-900 tracking-tight">${escapeHtml(i.name)}</span>
+          <td class="py-3 px-3.5 min-w-[220px] max-w-[340px]">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-bold text-[15px] sm:text-[16px] text-stone-900 tracking-tight">${escapeHtml(i.name)}</span>
               ${industryBadge(i.industryTag)}
-              ${i.board === 'SME' ? '<span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-800">SME</span>' : ''}
+              ${i.board === 'SME' ? '<span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">SME</span>' : ''}
             </div>
-            <p class="text-[13px] sm:text-[14px] leading-snug text-stone-500 mt-1 line-clamp-2">${escapeHtml(i.businessSummary || i.sector || '')}</p>
+            <p class="text-[12px] sm:text-[13px] leading-snug text-stone-500 mt-1 line-clamp-2">${escapeHtml(i.businessSummary || i.sector || '')}</p>
           </td>
-          <td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide ${verdictBadgeClass(i.verdict)}">${escapeHtml(i.verdict)}</span></td>
-          <td class="py-3.5 px-3 text-right mono text-[14px] text-stone-800 whitespace-nowrap">${escapeHtml(i.priceBand)}</td>
-          <td class="py-3.5 px-3 text-right mono text-[14px] text-stone-800 whitespace-nowrap">${fmtINR(i.minInvest)}</td>
-          <td class="py-3.5 px-3 text-right mono text-[14px] font-bold text-stone-900 whitespace-nowrap">${i.totalSub !== null && i.totalSub !== undefined ? Number(i.totalSub).toFixed(2) + 'x' : '—'}</td>
-          <td class="py-3.5 px-3 text-right mono text-[14px] text-stone-700 whitespace-nowrap">${i.qibSub !== null && i.qibSub !== undefined ? Number(i.qibSub).toFixed(2) + 'x' : '—'}</td>
-          <td class="py-3.5 px-3 text-right mono text-[14px] text-stone-700 whitespace-nowrap">${i.hniSub !== null && i.hniSub !== undefined ? Number(i.hniSub).toFixed(2) + 'x' : '—'}</td>
-          <td class="py-3.5 px-3 text-right mono text-[14px] text-stone-700 whitespace-nowrap">${i.retSub !== null && i.retSub !== undefined ? Number(i.retSub).toFixed(2) + 'x' : '—'}</td>
-          <td class="py-3.5 px-3 text-right mono whitespace-nowrap">${renderPremiumCell(i)}</td>
-          <td class="py-3.5 px-4 text-right mono text-[13px] text-stone-600 whitespace-nowrap">${escapeHtml(i.opens)} – ${escapeHtml(i.closes)}</td>
+          <td class="py-3 px-2.5 text-center">${renderRatingBadge(i.verdict)}</td>
+          <td class="py-3 px-2.5 text-right mono text-[13px] text-stone-800 whitespace-nowrap">${escapeHtml(i.priceBand)}</td>
+          <td class="py-3 px-2.5 text-right mono text-[13px] text-stone-800 whitespace-nowrap">${fmtINR(i.minInvest)}</td>
+          <td class="py-3 px-2 text-right mono text-[13px] font-bold text-stone-900 whitespace-nowrap">${i.totalSub !== null && i.totalSub !== undefined ? Number(i.totalSub).toFixed(2) + 'x' : '—'}</td>
+          <td class="py-3 px-2 text-right mono text-[13px] text-stone-700 whitespace-nowrap">${i.qibSub !== null && i.qibSub !== undefined ? Number(i.qibSub).toFixed(2) + 'x' : '—'}</td>
+          <td class="py-3 px-2 text-right mono text-[13px] text-stone-700 whitespace-nowrap">${i.hniSub !== null && i.hniSub !== undefined ? Number(i.hniSub).toFixed(2) + 'x' : '—'}</td>
+          <td class="py-3 px-2 text-right mono text-[13px] text-stone-700 whitespace-nowrap">${i.retSub !== null && i.retSub !== undefined ? Number(i.retSub).toFixed(2) + 'x' : '—'}</td>
+          <td class="py-3 px-2.5 text-right mono whitespace-nowrap">${renderPremiumCell(i)}</td>
+          <td class="py-3 px-3.5 text-right mono text-[12px] leading-tight whitespace-nowrap">${renderDateStack(i.opens, i.closes)}</td>
         </tr>`).join('');
     }
 
@@ -650,20 +671,20 @@
         const sizeDisplay = i.issueSize || (Number(i.issueSizeCr) > 0 ? '₹' + i.issueSizeCr + ' Cr' : '—');
         return `
           <tr class="hover:bg-stone-50/90 cursor-pointer transition" data-open-id="${escapeHtml(i.id)}">
-            <td class="py-3.5 px-4 min-w-[300px] max-w-[460px]">
+            <td class="py-3 px-4 min-w-[260px] max-w-[420px]">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-[16px] sm:text-[17px] text-stone-900 tracking-tight">${escapeHtml(i.name)}</span>
+                <span class="font-bold text-[15px] sm:text-[16px] text-stone-900 tracking-tight">${escapeHtml(i.name)}</span>
                 ${industryBadge(i.industryTag)}
-                ${i.board === 'SME' ? '<span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-800">SME</span>' : ''}
+                ${i.board === 'SME' ? '<span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">SME</span>' : ''}
               </div>
-              <p class="text-[13px] sm:text-[14px] leading-snug text-stone-500 mt-1 line-clamp-2">${escapeHtml(i.businessSummary || i.sector)}</p>
+              <p class="text-[12px] sm:text-[13px] leading-snug text-stone-500 mt-1 line-clamp-2">${escapeHtml(i.businessSummary || i.sector)}</p>
             </td>
-            <td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide ${verdictBadgeClass(i.verdict)}">${escapeHtml(i.verdict)}</span></td>
-            <td class="py-3.5 px-3 text-right mono text-[14px] text-stone-800 whitespace-nowrap">${escapeHtml(i.priceBand)}</td>
-            <td class="py-3.5 px-3 text-right mono text-[14px] text-stone-800 whitespace-nowrap">${fmtINR(i.minInvest)}</td>
-            <td class="py-3.5 px-3 text-right mono text-[14px] text-stone-700 whitespace-nowrap">${escapeHtml(sizeDisplay)}</td>
-            <td class="py-3.5 px-3 text-right mono whitespace-nowrap">${renderPremiumCell(i)}</td>
-            <td class="py-3.5 px-4 text-right mono text-[13px] text-stone-700 font-semibold whitespace-nowrap">${escapeHtml(i.opens)}</td>
+            <td class="py-3 px-3 text-center">${renderRatingBadge(i.verdict)}</td>
+            <td class="py-3 px-3 text-right mono text-[13px] text-stone-800 whitespace-nowrap">${escapeHtml(i.priceBand)}</td>
+            <td class="py-3 px-3 text-right mono text-[13px] text-stone-800 whitespace-nowrap">${fmtINR(i.minInvest)}</td>
+            <td class="py-3 px-3 text-right mono text-[13px] text-stone-700 whitespace-nowrap">${escapeHtml(sizeDisplay)}</td>
+            <td class="py-3 px-3 text-right mono whitespace-nowrap">${renderPremiumCell(i)}</td>
+            <td class="py-3 px-4 text-right mono text-[12px] leading-tight whitespace-nowrap">${renderDateStack(i.opens, i.closes)}</td>
           </tr>`;
       }).join('');
     }
@@ -678,20 +699,20 @@
       sec.classList.remove('hidden');
       tbody.innerHTML = list.map(i => `
         <tr class="hover:bg-stone-50/90 cursor-pointer transition" data-open-id="${escapeHtml(i.id)}">
-          <td class="py-3.5 px-4 min-w-[260px] max-w-[420px]">
+          <td class="py-3 px-4 min-w-[240px] max-w-[400px]">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-bold text-[16px] sm:text-[17px] text-stone-900 tracking-tight">${escapeHtml(i.name)}</span>
+              <span class="font-bold text-[15px] sm:text-[16px] text-stone-900 tracking-tight">${escapeHtml(i.name)}</span>
               ${industryBadge(i.industryTag)}
-              ${i.board === 'SME' ? '<span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-800">SME</span>' : ''}
+              ${i.board === 'SME' ? '<span class="px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">SME</span>' : ''}
             </div>
-            <p class="text-[13px] sm:text-[14px] leading-snug text-stone-500 mt-1 line-clamp-2">${escapeHtml(i.businessSummary || i.sector)}</p>
+            <p class="text-[12px] sm:text-[13px] leading-snug text-stone-500 mt-1 line-clamp-2">${escapeHtml(i.businessSummary || i.sector)}</p>
           </td>
-          <td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide ${verdictBadgeClass(i.verdict)}">${escapeHtml(i.verdict)}</span></td>
-          <td class="py-3.5 px-3 text-right mono text-[14px] text-stone-800 whitespace-nowrap">${i.upperPrice ? '₹' + i.upperPrice : escapeHtml(i.priceBand)}</td>
-          <td class="py-3.5 px-3 text-right mono text-[14px] font-bold text-stone-900 whitespace-nowrap">${i.totalSub !== null && i.totalSub !== undefined ? Number(i.totalSub).toFixed(2) + 'x' : '—'}</td>
-          <td class="py-3.5 px-3 text-right mono whitespace-nowrap">${renderPremiumCell(i)}</td>
-          <td class="py-3.5 px-3 text-right mono text-[13px] text-stone-700 whitespace-nowrap">${escapeHtml(i.allotmentDate || 'TBA')}</td>
-          <td class="py-3.5 px-4 text-right mono text-[13px] text-stone-800 font-semibold whitespace-nowrap">${escapeHtml(i.listingDate || 'TBA')}</td>
+          <td class="py-3 px-3 text-center">${renderRatingBadge(i.verdict)}</td>
+          <td class="py-3 px-3 text-right mono text-[13px] text-stone-800 whitespace-nowrap">${i.upperPrice ? '₹' + i.upperPrice : escapeHtml(i.priceBand)}</td>
+          <td class="py-3 px-3 text-right mono text-[13px] font-bold text-stone-900 whitespace-nowrap">${i.totalSub !== null && i.totalSub !== undefined ? Number(i.totalSub).toFixed(2) + 'x' : '—'}</td>
+          <td class="py-3 px-3 text-right mono whitespace-nowrap">${renderPremiumCell(i)}</td>
+          <td class="py-3 px-3 text-right mono text-[13px] text-stone-700 whitespace-nowrap">${escapeHtml(fmtShortDate(i.allotmentDate))}</td>
+          <td class="py-3 px-4 text-right mono text-[13px] text-stone-800 font-semibold whitespace-nowrap">${escapeHtml(fmtShortDate(i.listingDate))}</td>
         </tr>`).join('');
     }
 
@@ -710,34 +731,34 @@
 
         let actionCell = `<span class="text-xs text-slate-400">Select Yes for Trail SL</span>`;
         if (allot.status === 'yes') {
-          const isGain = Number(i.priceNow) >= Number(i.issuePrice);
+          const isGain = hasPrice && Number(i.priceNow) >= Number(i.issuePrice);
           actionCell = `
             <div class="inline-flex flex-col items-end">
               <span class="px-2 py-0.5 rounded text-[11px] font-bold ${isGain ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${escapeHtml(i.defaultAction || (isGain ? 'HOLD & TRAIL SL' : 'EXIT / HARD SL'))}</span>
-              <span class="text-[11px] mono text-stone-600 mt-0.5">${isGain ? 'Trail SL' : 'Hard SL'}: <strong>₹${trailSl}</strong></span>
+              <span class="text-[11px] mono text-stone-600 mt-0.5">${isGain ? 'Trail SL' : 'Hard SL'}: <strong>${trailSl > 0 ? '₹' + trailSl : '—'}</strong></span>
             </div>`;
         }
 
         return `
           <tr class="hover:bg-stone-50 transition ${allot.status === 'yes' ? 'bg-emerald-50/30' : ''}">
-            <td class="py-4 px-5 font-semibold text-stone-900 cursor-pointer" data-open-id="${escapeHtml(i.id)}">
+            <td class="py-3.5 px-4 font-semibold text-stone-900 cursor-pointer" data-open-id="${escapeHtml(i.id)}">
               <div class="flex items-center gap-2">
                 <span class="hover:underline">${escapeHtml(i.name)}</span>
                 ${i.board === 'SME' ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">SME</span>' : ''}
               </div>
               <div class="text-[11px] font-normal text-slate-400">${escapeHtml(i.sector)}</div>
             </td>
-            <td class="py-4 px-4 text-right mono text-stone-600">${Number(i.issuePrice) > 0 ? '₹' + Number(i.issuePrice) : '—'}</td>
-            <td class="py-4 px-4 text-right mono font-semibold text-stone-900">${Number(i.priceNow) > 0 ? '₹' + Number(i.priceNow).toFixed(2) : '—'}</td>
-            <td class="py-4 px-4 text-right mono font-semibold ${pct === null ? 'text-stone-400' : (pct >= 0 ? 'text-emerald-700' : 'text-rose-600')}">${pctStr}</td>
-            <td class="py-4 px-4 text-right mono text-base text-stone-500">${escapeHtml(i.listedDate || '—')}</td>
-            <td class="py-4 px-4 text-center">
+            <td class="py-3.5 px-3 text-right mono text-stone-600">${Number(i.issuePrice) > 0 ? '₹' + Number(i.issuePrice) : '—'}</td>
+            <td class="py-3.5 px-3 text-right mono font-semibold text-stone-900">${Number(i.priceNow) > 0 ? '₹' + Number(i.priceNow).toFixed(2) : '—'}</td>
+            <td class="py-3.5 px-3 text-right mono font-semibold ${pct === null ? 'text-stone-400' : (pct >= 0 ? 'text-emerald-700' : 'text-rose-600')}">${pctStr}</td>
+            <td class="py-3.5 px-3 text-right mono text-sm text-stone-500">${escapeHtml(fmtShortDate(i.listedDate || i.listingDate))}</td>
+            <td class="py-3.5 px-3 text-center">
               <div class="inline-flex rounded-lg border border-stone-200/90 overflow-hidden text-xs">
                 <button type="button" data-allot-id="${escapeHtml(i.id)}" data-allot-val="yes" class="px-2.5 py-1 font-semibold ${allot.status === 'yes' ? 'bg-emerald-600 text-white' : 'bg-white text-stone-600 hover:bg-slate-100'}">Yes</button>
                 <button type="button" data-allot-id="${escapeHtml(i.id)}" data-allot-val="no" class="px-2.5 py-1 font-semibold border-l border-stone-200/90 bg-white text-stone-600 hover:bg-rose-50 hover:text-rose-700">No</button>
               </div>
             </td>
-            <td class="py-4 px-5 text-right">${actionCell}</td>
+            <td class="py-3.5 px-4 text-right">${actionCell}</td>
           </tr>`;
       }).join('');
     }
@@ -782,10 +803,11 @@
           if (card && ipo) {
             const lots = Math.min(50, Math.max(1, state.allotments[ipo.id]?.lots || 1));
             const shares = lots * (Number(ipo.lotSize) > 0 ? Number(ipo.lotSize) : 1);
-            const diff = shares * (Number(ipo.priceNow) - Number(ipo.issuePrice));
+            const pn = Number(ipo.priceNow) > 0 ? Number(ipo.priceNow) : Number(ipo.issuePrice);
+            const diff = shares * (pn - Number(ipo.issuePrice));
             const meta = card.querySelector('.text-stone-500.mono');
             const pnlStrong = card.querySelector('strong.mono');
-            if (meta) meta.textContent = `${shares.toLocaleString('en-IN')} sh (${lots} lot${lots > 1 ? 's' : ''}) · CMP ₹${Number(ipo.priceNow).toFixed(2)}`;
+            if (meta) meta.textContent = `${shares.toLocaleString('en-IN')} sh (${lots} lot${lots > 1 ? 's' : ''}) · CMP ₹${pn.toFixed(2)}`;
             if (pnlStrong) {
               pnlStrong.textContent = fmtSignINR(diff);
               pnlStrong.className = `mono ${diff >= 0 ? 'text-emerald-700' : 'text-rose-600'}`;
@@ -799,17 +821,19 @@
         const lots = Math.min(50, Math.max(1, state.allotments[i.id]?.lots || 1));
         const lotSize = Number(i.lotSize) > 0 ? Number(i.lotSize) : 1;
         const shares = lots * lotSize;
-        const inv = shares * Number(i.issuePrice);
-        const cur = shares * Number(i.priceNow);
+        const ip = Number(i.issuePrice) || 0;
+        const pn = Number(i.priceNow) > 0 ? Number(i.priceNow) : ip;
+        const inv = shares * ip;
+        const cur = shares * pn;
         const diff = cur - inv;
         const trailSl = computeTrailSl(i, state.riskMode);
-        const isGain = Number(i.priceNow) >= Number(i.issuePrice);
+        const isGain = pn >= ip;
         return `
           <div class="border border-stone-200/90 rounded-lg p-3.5 bg-stone-50/70 flex flex-col justify-between gap-2.5">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="font-bold text-stone-900 text-sm">${escapeHtml(i.name)}</div>
-                <div class="text-base text-stone-500 mono">${shares.toLocaleString('en-IN')} sh (${lots} lot${lots > 1 ? 's' : ''}) · CMP ₹${Number(i.priceNow).toFixed(2)}</div>
+                <div class="text-sm text-stone-500 mono">${shares.toLocaleString('en-IN')} sh (${lots} lot${lots > 1 ? 's' : ''}) · CMP ₹${pn.toFixed(2)}</div>
               </div>
               <div class="flex items-center gap-1">
                 <label class="text-[11px] text-stone-500">Lots:</label>
@@ -818,7 +842,7 @@
             </div>
             <div class="flex items-center justify-between text-xs border-t border-stone-200/90 pt-2">
               <span class="text-stone-600">P&amp;L: <strong class="mono ${diff >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${fmtSignINR(diff)}</strong></span>
-              <span class="mono font-bold text-stone-900">${isGain ? 'Trail SL' : 'Hard SL'}: ₹${trailSl}</span>
+              <span class="mono font-bold text-stone-900">${isGain ? 'Trail SL' : 'Hard SL'}: ${trailSl > 0 ? '₹' + trailSl : '—'}</span>
             </div>
             <div class="text-xs bg-white border border-stone-200/90 rounded p-2 text-stone-700">
               <span class="font-bold ${diff >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${escapeHtml(i.defaultAction || 'TRACKING')}:</span> ${escapeHtml(i.exitNote || 'Monitor post-listing price action with trailing stop.')}
@@ -839,7 +863,7 @@
       const badgeLabel = ipo.status === 'LISTED' ? 'LISTED' : (ipo.verdict || 'AWAITING DATA');
       vb.textContent = badgeLabel;
       vb.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${verdictBadgeClass(badgeLabel)}`;
-      document.getElementById('drawerSubtitle').textContent = `${ipo.sector} · ${ipo.status === 'LISTED' ? 'Listed ' + (ipo.listedDate || '') : 'Opens ' + ipo.opens + ' – ' + ipo.closes}`;
+      document.getElementById('drawerSubtitle').textContent = `${ipo.sector} · ${ipo.status === 'LISTED' ? 'Listed ' + fmtShortDate(ipo.listedDate || ipo.listingDate) : 'Opens ' + fmtShortDate(ipo.opens) + ' – ' + fmtShortDate(ipo.closes)}`;
       document.getElementById('detailDrawerOverlay').classList.remove('hidden');
       renderDrawerContent();
     }
@@ -901,7 +925,7 @@
           <div class="p-4 rounded-2xl shadow-sm border border-blue-200 bg-blue-50/40 space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div class="text-xs font-bold uppercase tracking-wider text-blue-800">How to Apply — Exact Bid Parameters</div>
-              <span class="text-[11px] font-semibold text-blue-700">UPI Cut-Off: 4:30 PM IST on ${escapeHtml(ipo.closes)}</span>
+              <span class="text-[11px] font-semibold text-blue-700">UPI Cut-Off: 4:30 PM IST on ${escapeHtml(fmtShortDate(ipo.closes))}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
               <div class="bg-white p-2.5 rounded-lg border border-blue-100">
@@ -944,11 +968,11 @@
             </div>
             <div class="p-3 rounded-lg border border-stone-200/90">
               <div class="text-slate-400">Allotment Date</div>
-              <div class="font-semibold text-stone-900 mt-0.5">${escapeHtml(ipo.allotmentDate || 'TBA')}</div>
+              <div class="font-semibold text-stone-900 mt-0.5">${escapeHtml(fmtShortDate(ipo.allotmentDate))}</div>
             </div>
             <div class="p-3 rounded-lg border border-stone-200/90">
               <div class="text-slate-400">Listing Date</div>
-              <div class="font-semibold text-stone-900 mt-0.5">${escapeHtml(ipo.listingDate || ipo.listedDate || 'TBA')}</div>
+              <div class="font-semibold text-stone-900 mt-0.5">${escapeHtml(fmtShortDate(ipo.listingDate || ipo.listedDate))}</div>
             </div>
             <div class="p-3 rounded-lg border border-stone-200/90">
               <div class="text-slate-400">Registrar</div>
@@ -971,18 +995,18 @@
           return;
         }
         const normFins = fins.map(f => {
-          const rev = f.revenue !== undefined ? f.revenue : f.rev;
+          const rev = f.revenue !== undefined && f.revenue !== null ? f.revenue : f.rev;
           const pat = f.pat;
-          const margin = f.patMargin || (Number.isFinite(Number(rev)) && Number(rev) > 0 && Number.isFinite(Number(pat)) ? ((pat / rev) * 100).toFixed(1) + '%' : '—');
-          return {
-            period: f.period,
-            rev: Number.isFinite(Number(rev)) ? Number(rev) : null,
-            pat: Number.isFinite(Number(pat)) ? Number(pat) : null,
-            margin,
-            netWorth: Number.isFinite(Number(f.netWorth)) ? Number(f.netWorth) : (Number.isFinite(Number(f.assets)) ? Number(f.assets) : null),
-            ocf: Number.isFinite(Number(f.ocf)) ? Number(f.ocf) : null
-          };
+          const revNum = (rev !== null && rev !== '' && Number.isFinite(Number(rev))) ? Number(rev) : null;
+          const patNum = (pat !== null && pat !== '' && Number.isFinite(Number(pat))) ? Number(pat) : null;
+          const margin = f.patMargin || (revNum && revNum > 0 && patNum !== null ? ((patNum / revNum) * 100).toFixed(1) + '%' : '—');
+          const nw = (f.netWorth !== null && f.netWorth !== undefined && Number.isFinite(Number(f.netWorth))) ? Number(f.netWorth) : ((f.assets !== null && f.assets !== undefined && Number.isFinite(Number(f.assets))) ? Number(f.assets) : null);
+          const borr = (f.borrowings !== null && f.borrowings !== undefined && Number.isFinite(Number(f.borrowings))) ? Number(f.borrowings) : null;
+          return { period: f.period, rev: revNum, pat: patNum, margin, netWorth: nw, borrowings: borr };
         });
+
+        // Chronological order (oldest -> newest) for chart left-to-right
+        const chartFins = normFins.slice().reverse();
 
         body.innerHTML = `
           <div class="relative h-56 border border-stone-200/90 rounded-2xl shadow-sm p-3 bg-white">
@@ -997,7 +1021,7 @@
                   <th class="py-2.5 px-3 text-right">PAT (₹ Cr)</th>
                   <th class="py-2.5 px-3 text-right">PAT %</th>
                   <th class="py-2.5 px-3 text-right">Net Worth</th>
-                  <th class="py-2.5 px-3 text-right">Op. Cash Flow</th>
+                  <th class="py-2.5 px-3 text-right">Borrowings</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100 mono">
@@ -1008,7 +1032,7 @@
                     <td class="py-2 px-3 text-right font-semibold ${f.pat !== null && f.pat < 0 ? 'text-rose-600' : 'text-emerald-700'}">${f.pat !== null ? f.pat.toLocaleString('en-IN') : '—'}</td>
                     <td class="py-2 px-3 text-right">${escapeHtml(f.margin)}</td>
                     <td class="py-2 px-3 text-right">${f.netWorth !== null ? f.netWorth.toLocaleString('en-IN') : '—'}</td>
-                    <td class="py-2 px-3 text-right font-semibold ${f.ocf !== null ? (f.ocf < 0 ? 'text-rose-600' : 'text-emerald-700') : 'text-stone-400'}">${f.ocf !== null ? f.ocf.toLocaleString('en-IN') : '—'}</td>
+                    <td class="py-2 px-3 text-right ${f.borrowings === 0 ? 'text-emerald-700 font-semibold' : 'text-stone-700'}">${f.borrowings !== null ? f.borrowings.toLocaleString('en-IN') : '—'}</td>
                   </tr>`).join('')}
               </tbody>
             </table>
@@ -1019,10 +1043,10 @@
           state.chartInstance = new Chart(ctx, {
             type: 'bar',
             data: {
-              labels: normFins.map(f => f.period),
+              labels: chartFins.map(f => f.period),
               datasets: [
-                { label: 'Revenue (₹ Cr)', data: normFins.map(f => f.rev || 0), backgroundColor: '#cbd5e1', borderRadius: 4 },
-                { label: 'PAT (₹ Cr)', data: normFins.map(f => f.pat || 0), backgroundColor: '#059669', borderRadius: 4 }
+                { label: 'Revenue (₹ Cr)', data: chartFins.map(f => f.rev ?? 0), backgroundColor: '#cbd5e1', borderRadius: 4 },
+                { label: 'PAT (₹ Cr)', data: chartFins.map(f => f.pat ?? 0), backgroundColor: '#059669', borderRadius: 4 }
               ]
             },
             options: {
@@ -1139,7 +1163,6 @@
           state.ipos.push(target);
         }
 
-        // Sync core strings & status
         if (r.status && ALLOWED_STATUSES.has(r.status)) target.status = r.status;
         if (r.verdict && ALLOWED_VERDICTS.has(r.verdict)) target.verdict = r.verdict;
         [
@@ -1154,20 +1177,20 @@
 
         if (r.registrarUrl) target.registrarUrl = sanitizeUrl(r.registrarUrl);
 
-        // Sync numeric metrics
         [
           'upperPrice', 'issuePrice', 'priceNow', 'lotSize', 'minLots', 'minInvest',
           'issueSizeCr', 'freshCr', 'ofsCr', 'totalSub', 'qibSub', 'hniSub', 'retSub',
           'preIpoPremium', 'preIpoPremiumPct', 'gmp', 'eps', 'nav', 'peUpper',
           'peerAvgPe', 'peerMedianPe', 'mcapCr', 'fundamentalScore', 'defaultTrailSl'
         ].forEach(numKey => {
-          if (r[numKey] !== undefined && r[numKey] !== null && r[numKey] !== '') {
+          if (r[numKey] === null) {
+            target[numKey] = null;
+          } else if (r[numKey] !== undefined && r[numKey] !== '') {
             const v = Number(r[numKey]);
             if (Number.isFinite(v)) target[numKey] = v;
           }
         });
 
-        // Sync arrays (DRHP Financials, Peers, Strengths, Objects, Risks, Sources)
         if (Array.isArray(r.financials) && r.financials.length) target.financials = r.financials.slice(0, 8);
         if (Array.isArray(r.peers) && r.peers.length) target.peers = r.peers.slice(0, 10);
         if (Array.isArray(r.strengths) && r.strengths.length) target.strengths = r.strengths.slice(0, 8).map(s => safeStr(s, 300));

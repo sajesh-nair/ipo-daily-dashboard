@@ -192,6 +192,23 @@ def strip_tags(html_fragment):
     return re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", html_fragment or ""))).strip()
 
 
+def clean_existing_record(item):
+    """Sanitize stale HTML entities and invalid LTPs on existing records."""
+    for field in ("businessSummary", "promoterDetails", "verdictReason", "issueType"):
+        if isinstance(item.get(field), str):
+            item[field] = html_lib.unescape(item[field]).strip()
+    for list_field in ("strengths", "risks", "objects"):
+        if isinstance(item.get(list_field), list):
+            item[list_field] = [html_lib.unescape(str(x)).strip() for x in item[list_field]]
+    if isinstance(item.get("ronw"), str):
+        item["ronw"] = item["ronw"].replace("%%", "%")
+    # Clear stale/mismatched LTPs (e.g. wrong BSE ticker collision)
+    ip = item.get("issuePrice") or item.get("upperPrice")
+    pn = item.get("priceNow")
+    if ip and pn and ip > 0 and (pn < ip * 0.25 or pn > ip * 4.0):
+        item["priceNow"] = None
+
+
 def make_nse_opener():
     cj = http.cookiejar.CookieJar()
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
@@ -402,7 +419,7 @@ def enrich_from_zerodha_detail(item, detail_url):
         if m_cr and not item.get("issueSize"):
             item["issueSize"] = f"₹{m_cr.group(1)} Cr"
 
-    # 3. Company Brief & Promoter Bio (decoded cleanly, no duplication)
+    # 3. Company Brief & Promoter Bio
     paragraphs = [strip_tags(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", html, re.S)]
     good_paras = [
         p for p in paragraphs
@@ -417,7 +434,6 @@ def enrich_from_zerodha_detail(item, detail_url):
             item["businessSummary"] = good_paras[0]
             enriched = True
 
-        # Prefer a separate promoter paragraph; otherwise extract promoter sentences from overview
         sep_promo = next((p for p in good_paras[1:] if re.search(r"\bpromoter[s]?\b", p, re.I)), None)
         if sep_promo:
             item["promoterDetails"] = sep_promo
@@ -439,7 +455,7 @@ def enrich_from_zerodha_detail(item, detail_url):
         item["risks"] = risks
         enriched = True
 
-    # 5. Tables: Schedule, Subscription, Financials (both row & column orientations), Peers, Objects, Shareholding
+    # 5. Tables
     parser = RichTableParser(base_url="https://zerodha.com")
     parser.feed(html)
 
@@ -480,7 +496,7 @@ def enrich_from_zerodha_detail(item, detail_url):
                     item["totalSub"] = val
                 enriched = True
 
-        # Peer Comparison & Valuation Metrics (check BEFORE row-oriented financials)
+        # Peer Comparison & Valuation Metrics
         elif "company" in hdr_str and any(k in hdr_str for k in ("p/e", "ronw", "eps", "nav")):
             peers = []
             pe_i = next((i for i, h in enumerate(hdr) if "p/e" in h), None)
@@ -507,7 +523,7 @@ def enrich_from_zerodha_detail(item, detail_url):
                     ronw_num = parse_float(ronw_val)
                     upper = item.get("upperPrice")
 
-                    if pe_num is not None:
+                    if pe_num is not None and pe_num > 0:
                         item["pe"] = f"{pe_num:.2f}x"
                     elif upper and eps_num and eps_num > 0:
                         item["pe"] = f"{upper / eps_num:.2f}x"
@@ -538,37 +554,9 @@ def enrich_from_zerodha_detail(item, detail_url):
                     item["peerMedianPe"] = round(statistics.median(peer_pes), 2)
                 enriched = True
 
-        # Financials (Case A: Periods in rows, e.g. Period | Revenue | EBITDA | Profit)
-        elif any(k in hdr_str for k in ("revenue", "income")) and any(k in hdr_str for k in ("profit", "pat", "ebitda")):
-            rev_i = next((i for i, h in enumerate(hdr) if "revenue" in h or "income" in h), None)
-            ebitda_i = next((i for i, h in enumerate(hdr) if "ebitda" in h), None)
-            pat_i = next((i for i, h in enumerate(hdr) if "profit" in h or "pat" in h), None)
-            assets_i = next((i for i, h in enumerate(hdr) if "asset" in h), None)
-            for r in table[1:]:
-                c = r["cells"]
-                if len(c) < 2 or not c[0].strip():
-                    continue
-                rec = init_fin_record(fin_by_period, c[0].strip())
-                if rev_i is not None and rev_i < len(c):
-                    v = parse_float(c[rev_i])
-                    if v is not None:
-                        rec["revenue"] = round(v, 2)
-                if ebitda_i is not None and ebitda_i < len(c):
-                    v = parse_float(c[ebitda_i])
-                    if v is not None:
-                        rec["ebitda"] = round(v, 2)
-                if pat_i is not None and pat_i < len(c):
-                    v = parse_float(c[pat_i])
-                    if v is not None:
-                        rec["pat"] = round(v, 2)
-                if assets_i is not None and assets_i < len(c):
-                    v = parse_float(c[assets_i])
-                    if v is not None:
-                        rec["assets"] = round(v, 2)
-
-        # Financials (Case B: Periods in columns, e.g. Particulars | June 2026 | March 2026 | March 2025)
+        # Financials: Balance Sheet & Cash Flow table (Particulars | Period 1 | Period 2 | ...)
         elif "particulars" in hdr_str or any(
-            re.search(r"\b(202[2-7]|fy\s*\d{2}|mar|jun|sep|dec)\b", h) for h in hdr[1:]
+            re.search(r"\b(202[2-8]|fy\s*\d{2}|mar|jun|sep|dec)\b", h) for h in hdr[1:]
         ):
             periods = [p.strip() for p in table[0]["cells"][1:] if p.strip()]
             for p in periods:
@@ -642,7 +630,7 @@ def enrich_from_zerodha_detail(item, detail_url):
                 low = lbl.strip().lower()
                 for existing in fin_by_period:
                     ex_low = existing.lower()
-                    if ex_low == low or ex_low[:3] == low[:3] and existing[-4:] == lbl[-4:]:
+                    if ex_low == low or (ex_low[:3] == low[:3] and existing[-4:] == lbl[-4:]):
                         return existing
                 return lbl.strip()
 
@@ -674,7 +662,7 @@ def enrich_from_zerodha_detail(item, detail_url):
 
     valid_fins = [
         f for f in fin_by_period.values()
-        if any(f[k] is not None for k in ("revenue", "pat", "netWorth", "ocf", "assets"))
+        if any(f[k] is not None for k in ("revenue", "pat", "netWorth", "borrowings", "assets"))
     ]
     if valid_fins:
         item["financials"] = valid_fins
@@ -746,7 +734,6 @@ def fetch_listed_ltp(symbol, issue_price=None, opener=None):
             price = data["chart"]["result"][0]["meta"].get("regularMarketPrice")
             if price and float(price) > 0:
                 val = round(float(price), 2)
-                # Guard against wrong BSE ticker collisions (e.g. MILESTONE.BO)
                 if issue_price and issue_price > 0 and (val < issue_price * 0.25 or val > issue_price * 4.0):
                     continue
                 return val
@@ -774,7 +761,7 @@ def evaluate_fundamentals(item):
     fy_fins = [f for f in fins if re.search(r"(mar|fy)", f.get("period", ""), re.I)]
     series = fy_fins if len(fy_fins) >= 2 else fins
 
-    revs = [f["revenue"] for f in series if f.get("revenue") is not None]
+    revs = [f["revenue"] for f in series if isinstance(f.get("revenue"), (int, float))]
     if len(revs) >= 2:
         checks += 1
         if revs[0] > revs[1]:
@@ -783,7 +770,7 @@ def evaluate_fundamentals(item):
         else:
             notes.append("flat/declining revenue")
 
-    pats = [f["pat"] for f in series if f.get("pat") is not None]
+    pats = [f["pat"] for f in series if isinstance(f.get("pat"), (int, float))]
     if len(pats) >= 2:
         checks += 1
         if pats[0] > 0 and pats[0] >= pats[1]:
@@ -797,15 +784,6 @@ def evaluate_fundamentals(item):
         checks += 1
         if pats[0] > 0:
             score += 1
-
-    ocfs = [f["ocf"] for f in series if f.get("ocf") is not None]
-    if ocfs:
-        checks += 1
-        if ocfs[0] > 0:
-            score += 1
-            notes.append("positive OCF")
-        else:
-            notes.append("negative OCF")
 
     pe_num = parse_float(item.get("pe"))
     peer_med = item.get("peerMedianPe")
@@ -946,6 +924,10 @@ def main():
         ipos = json.load(f)
 
     ipos = [x for x in ipos if not (x.get("name") == "Adani Enterprises Limited" and x.get("upperPrice") == 1000)]
+
+    # 0. Clean stale HTML entities & invalid LTPs on existing records
+    for item in ipos:
+        clean_existing_record(item)
 
     # 1. Sync Live, Upcoming & Closed IPOs from Zerodha
     detail_links = sync_zerodha_ipo_list(ipos)
