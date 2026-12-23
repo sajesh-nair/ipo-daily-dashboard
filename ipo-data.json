@@ -1,5 +1,404 @@
 [
   {
+    "id": "utazzo-services",
+    "name": "Utazzo Services",
+    "symbol": "UTAZZO",
+    "board": "SME",
+    "status": "UPCOMING",
+    "sector": "Primary Issue",
+    "industryTag": "Growth",
+    "businessSummary": "Utazzo Services Limited is a travel solutions provider that plans and books custom holidays and business trips across domestic and international destinations. The company earns money by selling personalised tour packages, group tours, corporate event travel, flight tickets, hotel stays, visa assistance, and travel insurance through online platforms, retail experience centres, and travel advisors. Operating with 26 employees across offices in Delhi and Gurgaon, the company serves individual travellers, families, and corporate clients, generating over 40% of its bookings from repeat customers and referrals. In a fragmented travel market, it competes with online travel aggregators and listed peers like Helloji Holidays, NatureWings Holidays, and UHM Vacations, while protecting its business through custom trip planning, 24/7 customer support, and verified destination partner contracts. The company is led by promoters Ashutosh Dwivedi and Prachi Dwivedi, who bring over 11 years of industry experience, with 0 institutional backers.",
+    "verdict": "AVERAGE (LONG TERM)",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (11.4x vs peers 15.2x)",
+    "fundamentalStatus": "Strong",
+    "demandStatus": "Pending",
+    "priceBand": "₹63",
+    "upperPrice": 63.0,
+    "issueSize": "₹17.49 Cr",
+    "issueType": "The entire ₹17.49 crore IPO is a Fresh Issue, with all proceeds going directly to the company.",
+    "lotSize": 2000,
+    "minLots": 2,
+    "minInvest": 252000,
+    "opens": "28-Dec-2026",
+    "closes": "30-Dec-2026",
+    "listingDate": "04 Jan 2027",
+    "preIpoPremium": null,
+    "preIpoPremiumPct": null,
+    "gmp": null,
+    "totalSub": null,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "financials": [
+      {
+        "period": "June 2026",
+        "revenue": 5.55,
+        "ebitda": null,
+        "pat": 1.12,
+        "assets": null,
+        "netWorth": 11.44,
+        "borrowings": 4.08,
+        "ocf": null,
+        "fcf": -1.13,
+        "closingCash": 1.6
+      },
+      {
+        "period": "March 2026",
+        "revenue": 22.27,
+        "ebitda": null,
+        "pat": 4.22,
+        "assets": null,
+        "netWorth": 10.32,
+        "borrowings": 1.72,
+        "ocf": null,
+        "fcf": -0.49,
+        "closingCash": 0.5
+      },
+      {
+        "period": "March 2025",
+        "revenue": 20.22,
+        "ebitda": null,
+        "pat": 0.97,
+        "assets": null,
+        "netWorth": 6.93,
+        "borrowings": 0.22,
+        "ocf": null,
+        "fcf": -0.37,
+        "closingCash": 0.37
+      }
+    ],
+    "peers": [
+      {
+        "name": "Helloji Holidays",
+        "revenue": "27.66",
+        "eps": "4.49",
+        "nav": "-",
+        "pe": "30.28",
+        "ronw": "11.00%"
+      },
+      {
+        "name": "NatureWings Holidays",
+        "revenue": "12.53",
+        "eps": "9.52",
+        "nav": "-",
+        "pe": "8.45",
+        "ronw": "2.37%"
+      },
+      {
+        "name": "UHM Vacations",
+        "revenue": "37.41",
+        "eps": "3.35",
+        "nav": "-",
+        "pe": "15.21",
+        "ronw": "22.27%"
+      }
+    ],
+    "strengths": [
+      "Over 40% of bookings come from repeat customers and organic referrals.",
+      "Diversified offerings across leisure holidays, luxury travel, corporate events, and group tours.",
+      "Omni-channel distribution combining digital platforms, retail experience centres, and remote travel advisors.",
+      "End-to-end trip management covering custom itineraries, flights, hotels, visas, and 24/7 support.",
+      "Promoters Ashutosh Dwivedi and Prachi Dwivedi bring over 11 years of industry experience."
+    ],
+    "risks": [
+      "High trade receivables stood at 51.34% of revenue in FY26, straining working capital.",
+      "Negative operating cash flows were recorded across FY25, FY26, and the June 2026 period.",
+      "Top 10 customers contributed 41.05% of revenue in the June 2026 period.",
+      "Heavy reliance on third-party airlines, hotels, and destination partners for service delivery.",
+      "Past loan repayment defaults required one-time settlements with 4 banks between 2022 and 2024."
+    ],
+    "objects": [
+      "Working capital requirements of the company (11.00 (62.89%))",
+      "Capital expenditure for upgrading the proprietary technology platform (0.50 (2.86%))",
+      "General corporate purposes and issue expenses (5.99 (34.25%))"
+    ],
+    "promoters": "Pre-IPO: 91.94% -> Post-IPO: 67.45%",
+    "promoterDetails": "Promoters Ashutosh Dwivedi and Prachi Dwivedi hold 91.94% pre-issue, with 0 institutional or private equity backers. Following the 27.76 lakh share fresh issue (with 0 OFS), the promoter holding dilutes to 67.45% and public holding rises to 32.55%.",
+    "sources": [
+      {
+        "label": "Zerodha IPO",
+        "url": "https://zerodha.com/ipo/466110/utazzo-services"
+      }
+    ],
+    "allotmentDate": "31 Dec",
+    "pe": "11.43x",
+    "ronw": "40.86%",
+    "eps": 5.51,
+    "peerMedianPe": 15.21,
+    "fundamentalScore": 4
+  },
+  {
+    "id": "oswal-cables",
+    "name": "Oswal Cables",
+    "symbol": "OSWALCAB",
+    "board": "MAINBOARD",
+    "status": "UPCOMING",
+    "sector": "Primary Issue",
+    "industryTag": "Growth",
+    "businessSummary": "Incorporated in 1971, Oswal Cables Limited manufactures electrical conductors and power cables up to 765 kV that carry electricity from power plants and renewable energy projects to homes, factories, and railways. It sells standard and advanced conductors, aerial bunched cables, low-voltage energy cables, and railway signalling cables to utilities, contractors, and industrial buyers, alongside executing turnkey power transmission projects. Operating 3 manufacturing units across Jaipur and Medak with an installed capacity of 28,200 KMPA for cables and 28,000 MTPA for conductors, it supplies 20 Indian states and union territories and exports to 24 countries. Competing with Dynamic Cables, Universal Cables, Diamond Power Infrastructure, Apar Industries, and KEI Industries, it has a moat stemming from 6- to 12-month utility pre-qualifications, RDSO railway approvals, and enlistments with over 50 customers. Third-generation promoters Puneet Talera and Gaurav Talera lead the company, backed by Malabar and ValueQuest funds holding 7.00% pre-IPO.",
+    "verdict": "AWAITING DATA",
+    "verdictReason": "Fundamentals (Weak): flat/declining revenue, declining PAT, rich P/E (69.3x)",
+    "fundamentalStatus": "Weak",
+    "demandStatus": "Pending",
+    "priceBand": "₹100 – ₹106",
+    "upperPrice": 106.0,
+    "issueSize": "₹435 Cr",
+    "issueType": null,
+    "lotSize": 141,
+    "minLots": 1,
+    "minInvest": 14946,
+    "opens": "28-Dec-2026",
+    "closes": "30-Dec-2026",
+    "listingDate": "04 Jan 2027",
+    "preIpoPremium": null,
+    "preIpoPremiumPct": null,
+    "gmp": null,
+    "totalSub": null,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "financials": [
+      {
+        "period": "September 2026",
+        "revenue": 657.11,
+        "ebitda": null,
+        "pat": 44.23,
+        "assets": null,
+        "netWorth": 181.77,
+        "borrowings": 314.13,
+        "ocf": null,
+        "fcf": -57.98,
+        "closingCash": 8.58
+      },
+      {
+        "period": "March 2026",
+        "revenue": 626.47,
+        "ebitda": null,
+        "pat": 28.93,
+        "assets": null,
+        "netWorth": 137.45,
+        "borrowings": 233.32,
+        "ocf": null,
+        "fcf": -114.09,
+        "closingCash": 0.95
+      },
+      {
+        "period": "March 2025",
+        "revenue": 638.9,
+        "ebitda": null,
+        "pat": 29.77,
+        "assets": null,
+        "netWorth": 108.58,
+        "borrowings": 118.43,
+        "ocf": null,
+        "fcf": 37.24,
+        "closingCash": 17.94
+      }
+    ],
+    "peers": [
+      {
+        "name": "Dynamic Cables",
+        "revenue": "1,197.82",
+        "eps": "17.42",
+        "nav": "-",
+        "pe": "19.37",
+        "ronw": "18.47%"
+      },
+      {
+        "name": "Universal Cables",
+        "revenue": "3,022.67",
+        "eps": "47.01",
+        "nav": "-",
+        "pe": "22.84",
+        "ronw": "8.63%"
+      },
+      {
+        "name": "Diamond Power Infrastructure",
+        "revenue": "1,910.10",
+        "eps": "3.00",
+        "nav": "-",
+        "pe": "140.10",
+        "ronw": "-26.18%"
+      },
+      {
+        "name": "Apar Industries",
+        "revenue": "22,902.12",
+        "eps": "243.21",
+        "nav": "-",
+        "pe": "63.80",
+        "ronw": "18.11%"
+      },
+      {
+        "name": "KEI Industries",
+        "revenue": "11,747.77",
+        "eps": "96.09",
+        "nav": "-",
+        "pe": "38.56",
+        "ronw": "13.78%"
+      }
+    ],
+    "strengths": [
+      "Diversified portfolio of conductors and cables up to 765 kV with customisation capabilities.",
+      "High entry barriers backed by RDSO approval and enlistments with over 50 customers.",
+      "Global footprint across 24 export countries and 20 Indian states and union territories.",
+      "Over 5 decades of operations with 77.90% to 84.16% revenue from repeat customers.",
+      "Captive wind and solar plants generating 278% of total operational energy consumption."
+    ],
+    "risks": [
+      "Top 10 customers contributed 57.80% to 78.78% of operating revenue without long-term contracts.",
+      "Over 80% of operating revenue depends on the energy transmission and distribution sector.",
+      "The primary Jaipur manufacturing unit accounts for over 80% of total operating revenue.",
+      "Recorded negative operating cash flow of ₹52.50 crore in Fiscal 2026.",
+      "Top 10 suppliers provided 68.19% to 84.79% of raw materials without long-term contracts."
+    ],
+    "objects": [
+      "Funding capital expenditure for setting up a new manufacturing unit at Jaipur (Jaipur Unit – II) (178.74 (59.58%))",
+      "Repayment or pre-payment, in part or full, of certain borrowings availed by the company (48.00 (16.00%))",
+      "General corporate purposes and offer-related expenses (73.26 (24.42%))"
+    ],
+    "promoters": "Pre-IPO: 93.00% -> Post-IPO: 75.04%",
+    "promoterDetails": "Promoters Puneet Talera and Gaurav Talera (along with 6 promoter group members) hold 93.00% of pre-IPO equity, while institutional investors Malabar India Fund (2.90%), VQ FasterCap Fund II (2.25%), ValueQuest India G.I.F.T. Fund (1.75%), and Malabar Evergreen Fund (0.10%) hold the remaining 7.00%. Following the ₹300.00 crore fresh issue (2.83 crore shares) and ₹135.00 crore promoter group OFS (1.27 crore shares by Manak Chand Talera, Surendra Talera, Shakuntala Talera, and Madhu Talera), the promoter and promoter group holding will dilute to 75.04%.",
+    "sources": [
+      {
+        "label": "Zerodha IPO",
+        "url": "https://zerodha.com/ipo/440848/oswal-cables"
+      }
+    ],
+    "allotmentDate": "31 Dec",
+    "pe": "69.28x",
+    "ronw": "21.05%",
+    "eps": 1.53,
+    "peerMedianPe": 38.56,
+    "fundamentalScore": 1
+  },
+  {
+    "id": "shriram-food-industry",
+    "name": "Shriram Food Industry",
+    "symbol": "SRMFOOD",
+    "board": "MAINBOARD",
+    "status": "UPCOMING",
+    "sector": "Primary Issue",
+    "industryTag": "Growth",
+    "businessSummary": "Incorporated in 2014, Shriram Food Industry Limited is a business-to-business company that processes and exports non-basmati rice, selling parboiled rice, white rice, 100% broken rice, and rice bran. It makes money in 2 ways: buying processed rice from third-party mills via over 200 brokers to sell to overseas buyers, and milling paddy at its own plants for bulk export under customer-owned labels. Recognised as a 3-Star Export House, it has exported to 37 countries and runs 2 facilities in Nagpur and Kachchh with a combined capacity of 3,43,200 metric tonnes per annum and 99,600 metric tonnes of storage. Competing with Sarveshwar Foods, Chaman Lal Setia Exports, and GRM Overseas, its moat is its hybrid sourcing model and proximity to Chhattisgarh paddy belts and Kandla Port. Its promoters are Anup Ramavtar Goyal, Nitesh Chaudhari, Aman Anup Goyal, Orient Dealtrade (34.96% stake), and Greta Group’s Greta Industries (58.46% stake).",
+    "verdict": "AWAITING DATA",
+    "verdictReason": "Fundamentals (Weak): growing revenue, declining PAT, rich P/E (14.8x)",
+    "fundamentalStatus": "Weak",
+    "demandStatus": "Pending",
+    "priceBand": "₹52 – ₹57",
+    "upperPrice": 57.0,
+    "issueSize": "₹150 Cr",
+    "issueType": null,
+    "lotSize": 260,
+    "minLots": 1,
+    "minInvest": 14820,
+    "opens": "28-Dec-2026",
+    "closes": "30-Dec-2026",
+    "listingDate": "04 Jan 2027",
+    "preIpoPremium": null,
+    "preIpoPremiumPct": null,
+    "gmp": null,
+    "totalSub": null,
+    "qibSub": null,
+    "hniSub": null,
+    "retSub": null,
+    "financials": [
+      {
+        "period": "June 2026",
+        "revenue": 508.22,
+        "ebitda": null,
+        "pat": 13.76,
+        "assets": null,
+        "netWorth": 191.36,
+        "borrowings": 254.51,
+        "ocf": null,
+        "fcf": -70.82,
+        "closingCash": 1.22
+      },
+      {
+        "period": "March 2026",
+        "revenue": 1375.62,
+        "ebitda": null,
+        "pat": 32.35,
+        "assets": null,
+        "netWorth": 177.45,
+        "borrowings": 162.83,
+        "ocf": null,
+        "fcf": 59.43,
+        "closingCash": 2.77
+      },
+      {
+        "period": "March 2025",
+        "revenue": 1370.71,
+        "ebitda": null,
+        "pat": 42.76,
+        "assets": null,
+        "netWorth": 145.69,
+        "borrowings": 222.36,
+        "ocf": null,
+        "fcf": -155.54,
+        "closingCash": 2.97
+      }
+    ],
+    "peers": [
+      {
+        "name": "Sarveshwar Foods",
+        "revenue": "1,345.60",
+        "eps": "0.29",
+        "nav": "-",
+        "pe": "11.66",
+        "ronw": "8.14%"
+      },
+      {
+        "name": "Chaman Lal Setia Exports",
+        "revenue": "1,439.58",
+        "eps": "23.10",
+        "nav": "-",
+        "pe": "11.47",
+        "ronw": "14.61%"
+      },
+      {
+        "name": "GRM Overseas",
+        "revenue": "1,769.20",
+        "eps": "7.84",
+        "nav": "-",
+        "pe": "9.51",
+        "ronw": "14.22%"
+      }
+    ],
+    "strengths": [
+      "Strategically located Nagpur and Kachchh facilities near major paddy belts and ports.",
+      "Combined installed processing capacity of 3,43,200 metric tonnes per annum across 2 plants.",
+      "In-house storage infrastructure of 99,600 metric tonnes including 23 dedicated silos.",
+      "Hybrid model combining third-party rice trading with in-house milling and private labelling.",
+      "Strong global export footprint across 37 countries supported by over 200 procurement brokers."
+    ],
+    "risks": [
+      "China customs suspended the company’s rice export registration in March 2026.",
+      "Top 10 customers contributed 76.87% of revenue in the 3 months ended June 2026.",
+      "Parboiled and 100% broken rice accounted for 72.99% of revenue in Q1 FY27.",
+      "Heavy reliance on third-party processors and over 200 brokers without long-term contracts.",
+      "Recorded negative operating cash flows in both Q1 FY27 and FY25."
+    ],
+    "objects": [
+      "Repayment and pre-payment of certain borrowings availed by the company (70.00 (57.95%))",
+      "General corporate purposes and offer-related expenses (50.79 (42.05%))"
+    ],
+    "promoters": "Pre-IPO: 100.00% -> Post-IPO: 74.90%",
+    "promoterDetails": "Promoters Anup Ramavtar Goyal, Nitesh Chaudhari, Aman Anup Goyal, Orient Dealtrade Private Limited (34.96% stake), and Singapore-based Greta Industries Pte Limited (58.46% stake), along with promoter group entity Narottamka Trade and Vyapaar Private Limited (6.54% stake), hold 100.00% of the pre-IPO equity (with no external institutional or VC backers). Following the ₹120.79 crore fresh issue (2.12 crore shares) and ₹29.64 crore promoter OFS (0.52 crore shares by Orient Dealtrade Private Limited and Greta Industries Pte Limited), the promoter and promoter group holding will dilute to 74.90%.",
+    "sources": [
+      {
+        "label": "Zerodha IPO",
+        "url": "https://zerodha.com/ipo/466093/shriram-food-industry"
+      }
+    ],
+    "allotmentDate": "31 Dec",
+    "pe": "14.81x",
+    "ronw": "20.02%",
+    "eps": 3.85,
+    "peerMedianPe": 11.47,
+    "fundamentalScore": 2
+  },
+  {
     "id": "conceptia-technologies",
     "name": "Conceptia Technologies",
     "symbol": "CONCEPTIA",
@@ -9,9 +408,9 @@
     "industryTag": "Growth",
     "businessSummary": "Incorporated in 2004, Conceptia Technologies is a Bengaluru-based engineering technology company that sells design software, ship and mechanical engineering services, and skilled technical manpower. It makes money by reselling 3D design software like Dassault Systèmes’ SolidWorks, designing commercial and defence vessels, and supplying trained engineers, welders, and inspectors to shipyards and factories. Operating across 4 Indian offices, it served 492 customers across 16 states and 5 export countries in FY26, holding an order book of ₹43.73 crores as of November 27, 2026. It competes with listed peers like ASM Technologies and AXISCADES Technologies, protected by ISO 9001:2015 certification, authorised software partnerships, defence shipyard ties, and 81.71% repeat customers. The company is promoted by retired Indian Navy Lieutenant Commander Anildas Narayanapillai Thulasidas, Jithesh Keedathu Ayyappan Pillai, and Geetha Das, with corporate backers Swan Defence and Heavy Industries and Krishna Defence and Allied Industries holding 25.50% and 20.00% pre-IPO stakes.",
     "verdict": "AVERAGE (LONG TERM)",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (9.4x vs peers 119.9x)",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (9.4x vs peers 119.9x) | Demand (Weak): Pre-IPO premium +12.3%",
     "fundamentalStatus": "Strong",
-    "demandStatus": "Pending",
+    "demandStatus": "Weak",
     "priceBand": "₹77 – ₹81",
     "upperPrice": 81.0,
     "issueSize": "₹21.07 Cr",
@@ -22,9 +421,9 @@
     "opens": "28-Dec-2026",
     "closes": "30-Dec-2026",
     "listingDate": "04 Jan 2027",
-    "preIpoPremium": null,
-    "preIpoPremiumPct": null,
-    "gmp": null,
+    "preIpoPremium": 10.0,
+    "preIpoPremiumPct": 12.3,
+    "gmp": 10.0,
     "totalSub": null,
     "qibSub": null,
     "hniSub": null,
@@ -253,9 +652,9 @@
     "industryTag": "Growth",
     "businessSummary": "Incorporated in January 2021, Maharaja Polyfab Limited manufactures polypropylene woven packaging products used by businesses to store and transport bulk goods. Operating on a business-to-business model, the company converts plastic granules into printed bags, colour bags, laminated bags, BOPP laminated bags, and woven fabric rolls with carrying capacities from 5 kg to 100 kg for the animal feed, seed, crop, consumer goods, and mining sectors. It operates 2 integrated manufacturing units in Bargarh, Odisha, spanning 61,500 square feet with an installed capacity of 6,800 metric tonnes per annum, serving 151 customers across 7 states. Competing against listed peers like Aeroflex Neu, Mega Flex Plastics, and RDB Rasayans, its competitive advantage stems from an integrated production setup with ISO 9001:2015 certification and a 90.91% customer repeat rate. Promoters Rohit Sharma, Ganesh Sharma, Deepak Sharma, and Puran Mal Sharma lead the company, with 0 institutional backers.",
     "verdict": "AVERAGE (LONG TERM)",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (10.4x vs peers 23.9x)",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (10.4x vs peers 23.9x) | Demand (Weak): Total sub 0.36x",
     "fundamentalStatus": "Strong",
-    "demandStatus": "Pending",
+    "demandStatus": "Weak",
     "priceBand": "₹84",
     "upperPrice": 84.0,
     "issueSize": "₹47 Cr",
@@ -269,10 +668,10 @@
     "preIpoPremium": null,
     "preIpoPremiumPct": null,
     "gmp": null,
-    "totalSub": null,
+    "totalSub": 0.36,
     "qibSub": null,
-    "hniSub": null,
-    "retSub": null,
+    "hniSub": 0.33,
+    "retSub": 0.4,
     "financials": [
       {
         "period": "September 2026",
@@ -381,7 +780,7 @@
     "industryTag": "Growth",
     "businessSummary": "Sagar Defence Engineering designs, builds, and sells unmanned vehicles and robots that operate on the sea surface, underwater, in the air, and on land without human operators. It makes money by selling autonomous boats, submarines, drones, and land robots, plus maintenance services, primarily to the Government of India. As the only Indian company specialising in unmanned systems across all 4 domains, it holds an order book of ₹890.05 crore. Competing against peers like Data Patterns, Ideaforge Technology, MTAR Technologies, Apollo Micro Systems, Mazagon Dock Shipbuilders, and Bharat Electronics, its moat comes from in-house production, defence-qualification barriers, and its patented GENISYS software, backed by 35 registered intellectual properties. Led by 16-year maritime veteran Nikunj Parashar alongside co-promoters Mridul Babbar, Lakshay Dang, Saurabh Avinash Patil, Ankit Kumar, Amit Singla, and Manoj Kanhaiyalal Agrawal, the company is backed by SVADHA India Emerging Opportunities Scheme 1 and ONGC Start-up Fund.",
     "verdict": "STRONG",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, rich P/E (160.7x) | Demand (Strong): Pre-IPO premium +27.6%, Total sub 0.05x",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, rich P/E (160.7x) | Demand (Strong): Pre-IPO premium +27.6%, Total sub 0.15x",
     "fundamentalStatus": "Strong",
     "demandStatus": "Strong",
     "priceBand": "₹93 – ₹98",
@@ -397,10 +796,10 @@
     "preIpoPremium": 27.0,
     "preIpoPremiumPct": 27.6,
     "gmp": 27.0,
-    "totalSub": 0.05298082612438151,
-    "qibSub": null,
-    "hniSub": null,
-    "retSub": null,
+    "totalSub": 0.14838148403566717,
+    "qibSub": 0.0,
+    "hniSub": 0.1,
+    "retSub": 0.4,
     "financials": [
       {
         "period": "September 2026",
@@ -526,7 +925,7 @@
     "industryTag": "Growth",
     "businessSummary": "Founded in 1995 and based in Ahmedabad, Gujarat, Krishna Buildspace Limited is a construction company that designs and builds residential buildings, dairy plants, commercial offices, schools, hospitals, roads, and sewage treatment plants. Through an in-house team and 3 subsidiaries, it handles everything from planning and civil construction to electrical, plumbing, and waste management work, earning money from government and private contracts. Over the last 10 years, it has completed 85 projects across 11 states and 2 union territories covering 2.68 million sq. ft., and holds an order book of ₹703.83 crores across 29 ongoing projects as of October 31, 2026. It competes with Garuda Construction, Ahluwalia Contracts, B.L. Kashyap, and Globe Civil Projects, while its top-class contractor licenses with the Gujarat government and CPWD qualify it for high-value public tenders. Promoters Sandip Sorathia, Harsukhbhai Bhanderi, Pankajbhai Bhanderi, Pravinbhai Sorathia, Mohanbhai Sorathiya, and Jayantibhai Sorathia hold a 94.95% pre-IPO stake.",
     "verdict": "AVERAGE (LONG TERM)",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, rich P/E (16.4x) | Demand (Weak): Total sub 0.24x",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, rich P/E (16.4x) | Demand (Weak): Total sub 0.58x, QIB 0.74x",
     "fundamentalStatus": "Strong",
     "demandStatus": "Weak",
     "priceBand": "₹129 – ₹136",
@@ -542,10 +941,10 @@
     "preIpoPremium": null,
     "preIpoPremiumPct": null,
     "gmp": null,
-    "totalSub": 0.24119047619047618,
-    "qibSub": null,
-    "hniSub": null,
-    "retSub": null,
+    "totalSub": 0.5774761904761905,
+    "qibSub": 0.74,
+    "hniSub": 0.27,
+    "retSub": 0.51,
     "financials": [
       {
         "period": "September 2026",
@@ -662,7 +1061,7 @@
     "industryTag": "Growth",
     "businessSummary": "Supreet Chemicals Limited manufactures speciality chemical intermediates that serve as essential building blocks for making textiles, medicines, personal care items, agrochemicals, and performance chemicals. It makes money by selling 168 commercialised products across 3 product families (aromatic amines and sulphonamides, amino phenols, and other specialities) alongside contract manufacturing for 276 clients in 14 countries. Operating 3 integrated facilities in Vapi, Gujarat, with an installed capacity of 6,962 metric tonnes per annum, it is a leading Indian supplier of key intermediates like MCA, Sulphonamides, NAPSA, and SAMBA. It competes with Deepak Nitrite, Aarti Industries, Atul, Balaji Amines, Alkyl Amines Chemicals, Neogen Chemicals, and Rossari Biotech, protecting its market position through high entry barriers built on executing 17 complex reaction chemistries and 15 stage operations. Founding promoter Harjindersingh Jaswantsingh Sarna, bringing 34 years of experience, leads the company alongside promoters Narendrakaur H. Sarna and Manjeetsingh Gurbirsingh Sarna, backed by WhiteOak Capital.",
     "verdict": "AVERAGE (LONG TERM)",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (15.5x vs peers 37.7x) | Demand (Weak): Pre-IPO premium +10.6%, Total sub 0.40x",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (15.5x vs peers 37.7x) | Demand (Weak): Pre-IPO premium +8.5%, Total sub 1.38x",
     "fundamentalStatus": "Strong",
     "demandStatus": "Weak",
     "priceBand": "₹134 – ₹142",
@@ -675,13 +1074,13 @@
     "opens": "22-Dec-2026",
     "closes": "24-Dec-2026",
     "listingDate": "30 Dec 2026",
-    "preIpoPremium": 15.0,
-    "preIpoPremiumPct": 10.6,
-    "gmp": 15.0,
-    "totalSub": 0.4032763381897644,
-    "qibSub": null,
-    "hniSub": null,
-    "retSub": null,
+    "preIpoPremium": 12.0,
+    "preIpoPremiumPct": 8.5,
+    "gmp": 12.0,
+    "totalSub": 1.3776388846548613,
+    "qibSub": 1.34,
+    "hniSub": 0.64,
+    "retSub": 0.48,
     "financials": [
       {
         "period": "June 2026",
@@ -805,10 +1204,10 @@
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "Eco Fuel Systems (India) Limited distributes, integrates, and installs alternative fuel conversion kits that enable petrol and diesel auto rickshaws, cars, and buses to run on cleaner fuels like CNG, LPG, and LNG. The company sells conversion kits, empty cylinders, and engine parts to 95 registered dealers for retail vehicle owners, and retrofits public transport fleets under government tenders. Operating 11 depots across Maharashtra and Tamil Nadu with an annual capacity of 300 vehicles, it has converted 250 buses for MSRTC and 342 buses for TNSTC. Competing against unorganised players and auto majors like Maruti Suzuki and Tata Motors, its core moat is an exclusive India distribution agreement since 2012 with Italian manufacturer Landi Renzo SpA for LOVATO kits, backed by ICAT and ARAI approvals. It is led by promoters Virendra Maneklal Vora, Vibha Virendra Vora, and Chartered Accountant Nemin Virendra Vora, with 0 institutional backers.",
-    "verdict": "STRONG",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, 100% fresh issue | Demand (Strong): Pre-IPO premium +21.3%, Total sub 0.95x",
+    "verdict": "AVERAGE (LONG TERM)",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, 100% fresh issue | Demand (Weak): Pre-IPO premium +15.7%, Total sub 3.69x",
     "fundamentalStatus": "Strong",
-    "demandStatus": "Strong",
+    "demandStatus": "Weak",
     "priceBand": "₹102 – ₹108",
     "upperPrice": 108.0,
     "issueSize": "₹64.83 Cr",
@@ -819,13 +1218,13 @@
     "opens": "21-Dec-2026",
     "closes": "23-Dec-2026",
     "listingDate": "29 Dec 2026",
-    "preIpoPremium": 23.0,
-    "preIpoPremiumPct": 21.3,
-    "gmp": 23.0,
-    "totalSub": 0.95,
-    "qibSub": 3.33,
-    "hniSub": 0.97,
-    "retSub": 0.1,
+    "preIpoPremium": 17.0,
+    "preIpoPremiumPct": 15.7,
+    "gmp": 17.0,
+    "totalSub": 3.69,
+    "qibSub": 4.35,
+    "hniSub": 19.94,
+    "retSub": 0.76,
     "financials": [
       {
         "period": "September 2026",
@@ -905,7 +1304,7 @@
     "industryTag": "Growth",
     "businessSummary": "Incorporated in 2009 in Kolkata, Neptune Holidays is a tour operator that plans and books domestic and international holiday packages, corporate events, destination weddings, flight tickets, hotel stays, and cab rentals. It earns 79.49% of its revenue through travel agents, alongside corporate clients and direct retail travellers served via its wholly-owned subsidiary, Neptune Tours & Travels. Operating 1 registered office in Kolkata and 6 branch offices in Jaipur, Shimla, Odisha, Sikkim, Bengaluru, and Guwahati, the company served 4,669 customers and handled 6,197 holiday packages in fiscal 2026. Competing with listed rivals Easy Trip Planners, Le Travenues Technology, and Thomas Cook (India), its competitive moat relies on an established agent network, hotel vendor ties, and International Air Transport Association accreditation. Promoters Chandra Prakash Bhatter, Dinesh Kumar Bhatter, and Santoshi Bhatter bring over 16 years of industry experience, with no institutional or venture capital backers holding a pre-IPO stake.",
     "verdict": "WEAK",
-    "verdictReason": "Fundamentals (Weak): flat/declining revenue, declining PAT, rich P/E (94.7x) | Demand (Weak): Total sub 0.02x, QIB 0.00x",
+    "verdictReason": "Fundamentals (Weak): flat/declining revenue, declining PAT, rich P/E (94.7x) | Demand (Weak): Total sub 0.08x, QIB 0.00x",
     "fundamentalStatus": "Weak",
     "demandStatus": "Weak",
     "priceBand": "₹68 – ₹72",
@@ -921,10 +1320,10 @@
     "preIpoPremium": null,
     "preIpoPremiumPct": null,
     "gmp": null,
-    "totalSub": 0.02,
+    "totalSub": 0.08,
     "qibSub": 0.0,
-    "hniSub": 0.01,
-    "retSub": 0.02,
+    "hniSub": 0.17,
+    "retSub": 0.05,
     "financials": [
       {
         "period": "June 2026",
@@ -1028,12 +1427,12 @@
     "name": "Apar Advertisers",
     "symbol": "APAR",
     "board": "SME",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "Apar Advertisers Limited provides out-of-home advertising services across India. The company sells advertising space on static billboards, digital LED screens, railway and bus transit media, mall displays, and street kiosks, while also managing campaign planning, installation, and daily display monitoring for clients across industries like real estate, retail, information technology, automotive, and banking. Operating since 2020, the company manages an inventory of over 150 hoardings in Mumbai and more than 500 hoardings nationwide, serving 151 private sector clients in Fiscal 2026. It competes against listed rivals including Bright Outdoor Media, Simca Advertising, and Signpost India, relying on strategic high-footfall locations, Indian Railways tender awards, and an asset-light leasing network to defend its market position. The company is led by promoters Vinod Basant Pandey, Amit Chandrakant Sheth, and Tejen Bharat Botadra, who bring 17 to 21 years of outdoor advertising experience, with 0 institutional backers.",
     "verdict": "AVERAGE (LONG TERM)",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (7.5x vs peers 26.6x) | Demand (Weak): Pre-IPO premium +0.0%, Total sub 2.97x",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (7.5x vs peers 26.6x) | Demand (Weak): Pre-IPO premium +0.0%, Total sub 9.42x",
     "fundamentalStatus": "Strong",
     "demandStatus": "Weak",
     "priceBand": "₹71 – ₹75",
@@ -1049,10 +1448,10 @@
     "preIpoPremium": 0.0,
     "preIpoPremiumPct": 0.0,
     "gmp": 0.0,
-    "totalSub": 2.97,
-    "qibSub": 1.68,
-    "hniSub": 3.68,
-    "retSub": 3.28,
+    "totalSub": 9.42,
+    "qibSub": 4.93,
+    "hniSub": 11.85,
+    "retSub": 10.57,
     "financials": [
       {
         "period": "June 2026",
@@ -1148,19 +1547,20 @@
     "ronw": "43.03%",
     "eps": 10.05,
     "peerMedianPe": 26.64,
-    "fundamentalScore": 4
+    "fundamentalScore": 4,
+    "issuePrice": 75.0
   },
   {
     "id": "ndr-invit-trust",
     "name": "NDR InvIT Trust",
     "symbol": "NDRINVIT",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "NDR InvIT Trust is India’s 1st perpetual warehousing and industrial parks Infrastructure Investment Trust. It owns and leases large warehouses and industrial parks to businesses across e-commerce, 3rd-party logistics, retail, manufacturing, and automotive sectors, earning steady income primarily through long-term rental contracts and property maintenance fees. As of September 30, 2026, the Trust manages 23.99 million square feet of leasable area across 103 warehouses and 43 industrial parks in 18 Indian cities, maintaining a 99.11% occupancy rate and an 11.15-year weighted average lease expiry. It ranks 3rd in India by asset count and potential leasable area behind Horizon Industrial Parks and Indospace, competing also with Ascendas Firstspace and ESR, protected by prime locations near transport corridors and high tenant retention. Sponsored by NDR Warehousing and led by 3rd-generation entrepreneur Naidu Amrutesh Reddy, the Trust is backed by institutional investors Investcorp and Larsen & Toubro.",
     "verdict": "WEAK",
-    "verdictReason": "Fundamentals (Weak): growing revenue, declining PAT | Demand (Weak): Pre-IPO premium +0.0%, Total sub 0.55x",
+    "verdictReason": "Fundamentals (Weak): growing revenue, declining PAT | Demand (Weak): Pre-IPO premium +0.0%, Total sub 0.95x",
     "fundamentalStatus": "Weak",
     "demandStatus": "Weak",
     "priceBand": "₹144 – ₹145",
@@ -1176,9 +1576,9 @@
     "preIpoPremium": 0.0,
     "preIpoPremiumPct": 0.0,
     "gmp": 0.0,
-    "totalSub": 0.5458569296873595,
-    "qibSub": 0.0,
-    "hniSub": 0.54,
+    "totalSub": 0.95,
+    "qibSub": 1.12,
+    "hniSub": 0.76,
     "retSub": null,
     "financials": [
       {
@@ -1247,19 +1647,20 @@
       }
     ],
     "allotmentDate": "28 Dec",
-    "fundamentalScore": 1
+    "fundamentalScore": 1,
+    "issuePrice": 145.0
   },
   {
     "id": "anjali-labtech",
     "name": "Anjali LabTech",
     "symbol": "ANJALILAB",
     "board": "MAINBOARD",
-    "status": "OPEN",
+    "status": "ALLOTMENT",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "Anjali LabTech designs, builds, and sells microwave plasma chemical vapour deposition (MPCVD) machines that grow rough lab-grown diamonds, while also running these machines across 10 facilities in Surat, Gujarat, to grow, polish, and sell loose diamonds, diamond wafers, and studded jewellery to businesses and retail buyers via its online brand Geer. As of March 31, 2026, it is India’s largest MPCVD machine maker with a 41% domestic and 36% global volume market share, having built 6,355 machines by June 30, 2026. Competing against Goldiam International, KIRA Diam Tech, Greenlab Diamonds, and Bhathwari Technologies, its moat comes from full vertical integration, in-house growth of stones under 1 carat, and perpetual patent licenses for automated polishing robots that lower processing costs. Promoters Rajnikant M Radadiya and Sandipkumar Madhubhai Radadiya bring over 19 years of manufacturing and diamond industry experience, with 0 institutional or venture capital pre-IPO backers.",
     "verdict": "STRONG",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, rich P/E (40.2x) | Demand (Strong): Pre-IPO premium +51.9%, Total sub 61.72x",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, rich P/E (40.2x) | Demand (Strong): Pre-IPO premium +51.9%, Total sub 103.25x",
     "fundamentalStatus": "Strong",
     "demandStatus": "Strong",
     "priceBand": "₹512 – ₹539",
@@ -1275,10 +1676,10 @@
     "preIpoPremium": 280.0,
     "preIpoPremiumPct": 51.9,
     "gmp": 280.0,
-    "totalSub": 61.7155175635289,
-    "qibSub": 0.22,
-    "hniSub": 43.44,
-    "retSub": 11.35,
+    "totalSub": 103.25,
+    "qibSub": 226.58,
+    "hniSub": 121.02,
+    "retSub": 25.16,
     "financials": [
       {
         "period": "June 2026",
@@ -1360,7 +1761,8 @@
     "ronw": "48.01%",
     "eps": 13.4,
     "peerMedianPe": 24.49,
-    "fundamentalScore": 3
+    "fundamentalScore": 3,
+    "issuePrice": 539.0
   },
   {
     "id": "harit-industries",
@@ -1644,7 +2046,7 @@
     ],
     "issuePrice": 42.0,
     "listedDate": "15 Dec",
-    "priceNow": 49.15,
+    "priceNow": 46.86,
     "preIpoPremium": 42.0
   },
   {
@@ -1762,7 +2164,7 @@
     "eps": 2.5,
     "peerMedianPe": 8.98,
     "listedDate": "16 Dec",
-    "priceNow": 75.05
+    "priceNow": 71.3
   },
   {
     "id": "paptech-corp",
@@ -1885,7 +2287,7 @@
     "demandStatus": "Weak",
     "issuePrice": 100.0,
     "listedDate": "22 Dec",
-    "priceNow": 100.57
+    "priceNow": 104.5
   },
   {
     "id": "meta-tech-ventures",
@@ -2009,7 +2411,7 @@
     "demandStatus": "Strong",
     "issuePrice": 77.0,
     "listedDate": "22 Dec",
-    "priceNow": 64.59
+    "priceNow": 61.37
   },
   {
     "id": "govindah-nutrition",
@@ -2151,7 +2553,7 @@
     "fundamentalScore": 4,
     "demandStatus": "Weak",
     "listedDate": "18 Dec",
-    "priceNow": 122.15
+    "priceNow": 116.05
   },
   {
     "id": "ujin-pharma-limited",
@@ -2709,7 +3111,7 @@
     "name": "Svatantra Microfin Limited",
     "symbol": "SVATANTRA",
     "board": "MAINBOARD",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "Svatantra Microfin provides loans through 2 main businesses: unsecured microfinance loans and secured affordable housing finance. It earns money by borrowing funds from banks at low interest rates and lending them to rural women entrepreneurs for farming and small businesses, alongside offering home and property loans through its subsidiary. Operating 2,410 branches across 23 states, it is the 2nd largest and fastest-growing microfinance institution in India by microfinance assets under management as of September 30, 2026, holding a 6.96% market share and serving 4.42 million active borrowers. Competing against CreditAccess Grameen, Muthoot Microfin, and Satin Creditcare Network, its competitive advantage comes from a joint liability group model where borrower groups guarantee each other’s repayments, and AA credit ratings that unlock the lowest borrowing costs among peers. Incorporated in 2012, it is promoted by Ananya Birla and Antimatter Media, and backed by Advent International and Multiples Private Equity.",
@@ -2832,14 +3234,16 @@
     "fundamentalStatus": "Strong",
     "fundamentalScore": 4,
     "demandStatus": "Weak",
-    "issuePrice": 110.0
+    "issuePrice": 110.0,
+    "listedDate": "23 Dec",
+    "priceNow": 112.45
   },
   {
     "id": "sillverton-industries-limited",
     "name": "Sillverton Industries Limited",
     "symbol": "SILLVERTON",
     "board": "MAINBOARD",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "Sillverton Industries manufactures speciality paper and packaging products using waste paper and pulp in Muzaffarnagar, Uttar Pradesh. The company makes money selling writing and printing paper, kraft paper, cupstock paper, and flexible packaging for notebooks, bags, food containers, cups, and labels, plus packaged drinking water and bottle closures. With an installed paper capacity of 360,000 metric tonnes per annum and 267 active varieties sold across 22 states, it competes with JK Paper, West Coast Paper Mills, Seshasayee Paper and Boards, N R Agarwal Industries, and Kuantum Papers. Its competitive moat comes from a 58.92-acre integrated plant with a 16 MW coal boiler, 4.5 MW waste-to-energy boiler, anaerobic digester, and 221 dealers. Promoters Akshay Jain, Rajeev Jain, Rajesh Jain, Monica Jain, and Sanjeev Jain have 19 to 29 years of experience, holding 100% pre-IPO equity with the promoter group and no institutional backers.",
@@ -2982,7 +3386,9 @@
     "fundamentalStatus": "Strong",
     "fundamentalScore": 3,
     "demandStatus": "Weak",
-    "issuePrice": 72.0
+    "issuePrice": 72.0,
+    "listedDate": "23 Dec",
+    "priceNow": 73.39
   },
   {
     "id": "dasra-healthcare-limited",
@@ -3377,7 +3783,7 @@
     "fundamentalScore": 4,
     "demandStatus": "Weak",
     "listedDate": "18 Dec",
-    "priceNow": 15.11
+    "priceNow": 15.07
   },
   {
     "id": "atomberg-technologies-limited",
@@ -3483,7 +3889,7 @@
     "fundamentalScore": 1,
     "demandStatus": "Strong",
     "listedDate": "18 Dec",
-    "priceNow": 168.42
+    "priceNow": 172.48
   },
   {
     "id": "lalbaba-engineering-limited",
@@ -3633,7 +4039,7 @@
     "fundamentalScore": 3,
     "demandStatus": "Strong",
     "listedDate": "17 Dec",
-    "priceNow": 489.25
+    "priceNow": 529.9
   },
   {
     "id": "social-worth-technologies-limited",
@@ -3782,7 +4188,7 @@
     "fundamentalScore": 3,
     "demandStatus": "Weak",
     "listedDate": "17 Dec",
-    "priceNow": 198.5
+    "priceNow": 205.49
   },
   {
     "id": "aditya-creative-ornaments-limited",
@@ -4072,7 +4478,7 @@
     "eps": 25.17,
     "peerMedianPe": 13.44,
     "listedDate": "16 Dec",
-    "priceNow": 304.0
+    "priceNow": 308.05
   },
   {
     "id": "incred-holdings-limited",
@@ -4214,7 +4620,7 @@
     "eps": 6.37,
     "peerMedianPe": 29.63,
     "listedDate": "16 Dec",
-    "priceNow": 141.91
+    "priceNow": 145.06
   },
   {
     "id": "mehta-hitech-industries-limited",
@@ -4247,7 +4653,7 @@
       }
     ],
     "issuePrice": 240.0,
-    "priceNow": 226.12,
+    "priceNow": 237.42,
     "listingDate": "15 Dec 2026",
     "preIpoPremium": 240.0
   },
@@ -4356,7 +4762,7 @@
       }
     ],
     "issuePrice": 152.0,
-    "priceNow": 167.7,
+    "priceNow": 169.0,
     "listingDate": "14 Dec 2026",
     "preIpoPremium": 152.0
   },
@@ -4391,7 +4797,7 @@
       }
     ],
     "issuePrice": 175.0,
-    "priceNow": 160.04,
+    "priceNow": 157.18,
     "preIpoPremium": 175.0
   },
   {
@@ -4425,7 +4831,7 @@
       }
     ],
     "issuePrice": 642.0,
-    "priceNow": 753.1,
+    "priceNow": 747.45,
     "listingDate": "11 Dec 2026",
     "preIpoPremium": 642.0
   },
@@ -4460,7 +4866,7 @@
       }
     ],
     "issuePrice": 473.0,
-    "priceNow": 529.95,
+    "priceNow": 551.1,
     "listingDate": "11 Dec 2026",
     "preIpoPremium": 473.0
   },
@@ -4546,7 +4952,7 @@
       }
     ],
     "issuePrice": 172,
-    "priceNow": 140.66,
+    "priceNow": 148.46,
     "listedDate": "08 Dec"
   },
   {
@@ -4730,7 +5136,7 @@
       }
     ],
     "issuePrice": 65,
-    "priceNow": 88.21,
+    "priceNow": 94.68,
     "listedDate": "09 Dec"
   },
   {
@@ -4921,7 +5327,7 @@
       }
     ],
     "issuePrice": 655,
-    "priceNow": 1008.55,
+    "priceNow": 1034.9,
     "listedDate": "10 Dec"
   },
   {
@@ -5069,7 +5475,7 @@
         "url": "https://groww.in/blog/foodlink-f-and-b-holdings-india-ipo-allotment-status-steps-to-verify-status-and-key-issue-details"
       }
     ],
-    "priceNow": 179.84,
+    "priceNow": 176.0,
     "listedDate": "03 Dec"
   },
   {
@@ -5225,7 +5631,7 @@
     "businessSummary": "Coal India’s flagship PSU subsidiary producing thermal coal in Odisha; virtually debt-free with ₹20,292 Cr cash.",
     "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57%).",
     "issuePrice": 136,
-    "priceNow": 133.0,
+    "priceNow": 134.02,
     "lotSize": 110,
     "listedDate": "27 Nov",
     "totalSub": 1.52,
@@ -5250,7 +5656,7 @@
     "businessSummary": "Integrated agrochemicals, crop protection & seeds player; monsoon-dependent.",
     "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16%).",
     "issuePrice": 272,
-    "priceNow": 206.41,
+    "priceNow": 208.17,
     "lotSize": 55,
     "listedDate": "26 Nov",
     "defaultAction": "EXIT ON BOUNCE",
@@ -5299,7 +5705,7 @@
     "businessSummary": "Specialty polymer compounds & masterbatches manufacturer; 100% fresh issue.",
     "verdictReason": "100% fresh issue subscribed 241.22x; listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
     "issuePrice": 150,
-    "priceNow": 315.95,
+    "priceNow": 310.1,
     "lotSize": 100,
     "listedDate": "03 Nov",
     "totalSub": 241.22,
@@ -5348,7 +5754,7 @@
     "businessSummary": "Coated & special steel processing and distribution player; 100% fresh issue.",
     "verdictReason": "Subscribed 63.89x; listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
     "issuePrice": 82,
-    "priceNow": 81.58,
+    "priceNow": 81.68,
     "lotSize": 182,
     "listedDate": "05 Nov",
     "totalSub": 63.89,
@@ -5398,7 +5804,7 @@
     "businessSummary": "Small-cap industrial trading & manufacturing SME.",
     "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
     "issuePrice": 66,
-    "priceNow": 24.41,
+    "priceNow": 24.4,
     "lotSize": 2000,
     "listedDate": "11 Nov",
     "totalSub": 8.17,
