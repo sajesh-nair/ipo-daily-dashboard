@@ -4,7 +4,7 @@
     "name": "Utazzo Services",
     "symbol": "UTAZZO",
     "board": "SME",
-    "status": "UPCOMING",
+    "status": "OPEN",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "Utazzo Services Limited is a travel solutions provider that plans and books custom holidays and business trips across domestic and international destinations. The company earns money by selling personalised tour packages, group tours, corporate event travel, flight tickets, hotel stays, visa assistance, and travel insurance through online platforms, retail experience centres, and travel advisors. Operating with 26 employees across offices in Delhi and Gurgaon, the company serves individual travellers, families, and corporate clients, generating over 40% of its bookings from repeat customers and referrals. In a fragmented travel market, it competes with online travel aggregators and listed peers like Helloji Holidays, NatureWings Holidays, and UHM Vacations, while protecting its business through custom trip planning, 24/7 customer support, and verified destination partner contracts. The company is led by promoters Ashutosh Dwivedi and Prachi Dwivedi, who bring over 11 years of industry experience, with 0 institutional backers.",
@@ -132,12 +132,12 @@
     "name": "Oswal Cables",
     "symbol": "OSWALCAB",
     "board": "MAINBOARD",
-    "status": "UPCOMING",
+    "status": "OPEN",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "Incorporated in 1971, Oswal Cables Limited manufactures electrical conductors and power cables up to 765 kV that carry electricity from power plants and renewable energy projects to homes, factories, and railways. It sells standard and advanced conductors, aerial bunched cables, low-voltage energy cables, and railway signalling cables to utilities, contractors, and industrial buyers, alongside executing turnkey power transmission projects. Operating 3 manufacturing units across Jaipur and Medak with an installed capacity of 28,200 KMPA for cables and 28,000 MTPA for conductors, it supplies 20 Indian states and union territories and exports to 24 countries. Competing with Dynamic Cables, Universal Cables, Diamond Power Infrastructure, Apar Industries, and KEI Industries, it has a moat stemming from 6- to 12-month utility pre-qualifications, RDSO railway approvals, and enlistments with over 50 customers. Third-generation promoters Puneet Talera and Gaurav Talera lead the company, backed by Malabar and ValueQuest funds holding 7.00% pre-IPO.",
     "verdict": "WEAK",
-    "verdictReason": "Fundamentals (Weak): flat/declining revenue, declining PAT, rich P/E (69.3x) | Demand (Weak): Pre-IPO premium +4.7%",
+    "verdictReason": "Fundamentals (Weak): flat/declining revenue, declining PAT, rich P/E (69.3x) | Demand (Weak): Pre-IPO premium +5.7%, Total sub 0.42x",
     "fundamentalStatus": "Weak",
     "demandStatus": "Weak",
     "priceBand": "₹100 – ₹106",
@@ -150,13 +150,13 @@
     "opens": "28-Dec-2026",
     "closes": "30-Dec-2026",
     "listingDate": "04 Jan 2027",
-    "preIpoPremium": 4.94,
-    "preIpoPremiumPct": 4.7,
-    "gmp": 4.94,
-    "totalSub": null,
-    "qibSub": null,
-    "hniSub": null,
-    "retSub": null,
+    "preIpoPremium": 6.0,
+    "preIpoPremiumPct": 5.7,
+    "gmp": 6.0,
+    "totalSub": 0.42,
+    "qibSub": 0.17,
+    "hniSub": 0.41,
+    "retSub": 0.56,
     "financials": [
       {
         "period": "September 2026",
@@ -276,14 +276,14 @@
     "name": "Shriram Food Industry",
     "symbol": "SRMFOOD",
     "board": "MAINBOARD",
-    "status": "UPCOMING",
+    "status": "OPEN",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "Incorporated in 2014, Shriram Food Industry Limited is a business-to-business company that processes and exports non-basmati rice, selling parboiled rice, white rice, 100% broken rice, and rice bran. It makes money in 2 ways: buying processed rice from third-party mills via over 200 brokers to sell to overseas buyers, and milling paddy at its own plants for bulk export under customer-owned labels. Recognised as a 3-Star Export House, it has exported to 37 countries and runs 2 facilities in Nagpur and Kachchh with a combined capacity of 3,43,200 metric tonnes per annum and 99,600 metric tonnes of storage. Competing with Sarveshwar Foods, Chaman Lal Setia Exports, and GRM Overseas, its moat is its hybrid sourcing model and proximity to Chhattisgarh paddy belts and Kandla Port. Its promoters are Anup Ramavtar Goyal, Nitesh Chaudhari, Aman Anup Goyal, Orient Dealtrade (34.96% stake), and Greta Group’s Greta Industries (58.46% stake).",
-    "verdict": "AWAITING DATA",
-    "verdictReason": "Fundamentals (Weak): growing revenue, declining PAT, rich P/E (14.8x)",
+    "verdict": "AVERAGE (LISTING GAIN)",
+    "verdictReason": "Fundamentals (Weak): growing revenue, declining PAT, rich P/E (14.8x) | Demand (Strong): Total sub 2.82x, QIB 15.60x",
     "fundamentalStatus": "Weak",
-    "demandStatus": "Pending",
+    "demandStatus": "Strong",
     "priceBand": "₹52 – ₹57",
     "upperPrice": 57.0,
     "issueSize": "₹150 Cr",
@@ -297,10 +297,10 @@
     "preIpoPremium": null,
     "preIpoPremiumPct": null,
     "gmp": null,
-    "totalSub": null,
-    "qibSub": null,
-    "hniSub": null,
-    "retSub": null,
+    "totalSub": 2.82,
+    "qibSub": 15.6,
+    "hniSub": 8.04,
+    "retSub": 0.48,
     "financials": [
       {
         "period": "June 2026",
@@ -403,12 +403,12 @@
     "name": "Conceptia Technologies",
     "symbol": "CONCEPTIA",
     "board": "SME",
-    "status": "UPCOMING",
+    "status": "OPEN",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "Incorporated in 2004, Conceptia Technologies is a Bengaluru-based engineering technology company that sells design software, ship and mechanical engineering services, and skilled technical manpower. It makes money by reselling 3D design software like Dassault Systèmes’ SolidWorks, designing commercial and defence vessels, and supplying trained engineers, welders, and inspectors to shipyards and factories. Operating across 4 Indian offices, it served 492 customers across 16 states and 5 export countries in FY26, holding an order book of ₹43.73 crores as of November 27, 2026. It competes with listed peers like ASM Technologies and AXISCADES Technologies, protected by ISO 9001:2015 certification, authorised software partnerships, defence shipyard ties, and 81.71% repeat customers. The company is promoted by retired Indian Navy Lieutenant Commander Anildas Narayanapillai Thulasidas, Jithesh Keedathu Ayyappan Pillai, and Geetha Das, with corporate backers Swan Defence and Heavy Industries and Krishna Defence and Allied Industries holding 25.50% and 20.00% pre-IPO stakes.",
     "verdict": "STRONG",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (9.4x vs peers 119.9x) | Demand (Strong): Pre-IPO premium +30.9%",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (9.4x vs peers 119.9x) | Demand (Strong): Pre-IPO premium +61.7%, Total sub 37.20x",
     "fundamentalStatus": "Strong",
     "demandStatus": "Strong",
     "priceBand": "₹77 – ₹81",
@@ -421,13 +421,13 @@
     "opens": "28-Dec-2026",
     "closes": "30-Dec-2026",
     "listingDate": "04 Jan 2027",
-    "preIpoPremium": 25.0,
-    "preIpoPremiumPct": 30.9,
-    "gmp": 25.0,
-    "totalSub": null,
-    "qibSub": null,
-    "hniSub": null,
-    "retSub": null,
+    "preIpoPremium": 50.0,
+    "preIpoPremiumPct": 61.7,
+    "gmp": 50.0,
+    "totalSub": 37.2,
+    "qibSub": 0.01,
+    "hniSub": 57.01,
+    "retSub": 45.65,
     "financials": [
       {
         "period": "June 2026",
@@ -523,12 +523,12 @@
     "name": "Transline Technologies",
     "symbol": "TRANSTECH",
     "board": "MAINBOARD",
-    "status": "UPCOMING",
+    "status": "OPEN",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "Transline Technologies is an Indian technology company specialising in video surveillance and biometric solutions. The firm designs and deploys physical security systems, facial recognition platforms, and AI-driven software such as StorePulse and CamStore to help businesses and government agencies monitor environments and manage employee attendance. Operating with over 2 decades of experience, the company maintains a pan-India presence through regional offices and 11 billing locations. It competes directly with established players like Nelco, Orient Technologies, and Allied Digital Services, leveraging its proprietary software tools as a key competitive moat. The company was co-founded by its promoters: Arun Gupta, Chairman and Managing Director; Amita Gupta; Drishti Gupta; and RKG Enterprises Private Limited. Together, these founders oversee the company’s expansion into global markets like the United Arab Emirates and the United States without any external venture capital backing.",
     "verdict": "AVERAGE (LONG TERM)",
-    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (33.8x vs peers 196.5x) | Demand (Weak): Pre-IPO premium +5.3%",
+    "verdictReason": "Fundamentals (Strong): growing revenue, growing PAT, reasonable P/E (33.8x vs peers 196.5x) | Demand (Weak): Pre-IPO premium +4.2%, Total sub 1.63x",
     "fundamentalStatus": "Strong",
     "demandStatus": "Weak",
     "priceBand": "₹252 – ₹265",
@@ -541,13 +541,13 @@
     "opens": "28-Dec-2026",
     "closes": "30-Dec-2026",
     "listingDate": "04 Jan 2027",
-    "preIpoPremium": 14.0,
-    "preIpoPremiumPct": 5.3,
-    "gmp": 14.0,
-    "totalSub": null,
-    "qibSub": null,
-    "hniSub": null,
-    "retSub": null,
+    "preIpoPremium": 11.0,
+    "preIpoPremiumPct": 4.2,
+    "gmp": 11.0,
+    "totalSub": 1.63,
+    "qibSub": 0.66,
+    "hniSub": 5.23,
+    "retSub": 0.63,
     "financials": [
       {
         "period": "June 2026",
@@ -1053,7 +1053,7 @@
     "peerMedianPe": 12.61,
     "fundamentalScore": 3,
     "issuePrice": 136.0,
-    "priceNow": 66.65
+    "priceNow": 63.48
   },
   {
     "id": "supreet-chemicals",
@@ -1434,7 +1434,7 @@
     "name": "Apar Advertisers",
     "symbol": "APAR",
     "board": "SME",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "Apar Advertisers Limited provides out-of-home advertising services across India. The company sells advertising space on static billboards, digital LED screens, railway and bus transit media, mall displays, and street kiosks, while also managing campaign planning, installation, and daily display monitoring for clients across industries like real estate, retail, information technology, automotive, and banking. Operating since 2020, the company manages an inventory of over 150 hoardings in Mumbai and more than 500 hoardings nationwide, serving 151 private sector clients in Fiscal 2026. It competes against listed rivals including Bright Outdoor Media, Simca Advertising, and Signpost India, relying on strategic high-footfall locations, Indian Railways tender awards, and an asset-light leasing network to defend its market position. The company is led by promoters Vinod Basant Pandey, Amit Chandrakant Sheth, and Tejen Bharat Botadra, who bring 17 to 21 years of outdoor advertising experience, with 0 institutional backers.",
@@ -1555,7 +1555,8 @@
     "eps": 10.05,
     "peerMedianPe": 26.64,
     "fundamentalScore": 4,
-    "issuePrice": 75.0
+    "issuePrice": 75.0,
+    "listedDate": "28 Dec"
   },
   {
     "id": "ndr-invit-trust",
@@ -1662,7 +1663,7 @@
     "name": "Anjali LabTech",
     "symbol": "ANJALILAB",
     "board": "MAINBOARD",
-    "status": "ALLOTMENT",
+    "status": "LISTED",
     "sector": "Primary Issue",
     "industryTag": "Growth",
     "businessSummary": "Anjali LabTech designs, builds, and sells microwave plasma chemical vapour deposition (MPCVD) machines that grow rough lab-grown diamonds, while also running these machines across 10 facilities in Surat, Gujarat, to grow, polish, and sell loose diamonds, diamond wafers, and studded jewellery to businesses and retail buyers via its online brand Geer. As of March 31, 2026, it is India’s largest MPCVD machine maker with a 41% domestic and 36% global volume market share, having built 6,355 machines by June 30, 2026. Competing against Goldiam International, KIRA Diam Tech, Greenlab Diamonds, and Bhathwari Technologies, its moat comes from full vertical integration, in-house growth of stones under 1 carat, and perpetual patent licenses for automated polishing robots that lower processing costs. Promoters Rajnikant M Radadiya and Sandipkumar Madhubhai Radadiya bring over 19 years of manufacturing and diamond industry experience, with 0 institutional or venture capital pre-IPO backers.",
@@ -1769,7 +1770,9 @@
     "eps": 13.4,
     "peerMedianPe": 24.49,
     "fundamentalScore": 3,
-    "issuePrice": 539.0
+    "issuePrice": 539.0,
+    "listedDate": "28 Dec",
+    "priceNow": 837.35
   },
   {
     "id": "harit-industries",
@@ -1966,7 +1969,7 @@
     ],
     "issuePrice": 66.0,
     "listedDate": "14 Dec",
-    "priceNow": 54.02,
+    "priceNow": 51.32,
     "preIpoPremium": 66.0
   },
   {
@@ -2054,7 +2057,7 @@
     ],
     "issuePrice": 42.0,
     "listedDate": "15 Dec",
-    "priceNow": 44.52,
+    "priceNow": 46.74,
     "preIpoPremium": 42.0
   },
   {
@@ -2172,7 +2175,7 @@
     "eps": 2.5,
     "peerMedianPe": 8.98,
     "listedDate": "16 Dec",
-    "priceNow": 71.3
+    "priceNow": 67.74
   },
   {
     "id": "paptech-corp",
@@ -2419,7 +2422,7 @@
     "demandStatus": "Strong",
     "issuePrice": 77.0,
     "listedDate": "22 Dec",
-    "priceNow": 62.23
+    "priceNow": 64.0
   },
   {
     "id": "govindah-nutrition",
@@ -2561,7 +2564,7 @@
     "fundamentalScore": 4,
     "demandStatus": "Weak",
     "listedDate": "18 Dec",
-    "priceNow": 110.25
+    "priceNow": 104.75
   },
   {
     "id": "ujin-pharma-limited",
@@ -2704,7 +2707,7 @@
     "demandStatus": "Weak",
     "issuePrice": 153.0,
     "listedDate": "24 Dec",
-    "priceNow": 166.86
+    "priceNow": 164.29
   },
   {
     "id": "hotel-polo-towers-limited",
@@ -2856,7 +2859,7 @@
     "demandStatus": "Weak",
     "issuePrice": 268.0,
     "listedDate": "24 Dec",
-    "priceNow": 242.0
+    "priceNow": 221.7
   },
   {
     "id": "carlsberg-india-limited",
@@ -2994,7 +2997,7 @@
     "demandStatus": "Strong",
     "issuePrice": 425.0,
     "listedDate": "24 Dec",
-    "priceNow": 503.8
+    "priceNow": 503.95
   },
   {
     "id": "appl-containers-limited",
@@ -3120,7 +3123,7 @@
     "demandStatus": "Weak",
     "issuePrice": 819.0,
     "listedDate": "24 Dec",
-    "priceNow": 974.0
+    "priceNow": 881.55
   },
   {
     "id": "svatantra-microfin-limited",
@@ -3252,7 +3255,7 @@
     "demandStatus": "Weak",
     "issuePrice": 110.0,
     "listedDate": "23 Dec",
-    "priceNow": 112.06
+    "priceNow": 111.36
   },
   {
     "id": "sillverton-industries-limited",
@@ -3404,7 +3407,7 @@
     "demandStatus": "Weak",
     "issuePrice": 72.0,
     "listedDate": "23 Dec",
-    "priceNow": 73.02
+    "priceNow": 70.02
   },
   {
     "id": "dasra-healthcare-limited",
@@ -3799,7 +3802,7 @@
     "fundamentalScore": 4,
     "demandStatus": "Weak",
     "listedDate": "18 Dec",
-    "priceNow": 17.23
+    "priceNow": 16.84
   },
   {
     "id": "atomberg-technologies-limited",
@@ -3905,7 +3908,7 @@
     "fundamentalScore": 1,
     "demandStatus": "Strong",
     "listedDate": "18 Dec",
-    "priceNow": 172.54
+    "priceNow": 179.9
   },
   {
     "id": "lalbaba-engineering-limited",
@@ -4055,7 +4058,7 @@
     "fundamentalScore": 3,
     "demandStatus": "Strong",
     "listedDate": "17 Dec",
-    "priceNow": 566.95
+    "priceNow": 586.55
   },
   {
     "id": "social-worth-technologies-limited",
@@ -4204,7 +4207,7 @@
     "fundamentalScore": 3,
     "demandStatus": "Weak",
     "listedDate": "17 Dec",
-    "priceNow": 212.71
+    "priceNow": 201.72
   },
   {
     "id": "aditya-creative-ornaments-limited",
@@ -4494,7 +4497,7 @@
     "eps": 25.17,
     "peerMedianPe": 13.44,
     "listedDate": "16 Dec",
-    "priceNow": 300.1
+    "priceNow": 290.3
   },
   {
     "id": "incred-holdings-limited",
@@ -4636,7 +4639,7 @@
     "eps": 6.37,
     "peerMedianPe": 29.63,
     "listedDate": "16 Dec",
-    "priceNow": 147.99
+    "priceNow": 146.69
   },
   {
     "id": "mehta-hitech-industries-limited",
@@ -4669,7 +4672,7 @@
       }
     ],
     "issuePrice": 240.0,
-    "priceNow": 248.31,
+    "priceNow": 237.78,
     "listingDate": "15 Dec 2026",
     "preIpoPremium": 240.0
   },
@@ -4778,7 +4781,7 @@
       }
     ],
     "issuePrice": 152.0,
-    "priceNow": 172.35,
+    "priceNow": 166.97,
     "listingDate": "14 Dec 2026",
     "preIpoPremium": 152.0
   },
@@ -4813,7 +4816,7 @@
       }
     ],
     "issuePrice": 175.0,
-    "priceNow": 147.65,
+    "priceNow": 146.59,
     "preIpoPremium": 175.0
   },
   {
@@ -4847,7 +4850,7 @@
       }
     ],
     "issuePrice": 642.0,
-    "priceNow": 750.6,
+    "priceNow": 755.5,
     "listingDate": "11 Dec 2026",
     "preIpoPremium": 642.0
   },
@@ -4882,7 +4885,7 @@
       }
     ],
     "issuePrice": 473.0,
-    "priceNow": 558.85,
+    "priceNow": 579.5,
     "listingDate": "11 Dec 2026",
     "preIpoPremium": 473.0
   },
@@ -4968,7 +4971,7 @@
       }
     ],
     "issuePrice": 172,
-    "priceNow": 147.18,
+    "priceNow": 145.9,
     "listedDate": "08 Dec"
   },
   {
@@ -5152,7 +5155,7 @@
       }
     ],
     "issuePrice": 65,
-    "priceNow": 96.8,
+    "priceNow": 97.57,
     "listedDate": "09 Dec"
   },
   {
@@ -5343,7 +5346,7 @@
       }
     ],
     "issuePrice": 655,
-    "priceNow": 1103.35,
+    "priceNow": 1096.0,
     "listedDate": "10 Dec"
   },
   {
@@ -5491,7 +5494,7 @@
         "url": "https://groww.in/blog/foodlink-f-and-b-holdings-india-ipo-allotment-status-steps-to-verify-status-and-key-issue-details"
       }
     ],
-    "priceNow": 169.38,
+    "priceNow": 161.67,
     "listedDate": "03 Dec"
   },
   {
@@ -5647,7 +5650,7 @@
     "businessSummary": "Coal India’s flagship PSU subsidiary producing thermal coal in Odisha; virtually debt-free with ₹20,292 Cr cash.",
     "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57%).",
     "issuePrice": 136,
-    "priceNow": 131.32,
+    "priceNow": 129.66,
     "lotSize": 110,
     "listedDate": "27 Nov",
     "totalSub": 1.52,
@@ -5672,7 +5675,7 @@
     "businessSummary": "Integrated agrochemicals, crop protection & seeds player; monsoon-dependent.",
     "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16%).",
     "issuePrice": 272,
-    "priceNow": 199.79,
+    "priceNow": 202.94,
     "lotSize": 55,
     "listedDate": "26 Nov",
     "defaultAction": "EXIT ON BOUNCE",
@@ -5721,7 +5724,7 @@
     "businessSummary": "Specialty polymer compounds & masterbatches manufacturer; 100% fresh issue.",
     "verdictReason": "100% fresh issue subscribed 241.22x; listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
     "issuePrice": 150,
-    "priceNow": 310.1,
+    "priceNow": 268.85,
     "lotSize": 100,
     "listedDate": "03 Nov",
     "totalSub": 241.22,
@@ -5770,7 +5773,7 @@
     "businessSummary": "Coated & special steel processing and distribution player; 100% fresh issue.",
     "verdictReason": "Subscribed 63.89x; listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
     "issuePrice": 82,
-    "priceNow": 81.18,
+    "priceNow": 80.94,
     "lotSize": 182,
     "listedDate": "05 Nov",
     "totalSub": 63.89,
@@ -5820,7 +5823,7 @@
     "businessSummary": "Small-cap industrial trading & manufacturing SME.",
     "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
     "issuePrice": 66,
-    "priceNow": 24.11,
+    "priceNow": 22.23,
     "lotSize": 2000,
     "listedDate": "11 Nov",
     "totalSub": 8.17,
