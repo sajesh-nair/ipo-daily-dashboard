@@ -1060,7 +1060,7 @@
     "peerMedianPe": 12.61,
     "fundamentalScore": 3,
     "issuePrice": 136.0,
-    "priceNow": 57.14
+    "priceNow": 56.79
   },
   {
     "id": "supreet-chemicals",
@@ -1668,7 +1668,7 @@
     "fundamentalScore": 1,
     "issuePrice": 145.0,
     "listedDate": "30 Dec",
-    "priceNow": 150.7
+    "priceNow": 144.09
   },
   {
     "id": "anjali-labtech",
@@ -1784,7 +1784,7 @@
     "fundamentalScore": 3,
     "issuePrice": 539.0,
     "listedDate": "28 Dec",
-    "priceNow": 821.95
+    "priceNow": 865.95
   },
   {
     "id": "harit-industries",
@@ -1981,7 +1981,7 @@
     ],
     "issuePrice": 66.0,
     "listedDate": "14 Dec",
-    "priceNow": 29.57,
+    "priceNow": 26.62,
     "preIpoPremium": 66.0
   },
   {
@@ -2069,7 +2069,7 @@
     ],
     "issuePrice": 42.0,
     "listedDate": "15 Dec",
-    "priceNow": 47.4,
+    "priceNow": 47.0,
     "preIpoPremium": 42.0
   },
   {
@@ -2187,7 +2187,7 @@
     "eps": 2.5,
     "peerMedianPe": 8.98,
     "listedDate": "16 Dec",
-    "priceNow": 48.92
+    "priceNow": 39.14
   },
   {
     "id": "paptech-corp",
@@ -2310,7 +2310,7 @@
     "demandStatus": "Weak",
     "issuePrice": 100.0,
     "listedDate": "22 Dec",
-    "priceNow": 102.0
+    "priceNow": 102.45
   },
   {
     "id": "meta-tech-ventures",
@@ -2434,7 +2434,7 @@
     "demandStatus": "Strong",
     "issuePrice": 77.0,
     "listedDate": "22 Dec",
-    "priceNow": 60.65
+    "priceNow": 59.33
   },
   {
     "id": "govindah-nutrition",
@@ -2576,7 +2576,7 @@
     "fundamentalScore": 4,
     "demandStatus": "Weak",
     "listedDate": "18 Dec",
-    "priceNow": 89.9
+    "priceNow": 85.41
   },
   {
     "id": "ujin-pharma-limited",
@@ -2719,7 +2719,7 @@
     "demandStatus": "Weak",
     "issuePrice": 153.0,
     "listedDate": "24 Dec",
-    "priceNow": 190.45
+    "priceNow": 220.0
   },
   {
     "id": "hotel-polo-towers-limited",
@@ -2871,7 +2871,7 @@
     "demandStatus": "Weak",
     "issuePrice": 268.0,
     "listedDate": "24 Dec",
-    "priceNow": 234.95
+    "priceNow": 243.79
   },
   {
     "id": "carlsberg-india-limited",
@@ -3009,7 +3009,7 @@
     "demandStatus": "Strong",
     "issuePrice": 425.0,
     "listedDate": "24 Dec",
-    "priceNow": 511.25
+    "priceNow": 517.55
   },
   {
     "id": "appl-containers-limited",
@@ -3135,7 +3135,7 @@
     "demandStatus": "Weak",
     "issuePrice": 819.0,
     "listedDate": "24 Dec",
-    "priceNow": 856.95
+    "priceNow": 872.85
   },
   {
     "id": "svatantra-microfin-limited",
@@ -3267,7 +3267,7 @@
     "demandStatus": "Weak",
     "issuePrice": 110.0,
     "listedDate": "23 Dec",
-    "priceNow": 106.93
+    "priceNow": 108.13
   },
   {
     "id": "sillverton-industries-limited",
@@ -3419,7 +3419,7 @@
     "demandStatus": "Weak",
     "issuePrice": 72.0,
     "listedDate": "23 Dec",
-    "priceNow": 67.01
+    "priceNow": 67.18
   },
   {
     "id": "dasra-healthcare-limited",
@@ -3814,7 +3814,7 @@
     "fundamentalScore": 4,
     "demandStatus": "Weak",
     "listedDate": "18 Dec",
-    "priceNow": 16.91
+    "priceNow": 16.9
   },
   {
     "id": "atomberg-technologies-limited",
@@ -3920,7 +3920,7 @@
     "fundamentalScore": 1,
     "demandStatus": "Strong",
     "listedDate": "18 Dec",
-    "priceNow": 172.9
+    "priceNow": 173.52
   },
   {
     "id": "lalbaba-engineering-limited",
@@ -4070,7 +4070,7 @@
     "fundamentalScore": 3,
     "demandStatus": "Strong",
     "listedDate": "17 Dec",
-    "priceNow": 550.8
+    "priceNow": 561.5
   },
   {
     "id": "social-worth-technologies-limited",
@@ -4219,7 +4219,7 @@
     "fundamentalScore": 3,
     "demandStatus": "Weak",
     "listedDate": "17 Dec",
-    "priceNow": 220.86
+    "priceNow": 221.48
   },
   {
     "id": "aditya-creative-ornaments-limited",
@@ -4509,7 +4509,7 @@
     "eps": 25.17,
     "peerMedianPe": 13.44,
     "listedDate": "16 Dec",
-    "priceNow": 295.85
+    "priceNow": 295.15
   },
   {
     "id": "incred-holdings-limited",
@@ -4651,7 +4651,7 @@
     "eps": 6.37,
     "peerMedianPe": 29.63,
     "listedDate": "16 Dec",
-    "priceNow": 148.37
+    "priceNow": 146.94
   },
   {
     "id": "mehta-hitech-industries-limited",
@@ -4684,7 +4684,7 @@
       }
     ],
     "issuePrice": 240.0,
-    "priceNow": 232.87,
+    "priceNow": 241.18,
     "listingDate": "15 Dec 2026",
     "preIpoPremium": 240.0
   },
@@ -4793,7 +4793,7 @@
       }
     ],
     "issuePrice": 152.0,
-    "priceNow": 164.55,
+    "priceNow": 167.75,
     "listingDate": "14 Dec 2026",
     "preIpoPremium": 152.0
   },
@@ -4828,7 +4828,7 @@
       }
     ],
     "issuePrice": 175.0,
-    "priceNow": 141.35,
+    "priceNow": 142.39,
     "preIpoPremium": 175.0
   },
   {
@@ -4862,7 +4862,7 @@
       }
     ],
     "issuePrice": 642.0,
-    "priceNow": 788.2,
+    "priceNow": 783.15,
     "listingDate": "11 Dec 2026",
     "preIpoPremium": 642.0
   },
@@ -4897,7 +4897,7 @@
       }
     ],
     "issuePrice": 473.0,
-    "priceNow": 567.35,
+    "priceNow": 602.75,
     "listingDate": "11 Dec 2026",
     "preIpoPremium": 473.0
   },
@@ -4983,7 +4983,7 @@
       }
     ],
     "issuePrice": 172,
-    "priceNow": 129.6,
+    "priceNow": 133.63,
     "listedDate": "08 Dec"
   },
   {
@@ -5167,7 +5167,7 @@
       }
     ],
     "issuePrice": 65,
-    "priceNow": 100.54,
+    "priceNow": 102.38,
     "listedDate": "09 Dec"
   },
   {
@@ -5358,7 +5358,7 @@
       }
     ],
     "issuePrice": 655,
-    "priceNow": 1084.35,
+    "priceNow": 1103.2,
     "listedDate": "10 Dec"
   },
   {
@@ -5506,7 +5506,7 @@
         "url": "https://groww.in/blog/foodlink-f-and-b-holdings-india-ipo-allotment-status-steps-to-verify-status-and-key-issue-details"
       }
     ],
-    "priceNow": 140.53,
+    "priceNow": 143.74,
     "listedDate": "03 Dec"
   },
   {
@@ -5662,7 +5662,7 @@
     "businessSummary": "Coal India’s flagship PSU subsidiary producing thermal coal in Odisha; virtually debt-free with ₹20,292 Cr cash.",
     "verdictReason": "Subscribed 1.52x; debuted on Nov 27 at ₹134 (-1.47%) and closed at ₹132.50 (-2.57%).",
     "issuePrice": 136,
-    "priceNow": 128.35,
+    "priceNow": 131.21,
     "lotSize": 110,
     "listedDate": "27 Nov",
     "totalSub": 1.52,
@@ -5687,7 +5687,7 @@
     "businessSummary": "Integrated agrochemicals, crop protection & seeds player; monsoon-dependent.",
     "verdictReason": "Debuted on Nov 26 at ₹278 (+2.21%) and slipped to ₹263.40 (-3.16%).",
     "issuePrice": 272,
-    "priceNow": 192.92,
+    "priceNow": 201.33,
     "lotSize": 55,
     "listedDate": "26 Nov",
     "defaultAction": "EXIT ON BOUNCE",
@@ -5736,7 +5736,7 @@
     "businessSummary": "Specialty polymer compounds & masterbatches manufacturer; 100% fresh issue.",
     "verdictReason": "100% fresh issue subscribed 241.22x; listed at ₹247.50 (+65%) and held ₹271.07 (+80.7%).",
     "issuePrice": 150,
-    "priceNow": 224.85,
+    "priceNow": 202.37,
     "lotSize": 100,
     "listedDate": "03 Nov",
     "totalSub": 241.22,
@@ -5785,7 +5785,7 @@
     "businessSummary": "Coated & special steel processing and distribution player; 100% fresh issue.",
     "verdictReason": "Subscribed 63.89x; listed at ₹92 (+12.2%) and held ₹94.81 (+15.6%).",
     "issuePrice": 82,
-    "priceNow": 80.17,
+    "priceNow": 79.5,
     "lotSize": 182,
     "listedDate": "05 Nov",
     "totalSub": 63.89,
@@ -5835,7 +5835,7 @@
     "businessSummary": "Small-cap industrial trading & manufacturing SME.",
     "verdictReason": "Flat ₹0 GMP and 8.17x sub; crashed -20% on debut to ₹52.80, then ₹45.00 (-31.8%).",
     "issuePrice": 66,
-    "priceNow": 23.6,
+    "priceNow": 24.2,
     "lotSize": 2000,
     "listedDate": "11 Nov",
     "totalSub": 8.17,
